@@ -1,0 +1,14 @@
+{
+ "controls/ChebyshevMod4InghamPlant.lean": [
+  7,
+  9,
+  11,
+  13
+ ],
+ "controls/ChebyshevMod4LandauPlant.lean": [
+  8,
+  10,
+  12,
+  14
+ ]
+}

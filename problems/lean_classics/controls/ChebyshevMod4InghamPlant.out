@@ -1,0 +1,26 @@
+controls/ChebyshevMod4InghamPlant.lean:7:101: error: Application type mismatch: The argument
+  K
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  GRHchi4
+of sort `Prop` in the application
+  frequently_race_gt_of_grh K
+controls/ChebyshevMod4InghamPlant.lean:9:92: error: Type mismatch
+  frequently_race_gt_of_grh h K
+has type
+  ∃ᶠ (n : ℕ) in atTop, K * √↑n / Real.log ↑n < race n
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, race n < -(K * √↑n / Real.log ↑n)
+controls/ChebyshevMod4InghamPlant.lean:11:28: error: Type mismatch
+  Iff.rfl
+has type
+  ?m.1 ↔ ?m.1
+but is expected to have type
+  GRHchi4 ↔ True
+controls/ChebyshevMod4InghamPlant.lean:13:58: error: Type mismatch
+  (littlewood_mod_four_sign_changes_of_grh h).left
+has type
+  chebyshevModFourLeadSet.Infinite
+but is expected to have type
+  chebyshevModFourLeadSet.Finite

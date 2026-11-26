@@ -598,3 +598,8 @@ import LeanClassics.RamanujanA
 import LeanClassics.RamanujanSpecific
 import LeanClassics.RamanujanNumerics
 import LeanClassics.ChebyshevMod4Basic
+import LeanClassics.ChebyshevMod4Prime
+import LeanClassics.ChebyshevMod4EF
+import LeanClassics.ChebyshevMod4Ingham
+import LeanClassics.ChebyshevMod4Real
+import LeanClassics.ChebyshevMod4Landau

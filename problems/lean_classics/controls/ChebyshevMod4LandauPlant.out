@@ -1,0 +1,32 @@
+controls/ChebyshevMod4LandauPlant.lean:8:74: error: Type mismatch
+  LFunction_chi4_re_pos ?m.16
+has type
+  0 < (DirichletCharacter.LFunction chi4 ↑?m.15).re
+but is expected to have type
+  (DirichletCharacter.LFunction chi4 ↑(1 / 2)).re ≤ 0
+controls/ChebyshevMod4LandauPlant.lean:8:97: error: unsolved goals
+⊢ 0 < ?m.15
+controls/ChebyshevMod4LandauPlant.lean:10:78: error: Type mismatch
+  frequently_race_gt K
+has type
+  ∃ᶠ (n : ℕ) in atTop, K * √↑n / Real.log ↑n < race n
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, race n < -(K * √↑n / Real.log ↑n)
+controls/ChebyshevMod4LandauPlant.lean:12:81: error: Type mismatch
+  LFunction_chi4_ne_zero_of_bound one_ne_zero ?m.27 ?m.28 (fun n x => ?m.31) hs
+has type
+  DirichletCharacter.LFunction chi4 s ≠ 0
+but is expected to have type
+  DirichletCharacter.LFunction chi4 s = 0
+controls/ChebyshevMod4LandauPlant.lean:12:193: error: unsolved goals
+s : ℂ
+hs : 1 / 2 < s.re
+n : ℕ
+x✝ : 0 ≤ n
+⊢ 0 ≤ PiChi n
+controls/ChebyshevMod4LandauPlant.lean:14:44: error: Type mismatch
+  littlewood_mod_four_sign_changes.left
+has type
+  chebyshevModFourLeadSet.Infinite
+but is expected to have type
+  chebyshevModFourLeadSet.Finite

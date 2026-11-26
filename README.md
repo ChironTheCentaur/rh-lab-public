@@ -38,13 +38,14 @@ nothing exists.
 | **Littlewood 1914, with his rate.** π(n) − Li(n) exceeds c₀√n·ℓ(n)/log n infinitely often, and falls below −c₀√n·ℓ(n)/log n infinitely often, where ℓ(n) = log log log n and c₀ = 1/(1024π²) | `LeanClassics.PiLiRateLower.primeCounting_sub_Li_rate_omega_pm` | `sorry` statements only (sign changes, no rate): google-deepmind/formal-conjectures `littlewood_pi_minus_li_infinite_sign_changes`; bjbraams/lean-DLMF @`1585f72` `primePi_sub_li_sign_changes`. No proof found |
 | **Littlewood 1914 in formal-conjectures' exact wording**: π(n) > li(n) for infinitely many n, and π(n) < li(n) for infinitely many n. The statement is google-deepmind/formal-conjectures' `littlewood_pi_minus_li_infinite_sign_changes` token for token (commit `9097e2f9`, there with proof `sorry`), with their two definitions of li copied verbatim; derived from the rate theorem above | `LittlewoodFC.littlewood_pi_minus_li_infinite_sign_changes` | `sorry` statements only (listed in the row above). No proof found |
 | **Littlewood 1914 for θ.** θ(t) − t exceeds (κ(t)/10)√t and falls below −(κ(t)/10)√t for arbitrarily large t, where κ(t) = c₀ log log log t | `LeanClassics.PiLiPsiRate.theta_sub_rate_omega_pm` | none found |
+| **Littlewood 1914 for primes mod 4, in formal-conjectures' exact wording**: π(n;4,3) > π(n;4,1) for infinitely many n, and π(n;4,3) < π(n;4,1) for infinitely many n. The statement is google-deepmind/formal-conjectures' `littlewood_mod_four_sign_changes` (ChebyshevBias.lean, commit `9097e2f9`, there with proof `sorry`). Proved with a rate: for every K, π(n;4,1) − π(n;4,3) exceeds K√n/log n infinitely often and falls below −K√n/log n infinitely often | `LeanClassics.ChebyshevMod4.littlewood_mod_four_sign_changes`, `LeanClassics.ChebyshevMod4.frequently_race_gt`, `LeanClassics.ChebyshevMod4.frequently_race_lt` | `sorry` statement only: google-deepmind/formal-conjectures. senamakel/conjectures-lean lists it as a target (`docs/rh-lemmas/targets-analytic.md`), not proved. No proof found |
 | **Mills' theorem** (Mills 1947): some A > 1 makes ⌊A^{3^n}⌋ prime for every n ≥ 1, and a least such A exists | `MillsUncond.mills_exists'`, `MillsUncond.mills_exists_least` | formal-conjectures states both (`sorry`); ryankalfus/rh-mills-cubes-lean proves them under RH. No proof without RH found. Ours is assembled from others' parts: TomasOrtega/Sidon's unconditional primes in [x − 128x^{2/3}, x] and ryankalfus's Mills construction (both Apache-2.0, credited in the package). The whole closure, Sidon included, passed a full Lean kernel replay and two independent kernels (nanoda, con-leche) |
 | **Connes–van Suijlekom, Theorem 5.6(ii)** (arXiv:2511.23257): for a positive semidefinite matrix of their form whose kernel is spanned by ξ ≠ 0, every zero of ξ̂ is real | `ConnesCvS.cvsTheorem56` | none found |
 | **This project, not from a paper.** Connes' x = 2 ground state for every N ≥ 1: an even least eigenvector of the truncated Weil matrix exists, and I(t) < 0 at every zero of F_N off the lattice | `ConnesCvS.GroundFull.I_neg_ground_state` | none found |
 | **This project, not from a paper.** At x = 3, for every N, O_N − 4/5 has at most four eigenvalues ≤ 0 | `ConnesCvS.CountX3Cert.count_x3` | none found |
 
 How the Littlewood rows avoid RH: the proof splits on whether RH holds (Littlewood's argument when it does,
-Landau's oscillation theorem when it does not), so neither a hypothesis nor grh-lean is used.
+Landau's oscillation theorem when it does not), so neither a hypothesis nor grh-lean is used. The mod-4 row splits the same way on GRH for L(s, χ₄): Ingham's argument when it holds, and Landau's theorem for L(s, χ₄) (which has no zero on the real segment (0, 1], proved here) when it does not.
 
 ### 1b. Criteria equivalent to RH, proved in both directions with no hypothesis
 
@@ -96,8 +97,8 @@ RESTS_ON_GRH versions; the third column names them.
 |---|---|---|---|
 | \|S(T)\| = O(log T / log log T), S(T) the argument of ζ on the critical line (Littlewood 1924) | `LeanClassics.SBound.riemannHypothesis_S_bound` | `RestsOnGRH.riemannHypothesis_S_bound_onGRH` | none found. AIOvernight/rh-implies-lindelof @`c83edd7` proves the related bound log\|ζ(1/2+it)\| ≤ C log t / log log t, not S(T) |
 | gaps between consecutive zeros of ζ are O(1/log log T) (Littlewood 1924) | `LeanClassics.SBound.zero_gap` | `RestsOnGRH.zero_gap_onGRH` | none found |
-| **Not taken from a specific paper.** #{n ≤ N squarefree} = 6N/π² + O(N^{2/5+ε}). Sharper exponents under RH are in the literature; ours is not the best known | `LeanClassics.SquarefreeRH.card_squarefree_sub_le_of_RH` | `RestsOnGRH.card_squarefree_sub_le_onGRH` | none found |
-| A prime between n^2.9 and (n+1)^2.9 for every n ≥ 1 (the RH argument is Cramér's 1920 method; below n = 9,000,000 one Pocklington certificate per n, checked by the Lean kernel without `native_decide`) | `RhKPowers.exists_prime_between_rpow_of_RH` | not yet built | for k = 3, ryankalfus/rh-mills-cubes-lean (Lean, under RH; on paper Caldwell–Cheng 2005). The smallest k proved under RH in the literature was not checked, so we claim only a formal proof for a k below 3 |
+| #{n ≤ N squarefree} = 6N/π² + O(N^{2/5+ε}) (Axer 1911). Montgomery–Vaughan's 1/3 (1981) is sharper; ours is not the best known | `LeanClassics.SquarefreeRH.card_squarefree_sub_le_of_RH` | `RestsOnGRH.card_squarefree_sub_le_onGRH` | senamakel/conjectures-lean `erdos-969` proves this exponent 2/5 (Axer 1911) and the sharper 1/3 (Montgomery–Vaughan 1981) under RH (GitHub, 2026-11-26). Ours is not the first and not the best |
+| A prime between n^2.9 and (n+1)^2.9 for every n ≥ 1 (the RH argument is Cramér's 1920 method; below n = 9,000,000 one Pocklington certificate per n, checked by the Lean kernel without `native_decide`) | `RhKPowers.exists_prime_between_rpow_of_RH` | not yet built | for k = 3, ryankalfus/rh-mills-cubes-lean (Lean, under RH; on paper Caldwell–Cheng 2005). On paper Visser (arXiv:2610.27830, Theorem 3) proves k = 2.29 under RH, below our 2.9. We claim only a formal proof for a k below 3 |
 | Lindelöf hypothesis ⇒ density hypothesis N(σ, T) = O(T^{2(1−σ)+ε}) (Ingham 1940). Hypothesis: Lindelöf, not RH | `LeanClassics.DensityHyp.densityHypothesis_of_lindelof` | not applicable | none found |
 | Partial Li criterion: if every zero with \|Im ρ\| ≤ 3000175332800 is on the critical line, then λₙ > 0 for 1 ≤ n ≤ 9.5269·10²⁶. The hypothesis is a computation (Platt–Trudgian) not proved in Lean; the half-plane input is GTimG/QuasiRiemannTracker's. Superseded under full RH by Li for all n | `LeanClassics.QuasiRHTrkUncond.liCoeff_pos_of_RH_H_trkW` (checked in the private repository; its package is not in this release) | not applicable | none found |
 | Connes' finite-window Weil matrix QW_λ^N is positive semidefinite for every window and every N, and its least Rayleigh quotient ε(L, N) converges as N → ∞ (Connes and coauthors' finite-window form of Weil positivity) | `LeanClassics.ConnesQW.QW_posSemidef_of_RH'`, `LeanClassics.ConnesQW.tendsto_eps_of_RH` | `RestsOnGRH.QW_posSemidef_onGRH'`, `RestsOnGRH.tendsto_eps_onGRH` | none found |
@@ -119,9 +120,9 @@ hypothesis. The gap constant is CMS's theorem, so it is **conditional on RH**.
 | CMS 2019 | 25/21 | 21/25 | 1.1405 |
 | Chirre–Pereira–de Laat 2021 (arXiv:2005.02393), the latest per the 2024 survey arXiv:2411.05095 | 1.1965 | 0.8358 | 1.17233 |
 | **this work** | **1.1987** | **0.8343** | **1.1745** |
-| where the method stops (our certified upper bounds on C⁺, so no test function can do better) | ≤ 1.2477 | ≥ 0.8015 | ≤ 1.2277 |
+| where the method stops (our certified upper bounds on C⁺, so no test function can do better) | ≤ 1.2246 | ≥ 0.8166 | ≤ 1.2005 |
 
-This is a better test function in a published method, a small gain over Chirre–Pereira–de Laat, not a new method.
+This is a better test function in a published method, a small gain over Chirre–Pereira–de Laat, not a new method. The upper bounds in the last row are certified by `problems/rh_shortint/rung3/tight` (the third snapshot tightens them; method and table in its `RESULT.md`).
 Lean has the related explicit form for every x ≥ 4 (CMS's 22/25: senamakel/cramer-rh); it does not address C⁺.
 
 ## 3. Machine checks we ran on the Lean proof of RH and Dirichlet GRH
@@ -239,7 +240,7 @@ Use GitHub's "Cite this repository" button (from [`CITATION.cff`](CITATION.cff))
   author  = {Niedzielski, Skyler},
   title   = {rh-lab: machine-checked results around the Riemann hypothesis},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/ChironTheCentaur/rh-lab-public}
 }
 ```

@@ -1,0 +1,5 @@
+file=tight/gt9_a3611.json A=36/11 h=1/40 N=360 K=10 w=1/8 n=30
+G^ checks: =1 on [-1,1], in [1-A,1]: OK;  int|G^| = 19.621394
+sup_[0,X] |G| <= [1.22454252898 +/- 4.84e-12] (largest cell starts at x=67/8),  tail sup <= [0.0220284 +/- 2.83e-9]
+C+(36/11) <= sup|G| <= [1.22454252898 +/- 4.84e-12];  so the CMS method's constant 1/C+ >= [0.8166314982 +/- 4.46e-11]
+claim sup|G| <= 6123/5000 (1.2246): PASS

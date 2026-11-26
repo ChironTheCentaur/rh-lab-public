@@ -65,6 +65,14 @@ def load3(name):
     return Fr(d['A']), Fr(d['h']), [Fr(t) for t in d['v']]
 
 
+TIGHT = {'r3t_a3611': ('gt9_a3611.json', Fr(12246, 10000)), 'r3t_a4': ('gt9_a4.json', Fr(12005, 10000))}   # rung 3 tightened (exchange LP, support 9)
+
+
+def load3t(name):
+    d = json.load(open(os.path.join(HERE, 'rung3', 'tight', name)))
+    return Fr(d['A']), Fr(d['h']), [Fr(t) for t in d['v']]
+
+
 def main():
     item, tier = sys.argv[1], sys.argv[2]
     assert tier == 'exact'
@@ -88,6 +96,15 @@ def main():
             claim -= Fr(1, 1000)                          # PLANTED: claim below the true sup
         elif plant == 'gtone':
             v = list(v); v[int(1 / h) + 3] = Fr(11, 10)   # PLANTED: G^ > 1 outside [-1,1]
+        elif plant:
+            raise SystemExit(f"unknown plant {plant}")
+        s = sup_G(A, h, v)
+        m = arb(-1) if s is None else arb(claim.numerator) / claim.denominator - s
+    elif base in TIGHT:
+        fname, claim = TIGHT[base]
+        A, h, v = load3t(fname)
+        if plant == 'over':
+            claim -= Fr(1, 1000)                          # PLANTED: claim below the true sup
         elif plant:
             raise SystemExit(f"unknown plant {plant}")
         s = sup_G(A, h, v)

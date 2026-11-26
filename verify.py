@@ -41,7 +41,14 @@ DATA = {
         ("rung1", ["python3", "-I", "cert.py", "f_a4_h40.json", "11745/10000", "20"], None),
         ("rung3", ["sha256sum", "-c", "SHA256SUMS"], r": OK$"),
         ("rung3", ["python3", "-I", "cert_dual.py", "gd_a3611.json", "12477/10000", "10"], None),
-        ("rung3", ["python3", "-I", "cert_dual.py", "gd_a4.json", "12277/10000", "10"], None)]},
+        ("rung3", ["python3", "-I", "cert_dual.py", "gd_a4.json", "12277/10000", "10"], None),
+        # Round 3: rung 3 tightened (rung3/tight/RESULT.md "Verify" block); the claim line and the 9/9 planted
+        # controls are required in the output, not just exit 0.
+        ("rung3", ["sha256sum", "-c", "tight/SHA256SUMS"], r": OK$"),
+        ("rung3", ["python3", "-I", "cert_dual.py", "tight/gt9_a3611.json", "12246/10000", "10"], r"^claim sup\|G\| <= .*: PASS$"),
+        ("rung3", ["python3", "-I", "cert_dual.py", "tight/gt9_a4.json", "12005/10000", "10"], r"^claim sup\|G\| <= .*: PASS$"),
+        ("rung3", ["python3", "-I", "controls_dual.py", "tight/gt9_a3611.json", "1.2246", "1.1987"], r"^9/9 controls as expected"),
+        ("rung3", ["python3", "-I", "controls_dual.py", "tight/gt9_a4.json", "1.2005", "1.1745"], r"^9/9 controls as expected")]},
     "problems/cubic_cages": {"needs": ["test -x \"$CADICAL\"", "test -x \"$DRATTRIM\"", "python3 -c 'import pysat, networkx'"], "steps": [
         (".", ["bash", "recheck.sh", "none_n22_g7"], r"RECHECK PASS none_n22_g7"),
         (".", ["bash", "recheck.sh", "unique_n10_g5", "petersen"], r"RECHECK PASS unique_n10_g5"),

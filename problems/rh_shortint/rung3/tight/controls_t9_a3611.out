@@ -1,0 +1,11 @@
+control                                plant | expected | got | verdict
+D1 best at claim                       none | PASS | PASS | OK
+D2 claim - 1e-3                        claim below sup|G| | FAIL | FAIL | OK
+D3 G^ above 1 outside                  v[43]=11/10 | REJECTED | REJECTED | OK
+D3 G^ below 1-A                        v[43]=-2511/1100 | REJECTED | REJECTED | OK
+D3 G^ != 1 inside [-1,1]               v[20]=99/100 | REJECTED | REJECTED | OK
+D4 trapezoid claim = 2+h - 1e-9        none (truth 2+h) | FAIL | FAIL | OK
+D4 trapezoid claim = 2+h + 1e-9        none (truth 2+h) | PASS | PASS | OK
+D5 float max|G| on [0,400], step 1e-4  none (independent sampling) | float<=certified sup | float<=certified sup | OK
+D6 primal lower <= dual claim          C+ >= 11987/10000 | consistent | consistent | OK
+9/9 controls as expected (float max|G| = 1.224539817)

@@ -597,3 +597,4 @@ import LeanClassics.ThetaBudgetR
 import LeanClassics.RamanujanA
 import LeanClassics.RamanujanSpecific
 import LeanClassics.RamanujanNumerics
+import LeanClassics.ChebyshevMod4Basic

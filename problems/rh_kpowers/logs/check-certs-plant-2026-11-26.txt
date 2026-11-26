@@ -1,0 +1,6 @@
+files 180, certificates 8999999
+PLANTS caught: {'p+2': True, 'drop': True, 'dup': True}
+
+real	18m57.336s
+user	18m50.674s
+sys	0m4.508s

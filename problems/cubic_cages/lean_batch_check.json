@@ -1,0 +1,76 @@
+{
+ "name": "lean-batch lean @ edd21b02",
+ "run": "run",
+ "pins": [
+  {
+   "git": "problems/graph_classics/lean",
+   "commit": "edd21b02ff5c10185fe8627db5cc8f3a71f4fb64"
+  },
+  {
+   "file": "problems/graph_classics/lean/lean-toolchain",
+   "contains": "leanprover/lean4:v4.35.0-rc4"
+  },
+  {
+   "lake_manifest": "problems/graph_classics/lean/lake-manifest.json",
+   "package": "mathlib",
+   "rev": "49fd9dee36e7bbf345fe7981d2de6aeeb591f75b"
+  }
+ ],
+ "steps": {
+  "build": {
+   "rc": 0
+  },
+  "audit": {
+   "rc": 0
+  },
+  "replay": {
+   "count": 6,
+   "expect_fail": {
+    "LabkitKernelPlant": "\\(kernel\\) declaration type mismatch, 'LabkitKernelPlant\\.kernelPlant'"
+   }
+  }
+ },
+ "axioms": [
+  {
+   "log": "step:audit",
+   "names": "names.txt",
+   "plants": [
+    "plant_sorry",
+    "plant_uses_axiom",
+    "plant_native"
+   ]
+  }
+ ],
+ "forbidden": [
+  {
+   "root": "problems/graph_classics/lean",
+   "files": [
+    "GraphClassics/*.lean"
+   ],
+   "exclude": [],
+   "extra": [
+    "debug.skipKernelTC"
+   ]
+  }
+ ],
+ "logs": [
+  {
+   "log": "step:build",
+   "require": [
+    {
+     "regex": "^Build completed successfully"
+    }
+   ],
+   "forbid": [
+    {
+     "regex": "^error",
+     "sample": "error: Foo.lean:1:0: unknown identifier 'x'"
+    },
+    {
+     "regex": "declaration uses .sorry.",
+     "sample": "warning: X.lean:3:8: declaration uses `sorry`"
+    }
+   ]
+  }
+ ]
+}

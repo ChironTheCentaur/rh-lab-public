@@ -1,0 +1,18 @@
+
+c parsing input formula with 91 variables and 14903 clauses
+
+c WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 1 0
+
+c finished parsing
+
+c detected empty clause; start verification via backward checking
+
+c 128 of 14903 clauses in core                            
+
+c 71 of 330 lemmas in core using 1214 resolution steps
+
+c 0 RAT lemmas in core; 7 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 0.107 seconds

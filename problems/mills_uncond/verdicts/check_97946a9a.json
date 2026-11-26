@@ -1,0 +1,103 @@
+{
+ "name": "mills_uncond",
+ "run": "run",
+ "label": {
+  "main_ref": "origin/main"
+ },
+ "pins": [
+  {
+   "git": "problems/mills_uncond",
+   "commit": "97946a9af4b14dd330f7aec678d8586435c4feec"
+  },
+  {
+   "file": "problems/mills_uncond/lean-toolchain",
+   "contains": "leanprover/lean4:v4.35.0"
+  },
+  {
+   "lake_manifest": "problems/mills_uncond/lake-manifest.json",
+   "package": "mathlib",
+   "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  }
+ ],
+ "steps": {
+  "pydeps": {
+   "rc": 0
+  },
+  "build": {
+   "rc": 0
+  },
+  "audit": {
+   "rc": 0
+  },
+  "replay": {
+   "count": 6,
+   "expect_fail": {
+    "LabkitKernelPlant": "\\(kernel\\) declaration type mismatch, 'LabkitKernelPlant\\.kernelPlant'"
+   }
+  },
+  "audit_plant": {
+   "rc": 0
+  }
+ },
+ "axioms": [
+  {
+   "log": "step:audit",
+   "names": "names.txt",
+   "plants": [
+    "Plants.plant_sorry",
+    "Plants.plant_axiom"
+   ]
+  },
+  {
+   "log": "step:audit_plant",
+   "names": "plant_names.txt",
+   "expect": "fail"
+  }
+ ],
+ "forbidden": [
+  {
+   "root": "problems/mills_uncond",
+   "files": [
+    "MillsUncond/**/*.lean",
+    "MillsUncond/PrimeIntervalScaled.lean",
+    "MillsUncond/Main.lean",
+    "MillsUncond/Vendor/Construction.lean",
+    "MillsUncond/Vendor/Least.lean",
+    "MillsUncond/Vendor/Defs.lean"
+   ],
+   "exclude": [],
+   "extra": [
+    "debug.skipKernelTC"
+   ]
+  }
+ ],
+ "logs": [
+  {
+   "log": "step:build",
+   "require": [
+    {
+     "regex": "^Build completed successfully"
+    }
+   ],
+   "forbid": [
+    {
+     "regex": "^error",
+     "sample": "error: Foo.lean:1:0: unknown identifier 'x'"
+    },
+    {
+     "regex": "declaration uses .sorry.",
+     "sample": "warning: X.lean:3:8: declaration uses `sorry`"
+    }
+   ]
+  },
+  {
+   "log": "step:pydeps",
+   "require": [
+    {
+     "regex": "^PYDEPS OK: ",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

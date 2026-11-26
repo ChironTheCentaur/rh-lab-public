@@ -1,0 +1,8 @@
+GREEN-OK    green_tutte8_8
+RED-CAUGHT  red_tutte8_9
+RED-CAUGHT  red_mcgee_8
+RED-CAUGHT  red_petersen_6
+RED-CAUGHT  red_tutte8_rewired
+GREEN-OK    green_rewired_still_cubic
+RED-CAUGHT  red_petersen_degree
+CONTROLS PASS

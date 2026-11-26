@@ -3,9 +3,10 @@ message: "If you use this work, please cite it as below. To cite a single theore
 title: "rh-lab: machine-checked results around the Riemann hypothesis"
 type: software
 authors:
-  - given-names: "Sky"
+  - given-names: "Skyler"
+    family-names: "Niedzielski"
     alias: "ChironTheCentaur"
-version: "0.1.0"
+version: "0.2.0"
 license: Apache-2.0
 date-released: "2026-11-26"
 repository-code: "https://github.com/ChironTheCentaur/rh-lab-public"

@@ -1,0 +1,2 @@
+n=10 g=5 header=['p', 'cnf', '45', '2430'] clauses=2430 {'CYC': {3: 120, 4: 630}, 'AM3': 1260, 'AL3': 359, 'BFS': 57, 'BLK': 4} unsound=0
+VALID

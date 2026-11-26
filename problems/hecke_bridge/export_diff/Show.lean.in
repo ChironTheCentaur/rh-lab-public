@@ -1,0 +1,30 @@
+import @IMPORT@
+/-! Print type and (for definitions) value of the constants whose name STRING is listed in @LIST@ (one per line, as
+compare.py prints them, with `HeckeBridge.` standing for `LeanClassics.Hecke.` in the lean_classics package), with
+proofs and instance arguments elided as in the erase-inst dump, so the two packages can be read side by side. -/
+open Lean Meta
+set_option pp.proofs false
+set_option pp.width 200
+set_option maxHeartbeats 0 in
+#eval show MetaM Unit from do
+  let want := (← IO.FS.lines "@LIST@").toList.filter (· ≠ "")
+  let env ← getEnv
+  let byStr : Std.HashMap String Name := env.constants.toList.foldl (init := {}) fun m (n, _) =>
+    m.insert (n.toString.replace "LeanClassics.Hecke." "HeckeBridge.") n
+  let mut out := ""
+  for s in want do
+    match byStr[s]? with
+    | none => out := out ++ s!"=== {s}\nMISSING\n"
+    | some n =>
+      let ci ← getConstInfo n
+      let v := match ci with | .defnInfo d => some d.value | .opaqueInfo d => some d.value | _ => none
+      let t ← ppExpr ci.type
+      let vs ← match v with | some v => do pure s!"{← ppExpr v}" | none => pure "-"
+      let extra := match ci with
+        | .inductInfo i => s!"ctors {i.ctors}"
+        | _ => ""
+      out := out ++ s!"=== {s}\nTYPE {t}\nVALUE {vs}\n{extra}\n"
+      if let .inductInfo i := ci then
+        for c in i.ctors do
+          out := out ++ s!"CTOR {c} : {← ppExpr (← getConstInfo c).type}\n"
+  IO.FS.writeFile "@OUT@" out

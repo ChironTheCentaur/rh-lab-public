@@ -1,0 +1,17 @@
+sha256 4d51d491fa68cbb52f35fff60fa2c8509ca2a2717c1036f81d445524596d7e07  Littlewood/Assembly.lean
+sha256 1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb  Littlewood/Basic.lean
+sha256 54de6cb49c1dfe545f2fb8928a6a930010e1c9a89092f487f19ad66158abb8de  Littlewood/Defs.lean
+sha256 52b8b6877761c001fdca2af694d2fd4cb20b6d2c84adf73644b090579fed716f  Littlewood/Linear.lean
+sha256 500b9f93c3ec33f7279f7f663bf601e8511a6fb4a63cc39755f7b840c3a29c14  Littlewood/Main.lean
+sha256 c83108d3ea5b79de9844744813cc232cdfcd8be63aab482bca7ffa9ab337c042  Littlewood/ZeroFree.lean
+sha256 5e8391c6c5fa74ec37cb074921ae7239dd1e5ae3630730ec88fe44e0ef3474e2  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['imaginaryWeight', 'piNotTwoPi', 'weightFromRight', 'zeroFreeOne', 'zeroOutside']; red=['imaginaryWeight', 'piNotTwoPi', 'weightFromRight', 'zeroFreeOne', 'zeroOutside']; error lines=[19, 26, 31, 36, 43]; stray=[]
+controls/StatementPlant.lean:19:2: error: Type mismatch
+controls/StatementPlant.lean:26:2: error: Type mismatch
+controls/StatementPlant.lean:31:2: error: Type mismatch
+controls/StatementPlant.lean:36:29: error: Application type mismatch: The argument
+controls/StatementPlant.lean:43:2: error: Type mismatch
+STATEMENT PLANT: RED AS PLANTED (5 of 5)
+sha256 465d7e0012e83c8955f595f4e3130cd69ca0c8d77acfa77e640b344276291f68  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

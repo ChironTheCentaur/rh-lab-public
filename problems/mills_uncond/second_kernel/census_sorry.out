@@ -1,0 +1,7 @@
+sha256 e42a2857bf4edd1a63815393b8a0ac27dc8889f4138ea42f4829178014cc1d40
+declarations 7344
+axiom ["propext"] ok
+axiom ["Quot", "sound"] ok
+axiom ["Classical", "choice"] ok
+axiom ["sorryAx"] NOT PERMITTED
+CENSUS VERDICT: FAIL

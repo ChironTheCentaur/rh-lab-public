@@ -1,0 +1,309 @@
+=== Real.definition._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2
+TYPE ℝ → ℝ → Prop
+VALUE fun x x_1 =>
+  match x, x_1 with
+  | { cauchy := x }, { cauchy := y } => Quotient.liftOn₂ x y (fun x1 x2 => x1 < x2) Real.definition._proof_1✝
+
+=== Real.definition.match_1._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2
+TYPE (motive : ℝ → ℝ → Sort u_1) →
+  (x x_1 : ℝ) → ((a b : CauSeq.Completion.Cauchy abs) → motive { cauchy := a } { cauchy := b }) → motive x x_1
+VALUE fun motive x x_1 h_1 => Real.casesOn x fun cauchy => Real.casesOn x_1 fun cauchy_1 => h_1 cauchy cauchy_1
+
+=== Real.wrapped._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2
+TYPE Subtype (Eq Real.definition✝)
+VALUE ⟨Real.definition✝, Real.wrapped._proof_1✝⟩
+
+=== WellFoundedRelation
+TYPE Sort u → Sort (max 1 u)
+VALUE -
+ctors [WellFoundedRelation.mk]
+CTOR WellFoundedRelation.mk : {α : Sort u} → (rel : α → α → Prop) → WellFounded rel → WellFoundedRelation α
+=== WellFoundedRelation.mk
+TYPE {α : Sort u} → (rel : α → α → Prop) → WellFounded rel → WellFoundedRelation α
+VALUE -
+
+=== _private.Mathlib.Basic.Real.Basic.0.Real.lt
+TYPE ℝ → ℝ → Prop
+VALUE Real.wrapped✝.1
+
+=== definition._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.26
+TYPE {α : Type u_1} →
+  {β : Type u_2} →
+    [AddCommMonoid α] →
+      [TopologicalSpace α] → (β → α) → optParam (SummationFilter β) (SummationFilter.unconditional β) → α
+VALUE fun {α} {β} [AddCommMonoid α] [TopologicalSpace α] f L =>
+  if h : Summable f L then
+    if L.HasSupport ∧ (Function.support f ∩ L.support).Finite then finsum (L.support.indicator f)
+    else if HasSum f 0 L then 0 else Exists.choose h
+  else 0
+
+=== wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.25
+TYPE Subtype (Eq @definition✝)
+VALUE ⟨@definition✝, wrapped._proof_1✝⟩
+
+=== AddSemigroup
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [AddSemigroup.mk]
+CTOR AddSemigroup.mk : {G : Type u_2} → [toAdd : Add G] → (∀ (a b c : G), a + b + c = a + (b + c)) → AddSemigroup G
+=== AddSemigroup.mk
+TYPE {G : Type u_2} → [toAdd : Add G] → (∀ (a b c : G), a + b + c = a + (b + c)) → AddSemigroup G
+VALUE -
+
+=== Real.definition._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8
+MISSING
+=== Real.definition.match_1._@.Mathlib.Data.Real.Basic.1138242547._hygCtx._hyg.8
+MISSING
+=== Real.wrapped._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8
+MISSING
+=== _private.Mathlib.Data.Real.Basic.0.Real.lt
+MISSING
+=== cond
+TYPE {α : Sort u} → Bool → α → α → α
+VALUE fun {α} c x y =>
+  match c with
+  | true => x
+  | false => y
+
+=== cond.match_1
+TYPE (motive : Bool → Sort u_1) → (c : Bool) → (Unit → motive true) → (Unit → motive false) → motive c
+VALUE fun motive c h_1 h_2 => Bool.casesOn c (h_2 ()) (h_1 ())
+
+=== definition._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.22
+MISSING
+=== wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.21
+MISSING
+=== AddMonoid.mk
+TYPE {M : Type u_2} →
+  [toZero : Zero M] →
+    [toAdd : Add M] →
+      (∀ (a b c : M), a + b + c = a + (b + c)) →
+        (∀ (a : M), 0 + a = a) →
+          (∀ (a : M), a + 0 = a) →
+            [toNSMul : NSMul M] →
+              autoParam (∀ (x : M), 0 • x = 0) AddMonoid.nsmul_zero._autoParam →
+                autoParam (∀ (n : ℕ) (x : M), (n + 1) • x = n • x + x) AddMonoid.nsmul_succ._autoParam → AddMonoid M
+VALUE -
+
+=== AddZeroClass.mk
+TYPE {M : Type u_2} → [toZero : Zero M] → [toAdd : Add M] → (∀ (a : M), 0 + a = a) → (∀ (a : M), a + 0 = a) → AddZeroClass M
+VALUE -
+
+=== AdjoinRoot.powerBasisAux'
+TYPE {R : Type u_1} → [inst : CommRing R] → {g : Polynomial R} → g.Monic → Module.Basis (Fin g.natDegree) R (AdjoinRoot g)
+VALUE fun {R} [CommRing R] {g} hg =>
+  Module.Basis.ofEquivFun
+    { toFun := fun f i => ((AdjoinRoot.modByMonicHom hg) f).coeff ↑i, map_add' := ⋯, map_smul' := ⋯,
+      invFun := fun c => (AdjoinRoot.mk g) (∑ i, (Polynomial.monomial ↑i) (c i)), left_inv := ⋯, right_inv := ⋯ }
+
+=== ContinuousLinearMap.extend
+TYPE {𝕜 : Type u_1} →
+  {𝕜₂ : Type u_2} →
+    {E : Type u_3} →
+      {F : Type u_4} →
+        {Eₗ : Type u_5} →
+          [inst : AddCommGroup E] →
+            [inst_1 : UniformSpace E] →
+              [IsUniformAddGroup E] →
+                [inst_3 : AddCommGroup F] →
+                  [inst_4 : UniformSpace F] →
+                    [IsUniformAddGroup F] →
+                      [T0Space F] →
+                        [inst_7 : AddCommMonoid Eₗ] →
+                          [inst_8 : UniformSpace Eₗ] →
+                            [ContinuousAdd Eₗ] →
+                              [inst_10 : Semiring 𝕜] →
+                                [inst_11 : Semiring 𝕜₂] →
+                                  [inst_12 : _root_.Module 𝕜 E] →
+                                    [inst_13 : _root_.Module 𝕜₂ F] →
+                                      [inst_14 : _root_.Module 𝕜 Eₗ] →
+                                        [ContinuousConstSMul 𝕜 Eₗ] →
+                                          [ContinuousConstSMul 𝕜₂ F] →
+                                            {σ₁₂ : 𝕜 →+* 𝕜₂} →
+                                              (E →SL[σ₁₂] F) → [CompleteSpace F] → (E →L[𝕜] Eₗ) → Eₗ →SL[σ₁₂] F
+VALUE fun {𝕜} {𝕜₂} {E} {F} {Eₗ} [AddCommGroup E] [UniformSpace E] [IsUniformAddGroup E] [AddCommGroup F] [UniformSpace F]
+    [IsUniformAddGroup F] [T0Space F] [AddCommMonoid Eₗ] [UniformSpace Eₗ] [ContinuousAdd Eₗ] [Semiring 𝕜] [Semiring 𝕜₂]
+    [_root_.Module 𝕜 E] [_root_.Module 𝕜₂ F] [_root_.Module 𝕜 Eₗ] [ContinuousConstSMul 𝕜 Eₗ] [ContinuousConstSMul 𝕜₂ F]
+    {σ₁₂} f [CompleteSpace F] e =>
+  if h : DenseRange ⇑e ∧ IsUniformInducing ⇑e then
+    have cont := ⋯;
+    have eq := ⋯;
+    { toFun := ⋯.extend ⇑f, map_add' := ⋯, map_smul' := ⋯, cont := cont }
+  else 0
+
+=== Finsupp
+TYPE Type u_8 → (M : Type u_9) → [Zero M] → Type (max u_8 u_9)
+VALUE -
+ctors [Finsupp.mk]
+CTOR Finsupp.mk : {α : Type u_8} →
+  {M : Type u_9} →
+    [inst : Zero M] → (support : Finset α) → (toFun : α → M) → (∀ (a : α), a ∈ support ↔ toFun a ≠ 0) → α →₀ M
+=== Finsupp.domLCongr
+TYPE {M : Type u_2} →
+  {R : Type u_4} →
+    [inst : Semiring R] →
+      [inst_1 : AddCommMonoid M] →
+        [inst_2 : _root_.Module R M] → {α₁ : Type u_7} → {α₂ : Type u_8} → α₁ ≃ α₂ → (α₁ →₀ M) ≃ₗ[R] α₂ →₀ M
+VALUE fun {M} {R} [Semiring R] [AddCommMonoid M] [_root_.Module R M] {α₁} {α₂} e => (Finsupp.domCongr e).toLinearEquiv ⋯
+
+=== Finsupp.linearEquivFunOnFinite
+TYPE (R : Type u_8) →
+  (M : Type u_9) →
+    (α : Type u_10) →
+      [Finite α] →
+        [inst : AddCommMonoid M] → [inst_1 : Semiring R] → [inst_2 : _root_.Module R M] → (α →₀ M) ≃ₗ[R] α → M
+VALUE fun R M α [Finite α] [AddCommMonoid M] [Semiring R] [_root_.Module R M] =>
+  let __src := Finsupp.equivFunOnFinite;
+  { toFun := DFunLike.coe, map_add' := ⋯, map_smul' := ⋯, invFun := __src.invFun, left_inv := ⋯, right_inv := ⋯ }
+
+=== List.countP.go._f
+TYPE {α : Type u} → (α → Bool) → (a : List α) → List.below (motive := fun a => ℕ → ℕ) a → ℕ → ℕ
+VALUE fun {α} p a f a_1 =>
+  (match (motive := (x : List α) → ℕ → List.below (motive := fun a => ℕ → ℕ) x → ℕ) a, a_1 with
+    | [], acc => fun x => acc
+    | x :: xs, acc => fun x_1 => if p x = true then x_1.1 (acc + 1) else x_1.1 acc)
+    f
+
+=== MeasureTheory.L1.integralCLM'
+TYPE {α : Type u_1} →
+  {E : Type u_2} →
+    (𝕜 : Type u_4) →
+      [inst : NormedAddCommGroup E] →
+        {m : MeasurableSpace α} →
+          {μ : MeasureTheory.Measure α} →
+            [inst_1 : NormedSpace ℝ E] →
+              [inst_2 : NormedRing 𝕜] →
+                [inst_3 : _root_.Module 𝕜 E] →
+                  [inst_4 : IsBoundedSMul 𝕜 E] →
+                    [SMulCommClass ℝ 𝕜 E] → [CompleteSpace E] → ↥(MeasureTheory.Lp E 1 μ) →L[𝕜] E
+VALUE fun {α} {E} 𝕜 [NormedAddCommGroup E] {m} {μ} [NormedSpace ℝ E] [NormedRing 𝕜] [_root_.Module 𝕜 E] [IsBoundedSMul 𝕜 E]
+    [SMulCommClass ℝ 𝕜 E] [CompleteSpace E] =>
+  (MeasureTheory.L1.SimpleFunc.integralCLM' α E 𝕜 μ).extend (MeasureTheory.Lp.simpleFunc.coeToLp α E 𝕜)
+
+=== MeasureTheory.Lp
+TYPE {α : Type u_7} →
+  (E : Type u_6) →
+    {m : MeasurableSpace α} →
+      [inst : NormedAddCommGroup E] →
+        ENNReal → (μ : autoParam (MeasureTheory.Measure α) MeasureTheory.Lp._auto_1) → AddSubgroup (α →ₘ[μ] E)
+VALUE fun {α} E {m} [NormedAddCommGroup E] p μ =>
+  { carrier := {f | MeasureTheory.eLpNorm (↑f) p μ < ⊤}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+
+=== MeasureTheory.MemLp
+TYPE {α : Type u_1} →
+  {ε : Type u_2} →
+    {m0 : MeasurableSpace α} →
+      [ENorm ε] →
+        [TopologicalSpace ε] →
+          (α → ε) → ENNReal → autoParam (MeasureTheory.Measure α) MeasureTheory.MemLp._auto_1 → Prop
+VALUE fun {α} {ε} {m0} [ENorm ε] [TopologicalSpace ε] f p μ => MeasureTheory.eLpNorm f p μ < ⊤
+
+=== MeasureTheory.eLpNorm
+TYPE {α : Type u_1} →
+  {ε : Type u_2} →
+    [ENorm ε] →
+      [TopologicalSpace ε] →
+        {x : MeasurableSpace α} →
+          (α → ε) → ENNReal → autoParam (MeasureTheory.Measure α) MeasureTheory.eLpNorm._auto_1 → ENNReal
+VALUE fun {α} {ε} [ENorm ε] [TopologicalSpace ε] {x} f p μ =>
+  if MeasureTheory.AEStronglyMeasurable f μ then
+    if p = 0 then 0 else if p = ⊤ then MeasureTheory.eLpNormEssSup f μ else MeasureTheory.eLpNorm' f p.toReal μ
+  else ⊤
+
+=== Monoid.mk
+TYPE {M : Type u_2} →
+  [toOne : One M] →
+    [toMul : Mul M] →
+      (∀ (a b c : M), a * b * c = a * (b * c)) →
+        (∀ (a : M), 1 * a = a) →
+          (∀ (a : M), a * 1 = a) →
+            [toNPow : NPow M] →
+              autoParam (∀ (x : M), x ^ 0 = 1) Monoid.npow_zero._autoParam →
+                autoParam (∀ (n : ℕ) (x : M), x ^ (n + 1) = x ^ n * x) Monoid.npow_succ._autoParam → Monoid M
+VALUE -
+
+=== MulOneClass.mk
+TYPE {M : Type u_2} → [toOne : One M] → [toMul : Mul M] → (∀ (a : M), 1 * a = a) → (∀ (a : M), a * 1 = a) → MulOneClass M
+VALUE -
+
+=== OAI.SevenEighths.ThetaProduct.rescale._proof_1
+TYPE ∀ (P : WeakFEPair ℂ),
+  ContinuousOn P.f (Set.Ioi 0) →
+    ∀ (u : ℝ),
+      0 < u → MeasureTheory.LocallyIntegrableOn (P.f ∘ fun x => u * x) (fun x => Real.lt✝ 0 x) MeasureTheory.volume
+VALUE -
+
+=== OAI.SevenEighths.ThetaProduct.rescale._proof_2
+TYPE ∀ (P : WeakFEPair ℂ),
+  ContinuousOn P.g (Set.Ioi 0) →
+    ∀ (u : ℝ),
+      0 < u → MeasureTheory.LocallyIntegrableOn (P.g ∘ fun x => u⁻¹ * x) (fun x => Real.lt✝ 0 x) MeasureTheory.volume
+VALUE -
+
+=== Polynomial.coeff
+TYPE {R : Type u} → [inst : Semiring R] → Polynomial R → ℕ →₀ R
+VALUE fun {R} [Semiring R] x =>
+  match x with
+  | { toFinsupp := p } => p.coeff
+
+=== Polynomial.leadingCoeff
+TYPE {R : Type u} → [inst : Semiring R] → Polynomial R → R
+VALUE fun {R} [Semiring R] p => p.coeff p.natDegree
+
+=== Polynomial.sum
+TYPE {R : Type u} → [inst : Semiring R] → {S : Type u_1} → [AddCommMonoid S] → Polynomial R → (ℕ → R → S) → S
+VALUE fun {R} [Semiring R] {S} [AddCommMonoid S] p f => ∑ n ∈ p.support, f n (p.coeff n)
+
+=== tsum
+TYPE {α : Type u_4} →
+  {β : Type u_5} →
+    [AddCommMonoid α] →
+      [TopologicalSpace α] → (β → α) → optParam (SummationFilter β) (SummationFilter.unconditional β) → α
+VALUE wrapped✝.1
+
+=== AddMonoid
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [AddMonoid.mk]
+CTOR AddMonoid.mk : {M : Type u_2} →
+  [toZero : Zero M] →
+    [toAdd : Add M] →
+      (∀ (a b c : M), a + b + c = a + (b + c)) →
+        (∀ (a : M), 0 + a = a) →
+          (∀ (a : M), a + 0 = a) →
+            [toNSMul : NSMul M] →
+              autoParam (∀ (x : M), 0 • x = 0) AddMonoid.nsmul_zero._autoParam →
+                autoParam (∀ (n : ℕ) (x : M), (n + 1) • x = n • x + x) AddMonoid.nsmul_succ._autoParam → AddMonoid M
+=== Monoid
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [Monoid.mk]
+CTOR Monoid.mk : {M : Type u_2} →
+  [toOne : One M] →
+    [toMul : Mul M] →
+      (∀ (a b c : M), a * b * c = a * (b * c)) →
+        (∀ (a : M), 1 * a = a) →
+          (∀ (a : M), a * 1 = a) →
+            [toNPow : NPow M] →
+              autoParam (∀ (x : M), x ^ 0 = 1) Monoid.npow_zero._autoParam →
+                autoParam (∀ (n : ℕ) (x : M), x ^ (n + 1) = x ^ n * x) Monoid.npow_succ._autoParam → Monoid M
+=== AddZeroClass
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [AddZeroClass.mk]
+CTOR AddZeroClass.mk : {M : Type u_2} → [toZero : Zero M] → [toAdd : Add M] → (∀ (a : M), 0 + a = a) → (∀ (a : M), a + 0 = a) → AddZeroClass M
+=== MulOneClass
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [MulOneClass.mk]
+CTOR MulOneClass.mk : {M : Type u_2} → [toOne : One M] → [toMul : Mul M] → (∀ (a : M), 1 * a = a) → (∀ (a : M), a * 1 = a) → MulOneClass M
+=== AddSemigroup
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [AddSemigroup.mk]
+CTOR AddSemigroup.mk : {G : Type u_2} → [toAdd : Add G] → (∀ (a b c : G), a + b + c = a + (b + c)) → AddSemigroup G
+=== Semigroup
+TYPE Type u_2 → Type u_2
+VALUE -
+ctors [Semigroup.mk]
+CTOR Semigroup.mk : {G : Type u_2} → [toMul : Mul G] → (∀ (a b c : G), a * b * c = a * (b * c)) → Semigroup G

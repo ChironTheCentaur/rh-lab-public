@@ -1,0 +1,23 @@
+{
+ "n": 62,
+ "g": 10,
+ "cnf_sha256": "813873c61a43de350aaadc8e7a86059115c54c63b82955455c32a7d29e1e1dfb",
+ "lrat_sha256": "not recorded (proof deleted after s VERIFIED for disk)",
+ "drat_sha256": "1d30581d6a17f520e3b81b8ccc69723daca7bbb4c1cd27ecc7f19300ffb6239b",
+ "checks": {
+  "cnf_valid": true,
+  "cadical_lrat_unsat": true,
+  "lrat_check": true,
+  "cadical_drat_unsat": true,
+  "drat_trim": true,
+  "cnf_unchanged": true,
+  "models": "none"
+ },
+ "validate": "n=62 g=10 header=['p', 'cnf', '1891', '1218098'] clauses=1218098 {'CYC': {3: 37820, 4: 35716, 5: 2064, 6: 187350, 7: 8344, 8: 747756, 9: 24548}, 'AM3': 59086, 'AL3': 113459, 'BFS': 1955, 'BLK': 0} unsound=0",
+ "sec_drat_stage": [
+  1768,
+  6023
+ ],
+ "note": "LRAT half by certify.sh; DRAT half by drat_stage.sh",
+ "verdict": "CERTIFIED"
+}

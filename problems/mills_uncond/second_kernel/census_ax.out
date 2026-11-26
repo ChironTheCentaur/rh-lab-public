@@ -1,0 +1,7 @@
+sha256 a3c1d0748df21a0dd70337cae8861764e9b081040e80fd9303179d7a70e1d5b5
+declarations 10978
+axiom ["propext"] ok
+axiom ["Quot", "sound"] ok
+axiom ["Classical", "choice"] ok
+axiom ["NanodaPlant", "plantAx"] NOT PERMITTED
+CENSUS VERDICT: FAIL

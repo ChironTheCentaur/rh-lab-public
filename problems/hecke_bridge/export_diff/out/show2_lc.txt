@@ -1,0 +1,38 @@
+=== OAI.SevenEighths.ThetaProduct.rescale._proof_1
+TYPE ∀ (P : WeakFEPair ℂ),
+  ContinuousOn P.f (Set.Ioi 0) →
+    ∀ (u : ℝ),
+      0 < u → MeasureTheory.LocallyIntegrableOn (P.f ∘ fun x => u * x) (fun x => Real.lt✝ 0 x) MeasureTheory.volume
+VALUE -
+
+=== OAI.SevenEighths.ThetaProduct.rescale._proof_2
+TYPE ∀ (P : WeakFEPair ℂ),
+  ContinuousOn P.g (Set.Ioi 0) →
+    ∀ (u : ℝ),
+      0 < u → MeasureTheory.LocallyIntegrableOn (P.g ∘ fun x => u⁻¹ * x) (fun x => Real.lt✝ 0 x) MeasureTheory.volume
+VALUE -
+
+=== Polynomial.leadingCoeff
+TYPE {R : Type u} → [inst : Semiring R] → Polynomial R → R
+VALUE fun {R} [Semiring R] p => p.coeff p.natDegree
+
+=== Polynomial.sum
+TYPE {R : Type u} → [inst : Semiring R] → {S : Type u_1} → [AddCommMonoid S] → Polynomial R → (ℕ → R → S) → S
+VALUE fun {R} [Semiring R] {S} [AddCommMonoid S] p f => ∑ n ∈ p.support, f n (p.coeff n)
+
+=== MeasureTheory.Lp
+TYPE {α : Type u_7} →
+  (E : Type u_6) →
+    {m : MeasurableSpace α} →
+      [inst : NormedAddCommGroup E] →
+        ENNReal → (μ : autoParam (MeasureTheory.Measure α) MeasureTheory.Lp._auto_1) → AddSubgroup (α →ₘ[μ] E)
+VALUE fun {α} E {m} [NormedAddCommGroup E] p μ =>
+  { carrier := {f | MeasureTheory.eLpNorm (↑f) p μ < ⊤}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+
+=== AdjoinRoot.powerBasisAux'
+TYPE {R : Type u_1} → [inst : CommRing R] → {g : Polynomial R} → g.Monic → Module.Basis (Fin g.natDegree) R (AdjoinRoot g)
+VALUE fun {R} [CommRing R] {g} hg =>
+  Module.Basis.ofEquivFun
+    { toFun := fun f i => ((AdjoinRoot.modByMonicHom hg) f).coeff ↑i, map_add' := ⋯, map_smul' := ⋯,
+      invFun := fun c => (AdjoinRoot.mk g) (∑ i, (Polynomial.monomial ↑i) (c i)), left_inv := ⋯, right_inv := ⋯ }
+

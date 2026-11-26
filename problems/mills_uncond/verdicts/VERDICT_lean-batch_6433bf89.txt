@@ -1,0 +1,110 @@
+PASS: mills_uncond: 19 checks passed, 5 planted controls red as planted, 29 self-plants caught
+
+## checks
+PASS	run.spec_bound	EXIT.json spec_sha256 320697d188c4bf18 vs spec.json 320697d188c4bf18
+PASS	steps.set	8 steps, sets equal
+PASS	step.pydeps	rc=0 expected 0
+PASS	step.build	rc=0 expected 0
+PASS	step.audit	rc=0 expected 0
+PASS	step.audit_plant	rc=0 expected 0
+PASS	census.replay	6 of 6 items recorded, all as expected
+RED-AS-PLANTED	control.replay:LabkitKernelPlant	rc=1
+PASS	step.full_census	rc=0 expected 0
+PASS	census.full_replay	9 of 9 items recorded, all as expected
+RED-AS-PLANTED	control.full_replay:KPLANT	rc=1
+PASS	step.full_glue	rc=0 expected 0
+PASS	pins[0]	problems/mills_uncond HEAD 6433bf8987f9 vs pinned 6433bf8987f9
+PASS	pins[1]	problems/mills_uncond/lean-toolchain contains 'leanprover/lean4:v4.35.0'
+PASS	pins[2]	mathlib rev 56a005855ea1 vs pinned 56a005855ea1
+PASS	label	label names no commit
+RED-AS-PLANTED	control.axioms[0]:Plants.plant_sorry	axioms ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']
+RED-AS-PLANTED	control.axioms[0]:Plants.plant_axiom	axioms ['Plants.badAxiom', 'Quot.sound', 'propext']
+PASS	axioms[0]	14 names, axioms within ['Classical.choice', 'Quot.sound', 'propext']
+RED-AS-PLANTED	axioms[1]	PlantedSorry.mills_exists_least: depends on sorryAx
+PASS	forbidden[0]	0 hits in 5 files
+PASS	logs[0]	required patterns present, forbidden absent
+PASS	logs[1]	required patterns present, forbidden absent
+PASS	logs[2]	required patterns present, forbidden absent
+
+## self-plants (each check re-run on a mutated copy of its real input; must go red)
+CAUGHT	steps.set	an extra unjudged step
+CAUGHT	step.pydeps	rc set to a wrong value
+CAUGHT	step.build	rc set to a wrong value
+CAUGHT	step.audit	rc set to a wrong value
+CAUGHT	step.audit_plant	rc set to a wrong value
+CAUGHT	census.replay	record of MillsUncond.Vendor.Construction dropped
+CAUGHT	census.replay	MillsUncond.Vendor.Construction rc set to 1
+CAUGHT	census.replay	expected count off by one
+CAUGHT	census.replay.control	planted LabkitKernelPlant exits 0
+CAUGHT	step.full_census	rc set to a wrong value
+CAUGHT	census.full_replay	record of P05 dropped
+CAUGHT	census.full_replay	P05 rc set to 1
+CAUGHT	census.full_replay	expected count off by one
+CAUGHT	census.full_replay.control	planted KPLANT exits 0
+CAUGHT	step.full_glue	rc set to a wrong value
+CAUGHT	pins[0]	pinned commit altered
+CAUGHT	pins[1]	pinned text removed
+CAUGHT	pins[2]	pinned rev altered
+CAUGHT	label	'on main' set to an older main commit 55c45f09
+CAUGHT	axioms[0].plant	Plants.plant_sorry reported axiom-free
+CAUGHT	axioms[0].plant	Plants.plant_axiom reported axiom-free
+CAUGHT	axioms[0]	sorryAx line for Mills.exists_isMinMills_of_exists
+CAUGHT	axioms[0]	an expected name with no report
+CAUGHT	forbidden[0]	`sorry` appended to MillsUncond/Main.lean
+CAUGHT	logs[0]	text matching /^Build completed successfully/ removed
+CAUGHT	logs[0]	sample for /^error/ appended
+CAUGHT	logs[0]	sample for /declaration uses .sorry./ appended
+CAUGHT	logs[1]	text matching /^PYDEPS OK: / removed
+CAUGHT	logs[2]	text matching /^PASS: full replay of MillsUncond\.Main: / removed
+
+## inputs read (sha256)
+464e3ff9f60c0f92c5120dd2565e663c255e76b39fb54b2a3ee85200e06c66fe  problems/mills_uncond/MillsUncond/Main.lean
+462be1c76179fbb141dfbe371f11fcbe78961e6325fd91dec60d84626a99e277  problems/mills_uncond/MillsUncond/PrimeIntervalScaled.lean
+ccd3a402314c92b6e8695bc72ca44680f4c47234a7bb81f66a8a955254bebb7e  problems/mills_uncond/MillsUncond/Vendor/Construction.lean
+8471dab64e9276f52c8e096ce97cb8dd501a80eda07d06dfda27a8539a50f205  problems/mills_uncond/MillsUncond/Vendor/Defs.lean
+8c2741e16e28e1d68b09e3c429d85880126468b52a5f88e45969a8dbdcd8f3d6  problems/mills_uncond/MillsUncond/Vendor/Least.lean
+38547b6a3f33d18d0a4dac0ada97d7fe6760e21b66ef7d006784848b27486b0d  problems/mills_uncond/lake-manifest.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  problems/mills_uncond/lean-toolchain
+5891c54aebb4c7a2446a38572b9444bceca7e76e518331d5f9c3f2fd6e156744  <tmp>
+808408c2c5c0ae488c82c9fce3f941be181ae24df052eebc8a54c6cb640b54ce  <tmp>
+776afa4e357a8712e9192fd1ad20074073130ee39d0dcdefb200667529d2796e  <tmp>
+27d93a1469c5131c2c14d9e6064f0ab043eeedeea3965f843b82642d22bf1cd8  <tmp>
+28fd1b4e3c21e43c254568eed46fe58f9b587afc08e918475d8601c52cf04764  <tmp>
+ae0c6c1feebb9cc89b81da23f6cb68e56ac1faf4763e0516e33090c9ab752ccc  <tmp>
+b2c5d8fa39dd0293e46cd3aa6304205b43e983c3a3b5c45bf2f7da95ac07be2b  <tmp>
+a9f6177566269d534f0bba5f22c8a09a81db698fb7e297d0657aa2e5a9d114f3  <tmp>
+c3fc45dc2299a811d1eb48dee0b9ebd8be8d45cade6cbaa900587af0495431a4  <tmp>
+ad3cc15332499a1ffdf84cf91edfd8bb602bc1f25d0377beba3cd7c8cf5ca907  <tmp>
+d30e06c8a3ffb8c76a297905a1089b2bba941757be8b5160510871b64deb9aa4  <tmp>
+a0284cdae2b0321849ef52d9271d99c6f357d72aea41d312d0e1c7a135fe086f  <tmp>
+24b38361f8b9811ba998ce77211d345e32d6e2d6c634158ba3c7799a35d6365b  <tmp>
+732e3dbbbe898efd8451128afa3f0e560c282195f72322d584e2bcafa7819da3  <tmp>
+980e6189b2fd32850f69bd225c5ab8633f02878004849aff9ec0ddb0a5485953  <tmp>
+f6ce62b367c29a4fce8134b12412731b2489e81597a4f5bc3d99afcb390967dd  <tmp>
+0684fa79460d34182261484ddb51e0028d628ac27ed03b969965a219ef93da60  <tmp>
+ae45e461eac28cd8fc5afce7d01c0a78855af493c6031102b2fc430070855d0f  <tmp>
+f4d69751a24575da834847682e58fb72ef28ac45c3f2de74a56e51bad31a2c6d  <tmp>
+a26d2896e7831e782c14ee4a192942045687a796b5dd89e0bb9be18ae7814bfb  <tmp>
+8c2096e09c6ee93c8f658e706c2674e5bfeb7f368ded2b52c3dbdad72b35305b  <tmp>
+6563025167bfd9aba190aa6554068478b3cd7ac3792b9dba5e304fa5f5779b61  <tmp>
+85b708b47757a91f555a1e05e7ab9c3603753aad2651bd73364272f46673a83d  <tmp>
+7b875a431feb535ea65edc12dafa4dc44d9b16ad1e7ebfa0f3ac827a88556a1b  <tmp>
+f42551a868ef363c9f792d54a73a678b7966511d94482c705f3fd05bf0967cd1  <tmp>
+8d9e6a4913e15c4052fbeb6c7fcb0cc13ce713756693827c2853658a7174b59f  <tmp>
+3ae8726a823b5f1f07df81b6e369059b2648890a2fcc60721de607bd70cfa29d  <tmp>
+3e475b68633fddc9f95b49ed27be59d51cb2a3938c9d4541cf00b5ac15066964  <tmp>
+306a75a4fc088e7ecea1138fa0a108fcd3d5a963a2a2fc9ddcb74bcda6fb5f0e  <tmp>
+223fe90f119023fffdc6d666b2194898b7b2e75779f64684457c2666f5003e20  <tmp>
+2f95293ac65683b73050b63dacec672359d57121c93c27f6bab8a3d1dbc8dfb9  <tmp>
+1a40dcb07a994fbab50132bc40a9a223ccd19dc2ea58fb0ded6a6522331081ba  <tmp>
+2ce531539c0bcab1a882804c780145781cedf5c1391b320b4c6b2a2fcc5c1ca1  <tmp>
+fd8de07fcbbade27db2d6f13216944de78eb26e995ee801e626dd718a1aa70f7  <tmp>
+320697d188c4bf185dc9470c6acd355920e1704399f60b8d4444571a7af63cfb  <tmp>
+
+## tool (sha256)
+626989643af995972da4312033f8ee04ccdb0b49af9676ea7e39024e02e30aa4  labkit/runverdict.py
+425edcf3ce7f92472abbb9fa49b61288fce856b51d0be6f76c1bca9462b36d70  labkit/runner.py
+5b16cf17d2eceaa32c804a5366aa69af43ba763b789aa36b5e72f6f147ad954d  labkit/leanax.py
+dfd709ab24835b766d071faa9a2e5b40ae4894eeb85a1880a87c15027baaf255  labkit/leanscan.py
+ea660b555d43a917447b6690a7c25885cbd73b1908373153103c466e70db6478  labkit/sums.py
+b571ad62e26f11fe21f3e1fd3685d2893f56eeebd9c73787a5abd86599ea70a9  labkit/precision.py

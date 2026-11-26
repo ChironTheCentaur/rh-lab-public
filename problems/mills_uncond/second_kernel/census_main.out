@@ -1,0 +1,10 @@
+sha256 8e9bc77dc4530aae05aec271dc9667786fe2ea117c455c694aeb19655dffc985
+declarations 70210
+axiom ["propext"] ok
+axiom ["Quot", "sound"] ok
+axiom ["Classical", "choice"] ok
+required MillsUncond.mills_exists' declared
+required MillsUncond.mills_exists_least declared
+required MillsUncond.eventually_prime_between_cubes declared
+required MillsUncond.eventually_prime_interval_two_thirds declared
+CENSUS VERDICT: PASS

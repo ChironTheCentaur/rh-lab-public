@@ -1,0 +1,1 @@
+{"n": 30, "g": 8, "mode": "enum", "verdict": "UNSAT", "iterations": 1293, "blocked_cycles": 19664, "models": 1024, "sec": 1.08}

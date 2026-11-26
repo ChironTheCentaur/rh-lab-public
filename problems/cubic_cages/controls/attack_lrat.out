@@ -1,0 +1,22 @@
+pristine: s VERIFIED  ok
+20%: flip literal: FAILED: step 163804: no conflict  caught
+20%: drop literal: FAILED: step 163804: no conflict  caught
+20%: drop hint: FAILED: step 163804: no conflict  caught
+20%: negative hint: FAILED: RAT hint in 163804  caught
+50%: flip literal: FAILED: step 164050: no conflict  caught
+50%: drop literal: FAILED: step 164050: no conflict  caught
+50%: drop hint: FAILED: step 164050: no conflict  caught
+50%: negative hint: FAILED: RAT hint in 164050  caught
+80%: flip literal: FAILED: step 164388: hint 86629 not unit  caught
+80%: drop literal: FAILED: step 164388: hint 153967 not unit  caught
+80%: drop hint: FAILED: step 164388: no conflict  caught
+80%: negative hint: FAILED: RAT hint in 164388  caught
+last: flip literal: FAILED: step 164551: hint 163813 not unit  caught
+last: drop literal: FAILED: step 164551: hint 163779 not unit  caught
+last: drop hint: FAILED: step 164551: no conflict  caught
+last: negative hint: FAILED: RAT hint in 164551  caught
+empty clause: drop last hint: FAILED: step 164562: no conflict  caught
+truncated before empty clause: FAILED: no empty clause  caught
+input clause 160182 flipped: FAILED: step 164277: hint 74258 not unit  caught
+mutants=19 problems=0
+ATTACK PASS

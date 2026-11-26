@@ -1,0 +1,9 @@
+pristine: VALID
+C7 clause: INVALID  caught
+open path of 6 edges: INVALID  caught
+AL3 minus one literal: INVALID  caught
+AM3 across two vertices: INVALID  caught
+BFS clause altered: INVALID  caught
+fake BLK (prism-like cubic edge set): INVALID  caught
+header off by one: INVALID  caught
+ATTACK PASS

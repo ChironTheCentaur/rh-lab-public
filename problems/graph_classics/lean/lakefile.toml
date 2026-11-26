@@ -1,0 +1,10 @@
+name = "GraphClassics"
+defaultTargets = ["GraphClassics"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "49fd9dee36e7bbf345fe7981d2de6aeeb591f75b"
+
+[[lean_lib]]
+name = "GraphClassics"

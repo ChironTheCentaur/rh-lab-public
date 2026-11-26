@@ -36,6 +36,7 @@ nothing exists.
 | **Newman's conjecture Λ ≥ 0** (Rodgers–Tao 2020; the proof here follows Dobner 2020) | `DbnConverse.Dobner.newmanConjecture` | none found. facebookresearch/atlas-lean lists it as wanted, not proved; competemath/tengoku @`4278ae62` formalises pieces of the Polymath 15 upper-bound argument, a different result |
 | **RH ⟺ Λ = 0** (from the two above) | `DbnConverse.riemannHypothesis_iff_deBruijnNewmanConstant_eq_zero` | none found |
 | **Littlewood 1914, with his rate.** π(n) − Li(n) exceeds c₀√n·ℓ(n)/log n infinitely often, and falls below −c₀√n·ℓ(n)/log n infinitely often, where ℓ(n) = log log log n and c₀ = 1/(1024π²) | `LeanClassics.PiLiRateLower.primeCounting_sub_Li_rate_omega_pm` | `sorry` statements only (sign changes, no rate): google-deepmind/formal-conjectures `littlewood_pi_minus_li_infinite_sign_changes`; bjbraams/lean-DLMF @`1585f72` `primePi_sub_li_sign_changes`. No proof found |
+| **Littlewood 1914 in formal-conjectures' exact wording**: π(n) > li(n) for infinitely many n, and π(n) < li(n) for infinitely many n. The statement is google-deepmind/formal-conjectures' `littlewood_pi_minus_li_infinite_sign_changes` token for token (commit `9097e2f9`, there with proof `sorry`), with their two definitions of li copied verbatim; derived from the rate theorem above | `LittlewoodFC.littlewood_pi_minus_li_infinite_sign_changes` | `sorry` statements only (listed in the row above). No proof found |
 | **Littlewood 1914 for θ.** θ(t) − t exceeds (κ(t)/10)√t and falls below −(κ(t)/10)√t for arbitrarily large t, where κ(t) = c₀ log log log t | `LeanClassics.PiLiPsiRate.theta_sub_rate_omega_pm` | none found |
 | **Mills' theorem** (Mills 1947): some A > 1 makes ⌊A^{3^n}⌋ prime for every n ≥ 1, and a least such A exists | `MillsUncond.mills_exists'`, `MillsUncond.mills_exists_least` | formal-conjectures states both (`sorry`); ryankalfus/rh-mills-cubes-lean proves them under RH. No proof without RH found. Ours is assembled from others' parts: TomasOrtega/Sidon's unconditional primes in [x − 128x^{2/3}, x] and ryankalfus's Mills construction (both Apache-2.0, credited in the package). The whole closure, Sidon included, passed a full Lean kernel replay and two independent kernels (nanoda, con-leche) |
 | **Connes–van Suijlekom, Theorem 5.6(ii)** (arXiv:2511.23257): for a positive semidefinite matrix of their form whose kernel is spanned by ξ ≠ 0, every zero of ξ̂ is real | `ConnesCvS.cvsTheorem56` | none found |
@@ -82,6 +83,7 @@ direction in Lean, the last column says so.
 | Turán inequalities γ(m)γ(m+2) ≤ γ(m+1)² for the Taylor coefficients of Ξ (Csordas–Norfolk–Varga 1986) | `XiTuran.xiGamma_turan` | none found (reinmann-palomar derives them from a named Toeplitz hypothesis) |
 | Every degree-3 Jensen polynomial of Ξ is hyperbolic, for every n (Chasse 2013; Griffin–Ono–Rolen–Thorner–Tripp–Wagner 2019) | `XiJensen3.isHyperbolic_jensenPoly_three_xiGamma` | none found |
 | For every degree d, the Jensen polynomials of Ξ are hyperbolic for all large n (Griffin–Ono–Rolen–Zagier 2019, Theorem 1) | `XiJensenLarge.xiGamma_eventually_isHyperbolic` | none found |
+| The cubic cage of girth 7 has 24 vertices: n(3,7) = 24, attained by the McGee graph (McGee 1960; lower bound on paper via Hoffman–Singleton 1960). Proved in Lean with no SAT step, including that no cubic graph on 22 vertices has girth ≥ 7 | `GraphClassics.CubicCages.cage_seven`, `GraphClassics.CubicCages.not_mem_cubicGirth_seven_22` | none found; Mathlib has `SimpleGraph.girth` but no cage values |
 | Havil's conjecture is false (Sondow) | `LeanClassics.Havil.not_havilConjecture` | none found |
 | Ihara's theorem: for a (q+1)-regular graph, the Ihara zeta function satisfies its Riemann hypothesis iff the graph is Ramanujan | `LeanClassics.IharaRamanujan.ihara_rh_iff_ramanujan` (hypotheses: q ≥ 1, regular graph) | none found |
 
@@ -95,13 +97,32 @@ RESTS_ON_GRH versions; the third column names them.
 | \|S(T)\| = O(log T / log log T), S(T) the argument of ζ on the critical line (Littlewood 1924) | `LeanClassics.SBound.riemannHypothesis_S_bound` | `RestsOnGRH.riemannHypothesis_S_bound_onGRH` | none found. AIOvernight/rh-implies-lindelof @`c83edd7` proves the related bound log\|ζ(1/2+it)\| ≤ C log t / log log t, not S(T) |
 | gaps between consecutive zeros of ζ are O(1/log log T) (Littlewood 1924) | `LeanClassics.SBound.zero_gap` | `RestsOnGRH.zero_gap_onGRH` | none found |
 | **Not taken from a specific paper.** #{n ≤ N squarefree} = 6N/π² + O(N^{2/5+ε}). Sharper exponents under RH are in the literature; ours is not the best known | `LeanClassics.SquarefreeRH.card_squarefree_sub_le_of_RH` | `RestsOnGRH.card_squarefree_sub_le_onGRH` | none found |
+| A prime between n^2.9 and (n+1)^2.9 for every n ≥ 1 (the RH argument is Cramér's 1920 method; below n = 9,000,000 one Pocklington certificate per n, checked by the Lean kernel without `native_decide`) | `RhKPowers.exists_prime_between_rpow_of_RH` | not yet built | for k = 3, ryankalfus/rh-mills-cubes-lean (Lean, under RH; on paper Caldwell–Cheng 2005). The smallest k proved under RH in the literature was not checked, so we claim only a formal proof for a k below 3 |
 | Lindelöf hypothesis ⇒ density hypothesis N(σ, T) = O(T^{2(1−σ)+ε}) (Ingham 1940). Hypothesis: Lindelöf, not RH | `LeanClassics.DensityHyp.densityHypothesis_of_lindelof` | not applicable | none found |
-| Partial Li criterion: if every zero with \|Im ρ\| ≤ 3000175332800 is on the critical line, then λₙ > 0 for 1 ≤ n ≤ 9.5269·10²⁶. The hypothesis is a computation (Platt–Trudgian) not proved in Lean; the half-plane input is GTimG/QuasiRiemannTracker's. Superseded under full RH by Li for all n | `LeanClassics.QuasiRHTrkUncond.liCoeff_pos_of_RH_H_trkW` | not applicable | none found |
+| Partial Li criterion: if every zero with \|Im ρ\| ≤ 3000175332800 is on the critical line, then λₙ > 0 for 1 ≤ n ≤ 9.5269·10²⁶. The hypothesis is a computation (Platt–Trudgian) not proved in Lean; the half-plane input is GTimG/QuasiRiemannTracker's. Superseded under full RH by Li for all n | `LeanClassics.QuasiRHTrkUncond.liCoeff_pos_of_RH_H_trkW` (checked in the private repository; its package is not in this release) | not applicable | none found |
 | Connes' finite-window Weil matrix QW_λ^N is positive semidefinite for every window and every N, and its least Rayleigh quotient ε(L, N) converges as N → ∞ (Connes and coauthors' finite-window form of Weil positivity) | `LeanClassics.ConnesQW.QW_posSemidef_of_RH'`, `LeanClassics.ConnesQW.tendsto_eps_of_RH` | `RestsOnGRH.QW_posSemidef_onGRH'`, `RestsOnGRH.tendsto_eps_onGRH` | none found |
 | Connes–van Suijlekom: their convergence statement (open) implies RH. Here the hypothesis is the convergence statement, not RH | `ConnesCvS.riemannHypothesis_of_cvsConvergence` | not applicable | none found |
 | **Not from a paper.** The weighted Nyman–Beurling distance on the line Re s = σ (1/2 < σ < 1) lies between κM^{−(2σ−1)−η} and CM^{−(2σ−1)+η}, for every η > 0 | `LeanClassics.NymanLower.nymanWeighted_exponent_of_RH` | `RestsOnGRH.nymanWeighted_exponent_onGRH` | none found |
 
 The Volchkov, Weil, Nyman and Báez-Duarte criteria are proved in both directions; see section 1b.
+
+### 2b. A numerical certificate (interval arithmetic, not Lean)
+
+Carneiro–Milinovich–Soundararajan (CMS, arXiv:1708.04122) bound the prime-gap lim sup under RH by 1/C⁺(B), where
+C⁺(A) is an extremal constant over test functions and B ≤ 36/11 (Iwaniec). A better test function gives a better
+constant. Our test functions are certified with exact rationals and Arb interval arithmetic (`problems/rh_shortint`,
+`rung1/cert.py`), with planted controls, and an independent red-team read confirmed them. The C⁺ bounds hold with no
+hypothesis. The gap constant is CMS's theorem, so it is **conditional on RH**.
+
+| source | C⁺(36/11) ≥ | lim sup (p_{n+1} − p_n)/(√p_n log p_n) under RH ≤ | C⁺(4) ≥ |
+|---|---|---|---|
+| CMS 2019 | 25/21 | 21/25 | 1.1405 |
+| Chirre–Pereira–de Laat 2021 (arXiv:2005.02393), the latest per the 2024 survey arXiv:2411.05095 | 1.1965 | 0.8358 | 1.17233 |
+| **this work** | **1.1987** | **0.8343** | **1.1745** |
+| where the method stops (our certified upper bounds on C⁺, so no test function can do better) | ≤ 1.2477 | ≥ 0.8015 | ≤ 1.2277 |
+
+This is a better test function in a published method, a small gain over Chirre–Pereira–de Laat, not a new method.
+Lean has the related explicit form for every x ≥ 4 (CMS's 22/25: senamakel/cramer-rh); it does not address C⁺.
 
 ## 3. Machine checks we ran on the Lean proof of RH and Dirichlet GRH
 
@@ -156,8 +177,8 @@ libraries, which the same Lean kernel checks.
 ## 6. In progress, and how to check
 
 In progress, not results yet: Euler's idoneal list complete with no hypothesis (long check still running; not
-unique: LW56e2/Idoneal-Completeness proved the formal-conjectures statement on 2026-11-16); under RH, a prime between
-n^2.9 and (n+1)^2.9 for every n; a mod-4 prime race, first rung; under RH, Oppermann's and Legendre's conjectures fail
+unique: LW56e2/Idoneal-Completeness proved the formal-conjectures statement on 2026-11-16); the mod-4 prime race
+(its first rung, the definitions and the passage to L(s, χ₄), has landed); under RH, Oppermann's and Legendre's conjectures fail
 for at most O(log³ N) of n ≤ N. Nothing in this list is claimed until it passes its scripted check and lands.
 
 Each package is a Lake project with pinned Lean and Mathlib. For `problems/lean_classics`:
@@ -169,7 +190,7 @@ bash audit.sh            # must print AUDIT PASS: every audited theorem uses onl
 bash audit.sh --plant    # control: a planted sorry, must print AUDIT FAIL
 ```
 
-The other packages (`problems/dbn_converse`, `problems/connes_cvs`, `problems/mills_uncond`, `problems/speiser_iff`, `problems/nicolas_rh`, `problems/jensen_polya`, `problems/xi_turan`, `problems/xi_jensen3`, `problems/xi_jensen_large`) each have an `AxiomAudit.lean` and planted
+The other packages (`problems/dbn_converse`, `problems/connes_cvs`, `problems/mills_uncond`, `problems/speiser_iff`, `problems/nicolas_rh`, `problems/jensen_polya`, `problems/xi_turan`, `problems/xi_jensen3`, `problems/xi_jensen_large`, `problems/rests_on_grh`, `problems/littlewood_fc`, `problems/rh_kpowers`; `problems/graph_classics` keeps its audit in `audit/`) each have an `AxiomAudit.lean` and planted
 controls. The run records of the scripted checks that merged them are kept privately. Audits read the `#print axioms` output, not
 Lean's exit code, because Lean exits 0 on a theorem that depends on `sorry`. To check every package in one run, use `python3 verify.py` at the repository root: it builds each package, runs
 its `AxiomAudit.lean` and its planted control, and writes `VERIFY_RESULT.json`.
@@ -177,6 +198,32 @@ its `AxiomAudit.lean` and its planted control, and writes `VERIFY_RESULT.json`.
 Search limits for "none found": GitHub code search, default branches only, keyword-dependent; private
 repositories, other branches, GitLab, the Lean Zulip, X and papers not on arXiv were not searched. Outside
 repositories were read, not built.
+
+## 7. Added in the second snapshot
+
+Packages and results added after the first public snapshot, with the same three labels as above.
+
+Everything in this section is a formal proof of a result already on paper, a certificate that confirms a known value,
+or a restatement; each row says which. None of it is new mathematics.
+
+All rows are unconditional.
+
+| result | Lean name | package | elsewhere (formal) |
+|---|---|---|---|
+| Small cubic cages: n(3,g) for g = 5, 6, 7, 8 and uniqueness of each cage, by SAT with LRAT and DRAT proofs checked independently; lower bounds for g = 9, 10 | (SAT certificates; the cages themselves and the Moore-type bounds are in Lean in `problems/graph_classics`) | `problems/cubic_cages` | values known on paper; this is a certificate. Table and method in `problems/cubic_cages/RESULT.md` |
+| R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(4,4) = 18 in formal-conjectures' exact wording | `GraphClassics.FCRamsey.*` | `problems/graph_classics` | R(3,3), R(3,4), R(4,4): b-mehta/exponential-ramsey (Lean 3). R(3,5): none found |
+| Hook length formula in atlas-lean's `theorem_wanted` wording | `GraphClassics.AtlasHookLength.sytCount_mul_prod_hookLength` | `problems/graph_classics` | TauCeti (Lean 4) proves it first |
+| The package's full list of classical graph theorems (count in `audit/audit.out`) (Euler, Ore, Dirac, König, Ramsey bounds, Kővári–Sós–Turán, Lovász's perfect graph theorems, Havel–Hakimi, ...) | see the package README | `problems/graph_classics` | many are in Mathlib or elsewhere; per-row incumbents NOT CHECKED for most rows |
+| Six cubic graphs on 78 vertices with no 4-, 8- or 16-cycle, and a Hamiltonian one on 82 vertices (H82), checked by the kernel | `Six78.*`, `Six78.h82_main` | `problems/f4_six78` | the graphs are Exoo's and earlier work; this is a certificate of their stated properties, not a new graph |
+| Robin's inequality σ(n) < e^γ n log log n, unconditionally, for 5040 < n with log n < 10^6 | `RobinFinite.robin_of_log_lt` | `problems/robin_finite` | table in the package |
+| Littlewood's lemma for a rectangle (log form, Titchmarsh §9.9) | `Littlewood.littlewood` | `problems/littlewood` | none in Mathlib or PNT+ at the pin (table in the package) |
+| OpenAI's Hecke `LFunction` (openai/math `fd4aeeb2`) equals the Hecke L-series of ℚ(√−3): identifies their definition, no hypothesis | `HeckeBridge.*` | `problems/hecke_bridge` | none found |
+| RH is a Π⁰₁ statement: restatements of google-deepmind/cryptids' halting equivalences with Mathlib's `RiemannHypothesis` | `Pi01RH.*` | `problems/pi01_machines` | the mathematics is cryptids'; ours is a short restatement |
+| Mod-4 prime race: formal-conjectures' definitions (`chebyshevModFourLeadSet`, their `χ₄`) and the reduction of π(n;4,1) − π(n;4,3) to the χ₄-weighted prime power sum, with error O(√n / log n). A step towards the race theorem, not the theorem | `LeanClassics.ChebyshevMod4Basic.*` | `problems/lean_classics` | none found |
+
+Also added: the records behind the Mills row in section 1, so they can be cited. They are the lean-batch verdicts in
+`problems/mills_uncond/verdicts/` and the second-kernel replay (nanoda and con-leche, with planted exports rejected) in
+`problems/mills_uncond/second_kernel/VERDICT.md`. Local paths in these records are replaced by placeholders.
 
 ## License
 
@@ -189,10 +236,10 @@ Use GitHub's "Cite this repository" button (from [`CITATION.cff`](CITATION.cff))
 
 ```
 @software{rhlab2026,
-  author  = {Sky},
+  author  = {Niedzielski, Skyler},
   title   = {rh-lab: machine-checked results around the Riemann hypothesis},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ChironTheCentaur/rh-lab-public}
 }
 ```

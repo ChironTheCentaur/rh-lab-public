@@ -1,0 +1,39 @@
+{
+ "name": "mills_uncond",
+ "cwd": "problems/mills_uncond",
+ "heartbeat_sec": 30,
+ "env": {
+  "PATH": "${HOME}/.elan/bin:${PATH}",
+  "PYTHONPATH": "${HOME}/.cache/labkit-pydeps"
+ },
+ "steps": [
+  {
+   "id": "pydeps",
+   "cmd": "python3 labkit/pydeps.py ensure \"${HOME}/.cache/labkit-pydeps\"",
+   "timeout_sec": 900
+  },
+  {
+   "id": "build",
+   "cmd": "lake build",
+   "timeout_sec": 21600
+  },
+  {
+   "id": "audit",
+   "cmd": "lake env lean AxiomAudit.lean",
+   "timeout_sec": 10800
+  },
+  {
+   "id": "audit_plant",
+   "cmd": "lake env lean PlantedSorry.lean",
+   "timeout_sec": 3600
+  },
+  {
+   "id": "replay",
+   "foreach": "modules.txt",
+   "parallel": 2,
+   "continue_on_fail": true,
+   "timeout_sec": 10800,
+   "cmd": "bash labkit/jobs/leanchecker_item.sh {item}"
+  }
+ ]
+}

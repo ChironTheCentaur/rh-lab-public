@@ -1,0 +1,17 @@
+52db546a502b41ac03c50246fb730140bd9d74726eeb7aac4d149ca13ed7726d lean/Six78/Checker.lean
+7d8ff73773ee71d862f6f8c4c6a514c9228ec8656cfbec635689a77cb03ff5d9 lean/Six78/Controls.lean
+cf57b5d33639df685069a1bb5df44c5eb999116722cac139a1cf9f4aa07c928d lean/Six78/Data.lean
+05487bb61ef4d3261d3924d5781626e9ee5d0d8833846a5d920000c82091cc6d lean/Six78/G0.lean
+192f3ce9d4c4aab43e1e23f2feaa360647906b30ff5ff75cfcaa20c013285ebd lean/Six78/G1.lean
+88f4e71a72fadfed33e120007ca716ac3de5f87daae77f77e93d1f65b45157ee lean/Six78/G2.lean
+0a4c5428b7dbb7f7ad664c5217a34fb16820d95b5d7fa48259e5861c4afe8aab lean/Six78/G3.lean
+e17b6704a236b12060b152f5982774ec01676cbce7f0944239571087563c12b1 lean/Six78/G4.lean
+200ec8cf5bd8078367fb93ee42866db8fac0c6ea2875b262fd206ba5f46c67f0 lean/Six78/G5.lean
+912aae04a6edd01a2fe22a9e52c21033379b84f71fca4cacb8a684cc7fb2ba63 lean/Six78/Main.lean
+theorems audited: 581; reports parsed: 586; plants {'plant_sorry': 'FAIL', 'plant_axiom': 'FAIL', 'plant_indirect': 'FAIL', 'plant_native': 'FAIL', 'plant_clean': 'PASS'}
+CONTROL lit16_vertex: FAILED as required (exit 1)
+CONTROL lit16_whole: FAILED as required (exit 1)
+CONTROL q3_4: FAILED as required (exit 1)
+CONTROL q3_8: FAILED as required (exit 1)
+CONTROL dist_bad: FAILED as required (exit 1)
+VERDICT: PASS

@@ -1,0 +1,13 @@
+petersen: 40 BFS labellings; violating a non-BLK clause: 0; not among blocked models: 0
+PLANT PASS
+heawood: 56 BFS labellings; violating a non-BLK clause: 0; not among blocked models: 0
+PLANT PASS
+mcgee: 96 BFS labellings; violating a non-BLK clause: 0; not among blocked models: 0
+PLANT PASS
+tutte8: 120 BFS labellings; violating a non-BLK clause: 0; not among blocked models: 0
+PLANT PASS
+mcgee: 96 BFS labellings; violating a non-BLK clause: 0; not among blocked models: 0
+PLANT PASS
+--- planted defect: a McGee 7-cycle clause added to the n=24 CNF (must FAIL)
+mcgee: 96 BFS labellings; violating a non-BLK clause: 26; not among blocked models: 0
+PLANT FAIL

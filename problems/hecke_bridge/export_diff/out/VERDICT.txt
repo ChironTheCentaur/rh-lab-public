@@ -1,0 +1,24 @@
+PASS: Hecke export diff, every OpenAI definition and bridge statement identical across the two Mathlib pins; 36 reviewed Mathlib-side differences
+SUMMARY A=1473 B=1477 common=1467 onlyA=6 onlyB=10 diff=20 rootsA=179 rootsB=179 rootsEqualSet=True rootDiff=2
+C0 identical to shipped: OK
+base: 33 constants differ between the pins on Defs' closure
+M1: new diffs [ OAI.SevenEighths.EisensteinTheta.parityPair OAI.SevenEighths.EisensteinTheta.parityPair._proof_1 OAI.SevenEighths.EisensteinTheta.parityPair._proof_3 OAI.SevenEighths.HeckeTheta.pair._proof_3 OAI.SevenEighths.HeckeTheta.pair._proof_4 ] vanished [ ] want [ OAI.SevenEighths.EisensteinTheta.parityPair ]
+M2: new diffs [ OAI.SevenEighths.HeckeFamily.LFunction OAI.SevenEighths.HeckeFamily.LFunction._proof_1 ] vanished [ ] want [ OAI.SevenEighths.HeckeFamily.LFunction ]
+M3: new diffs [ OAI.SevenEighths.EisensteinTheta.xShift ] vanished [ ] want [ OAI.SevenEighths.EisensteinTheta.xShift ]
+K: [ Complex.exp ] want [ Complex.exp ]
+RED AS PLANTED
+lean_classics HEAD 65995273332facfe80b1e2198562cb0f9f92b4af
+ba3428960ae0db273da42d10965515620463a76cbd88205fe23c26bb4479d4bb  Dump.lean.in
+6242fa34f13c74faaa6225b2cdb9b985cd09a01a03a25f4e6a5caec1134909ee  compare.py
+b5d9b542b1c11944550d01c7745d7e01df87317eb9c49b4122ab274b337cd274  mk.sh
+2d8eb40dad5df0f92ada506bf3d0cab648d1814050b311a0504caf274a4660fe  run_all.sh
+2dd070e6cf41e524702db59d7a1a2db206ad98e6e06234f379730ec48da5505d  plant.sh
+b9cdffff67b276ed800cb0b82d4dc00b610facbc7a01839ff5669e2074a47303  expected_diffs.tsv
+1333a30f7a148ff586c3cfc4367cec72910590a24cc0090d73dce288aaca29ae  ../HeckeBridge/Defs.lean
+59729c1a2bdaa22eefaa288d41f4ed869f571c03750f5ecab2339030efcb5817  ../HeckeBridge/Bridge.lean
+cb5e404fa65a502c0a9006b9ad45c28914feb79e4b7b1ffcf05e4af82ed0cfc2  ../vendor/HeckeSevenEighths.lean
+771a688a2436f025f12633def0b30980ff075b28050bb8a04b382a4abb1ba427  ../../lean_classics/LeanClassics/Hecke/Shim.lean
+1b7c82e3bb0df56659b1d316d43adb396da45412d244bdc76eae1f86496e40a6  ../../lean_classics/LeanClassics/Hecke/Defs.lean
+a45696ddd428838aad00b4a92b630ef6539fdbaec19cd6d1cd3954a2eae1f9d1  ../../lean_classics/LeanClassics/Hecke/Bridge.lean
+27cee76496c908ab0b5915c454ca4c9ebd85ed7c4ef3745a9219193a25cff092  out/hb_erase-inst.tsv
+b2344a4602fd37ded0b24bfbc19403ab88491d3de8170cf636d5487cffb0287f  out/lc_erase-inst.tsv

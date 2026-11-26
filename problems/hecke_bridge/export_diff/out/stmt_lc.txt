@@ -1,0 +1,865 @@
+problems/hecke_bridge/export_diff/out/chk.lean:5:0: error: Unknown option `pp.width`
+HeckeBridge.LFunction_eq_tsum : ∀ (χ : OAI.SevenEighths.HeckeFamily.Character)
+  (φ :
+    @RingHom OAI.SevenEighths.HeckeFamily.K Complex
+      (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+        (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+          (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                Rat.instField)))))
+      (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+  {s : Complex},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) s.re →
+    @Eq Complex (OAI.SevenEighths.HeckeFamily.LFunction χ s)
+      (@HDiv.hDiv Complex Complex Complex (@instHDiv Complex (@DivInvMonoid.toDiv Complex Complex.instDivInvMonoid))
+        (@tsum Complex OAI.SevenEighths.HeckeFamily.O Complex.instAddCommMonoid
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedRing.toPseudoMetricSpace Complex
+                (@SeminormedCommRing.toSeminormedRing Complex
+                  (@NormedCommRing.toSeminormedCommRing Complex
+                    (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+          (fun (z : OAI.SevenEighths.HeckeFamily.O) =>
+            @ite Complex
+              (@Eq OAI.SevenEighths.HeckeFamily.O z
+                (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                  (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                    (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                      (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                        (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                Rat.instField)))))))))
+              (Classical.propDecidable
+                (@Eq OAI.SevenEighths.HeckeFamily.O z
+                  (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                    (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                      (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                        (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                              (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                  Rat Rat.instField))))))))))
+              (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+              (@HMul.hMul Complex Complex Complex (@instHMul Complex Complex.instMul)
+                (OAI.SevenEighths.HeckeFamily.elementCoeff χ z)
+                (@HPow.hPow Complex Complex Complex (@instHPow Complex Complex Complex.instPow)
+                  (↑(@HPow.hPow Real Nat Real
+                      (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                      (@norm Complex Complex.instNorm
+                        (@DFunLike.coe
+                          (@RingHom OAI.SevenEighths.HeckeFamily.K Complex
+                            (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                              (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                                (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                  (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                    (@CyclotomicField.instField
+                                      (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat Rat.instField)))))
+                            (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                          OAI.SevenEighths.HeckeFamily.K (fun (x : OAI.SevenEighths.HeckeFamily.K) => Complex)
+                          (@RingHom.instFunLike OAI.SevenEighths.HeckeFamily.K Complex
+                            (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                              (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                                (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                  (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                    (@CyclotomicField.instField
+                                      (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat Rat.instField)))))
+                            (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                          φ
+                          (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+                            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                              Rat.instField)
+                            z)))
+                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                  (@Neg.neg Complex Complex.instNeg s))))
+          (SummationFilter.unconditional OAI.SevenEighths.HeckeFamily.O))
+        (@OfNat.ofNat Complex (nat_lit 6) (@instOfNatAtLeastTwo Complex (nat_lit 6) Complex.instNatCast ⋯)))
+HeckeBridge.continuation_ne_zero_of_oai : (∀ (χ : OAI.SevenEighths.HeckeFamily.Character) {s : Complex},
+    @LT.lt Real Real.instLT
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 7) (@instOfNatAtLeastTwo Real (nat_lit 7) Real.instNatCast ⋯))
+          (@OfNat.ofNat Real (nat_lit 8) (@instOfNatAtLeastTwo Real (nat_lit 8) Real.instNatCast ⋯)))
+        s.re →
+      Not
+          (And
+            (@Eq
+              (@MulChar
+                (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                  (@Ideal OAI.SevenEighths.HeckeFamily.O
+                    (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                      (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                        (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField)))))
+                  (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                    (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                      (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                        Rat.instField)))
+                  χ.modulus)
+                (@CommRing.toCommMonoid
+                  (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                    (@Ideal OAI.SevenEighths.HeckeFamily.O
+                      (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                        (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                              Rat.instField)))))
+                    (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                      (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                        (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                          Rat.instField)))
+                    χ.modulus)
+                  (@Ideal.Quotient.commRing OAI.SevenEighths.HeckeFamily.O
+                    (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                      (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                        Rat.instField))
+                    χ.modulus))
+                Complex
+                (@CommGroupWithZero.toCommMonoidWithZero Complex
+                  (@Semifield.toCommGroupWithZero Complex (@Field.toSemifield Complex Complex.instField))))
+              χ.residue
+              (@OfNat.ofNat
+                (@MulChar
+                  (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                    (@Ideal OAI.SevenEighths.HeckeFamily.O
+                      (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                        (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                              Rat.instField)))))
+                    (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                      (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                        (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                          Rat.instField)))
+                    χ.modulus)
+                  (@CommRing.toCommMonoid
+                    (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                      (@Ideal OAI.SevenEighths.HeckeFamily.O
+                        (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                Rat.instField)))))
+                      (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                        (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField)))
+                      χ.modulus)
+                    (@Ideal.Quotient.commRing OAI.SevenEighths.HeckeFamily.O
+                      (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                        (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                          Rat.instField))
+                      χ.modulus))
+                  Complex
+                  (@CommGroupWithZero.toCommMonoidWithZero Complex
+                    (@Semifield.toCommGroupWithZero Complex (@Field.toSemifield Complex Complex.instField))))
+                (nat_lit 1)
+                (@One.toOfNat1
+                  (@MulChar
+                    (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                      (@Ideal OAI.SevenEighths.HeckeFamily.O
+                        (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                Rat.instField)))))
+                      (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                        (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField)))
+                      χ.modulus)
+                    (@CommRing.toCommMonoid
+                      (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                        (@Ideal OAI.SevenEighths.HeckeFamily.O
+                          (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                              (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                  Rat Rat.instField)))))
+                        (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                          (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                              Rat.instField)))
+                        χ.modulus)
+                      (@Ideal.Quotient.commRing OAI.SevenEighths.HeckeFamily.O
+                        (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField))
+                        χ.modulus))
+                    Complex
+                    (@CommGroupWithZero.toCommMonoidWithZero Complex
+                      (@Semifield.toCommGroupWithZero Complex (@Field.toSemifield Complex Complex.instField))))
+                  (@MulChar.hasOne
+                    (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                      (@Ideal OAI.SevenEighths.HeckeFamily.O
+                        (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                Rat.instField)))))
+                      (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                        (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField)))
+                      χ.modulus)
+                    (@CommRing.toCommMonoid
+                      (@HasQuotient.Quotient OAI.SevenEighths.HeckeFamily.O
+                        (@Ideal OAI.SevenEighths.HeckeFamily.O
+                          (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                              (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                  Rat Rat.instField)))))
+                        (@Ideal.instHasQuotient_1 OAI.SevenEighths.HeckeFamily.O
+                          (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                              Rat.instField)))
+                        χ.modulus)
+                      (@Ideal.Quotient.commRing OAI.SevenEighths.HeckeFamily.O
+                        (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField))
+                        χ.modulus))
+                    Complex
+                    (@CommGroupWithZero.toCommMonoidWithZero Complex
+                      (@Semifield.toCommGroupWithZero Complex (@Field.toSemifield Complex Complex.instField)))))))
+            (@Eq Complex s (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)))) →
+        @Ne Complex (OAI.SevenEighths.HeckeFamily.LFunction χ s)
+          (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))) →
+  ∀ (χ : OAI.SevenEighths.HeckeFamily.Character)
+    (φ :
+      @RingHom OAI.SevenEighths.HeckeFamily.K Complex
+        (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+          (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+              (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                  Rat.instField)))))
+        (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+    {G : Complex → Complex},
+    @DifferentiableOn Complex (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)
+        Complex Complex.addCommGroup
+        (@Semiring.toModule Complex
+          (@DivisionSemiring.toSemiring Complex
+            (@Semifield.toDivisionSemiring Complex
+              (@Field.toSemifield Complex
+                (@NormedField.toField Complex
+                  (@NontriviallyNormedField.toNormedField Complex
+                    (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+        Complex Complex.addCommGroup
+        (@Semiring.toModule Complex
+          (@DivisionSemiring.toSemiring Complex
+            (@Semifield.toDivisionSemiring Complex
+              (@Field.toSemifield Complex
+                (@NormedField.toField Complex
+                  (@NontriviallyNormedField.toNormedField Complex
+                    (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+        G
+        (@compl (Set Complex) (@Set.instCompl Complex)
+          (@insert Complex (Set Complex) (@Set.instInsert Complex)
+            (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+            (@singleton Complex (Set Complex) (@Set.instSingletonSet Complex)
+              (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))))) →
+      (∀ (s : Complex),
+          @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) s.re →
+            @HasSum Complex OAI.SevenEighths.HeckeFamily.O Complex.instAddCommMonoid
+              (@UniformSpace.toTopologicalSpace Complex
+                (@PseudoMetricSpace.toUniformSpace Complex
+                  (@SeminormedRing.toPseudoMetricSpace Complex
+                    (@SeminormedCommRing.toSeminormedRing Complex
+                      (@NormedCommRing.toSeminormedCommRing Complex
+                        (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+              (fun (z : OAI.SevenEighths.HeckeFamily.O) =>
+                @HDiv.hDiv Complex Complex Complex
+                  (@instHDiv Complex (@DivInvMonoid.toDiv Complex Complex.instDivInvMonoid))
+                  (@ite Complex
+                    (@Eq OAI.SevenEighths.HeckeFamily.O z
+                      (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                        (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                          (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                            (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                              (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                                (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                                  (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                    (@CyclotomicField.instField
+                                      (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                      Rat.instField)))))))))
+                    (Classical.propDecidable
+                      (@Eq OAI.SevenEighths.HeckeFamily.O z
+                        (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                          (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                            (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                              (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                                (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                                  (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                                    (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                      (@CyclotomicField.instField
+                                        (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                        Rat.instField))))))))))
+                    (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+                    (@HMul.hMul Complex Complex Complex (@instHMul Complex Complex.instMul)
+                      (OAI.SevenEighths.HeckeFamily.elementCoeff χ z)
+                      (@HPow.hPow Complex Complex Complex (@instHPow Complex Complex Complex.instPow)
+                        (↑(@HPow.hPow Real Nat Real
+                            (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                            (@norm Complex Complex.instNorm
+                              (@DFunLike.coe
+                                (@RingHom OAI.SevenEighths.HeckeFamily.K Complex
+                                  (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                                    (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                                      (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                        (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                          (@CyclotomicField.instField
+                                            (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                            Rat.instField)))))
+                                  (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                                OAI.SevenEighths.HeckeFamily.K (fun (x : OAI.SevenEighths.HeckeFamily.K) => Complex)
+                                (@RingHom.instFunLike OAI.SevenEighths.HeckeFamily.K Complex
+                                  (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                                    (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                                      (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                        (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                          (@CyclotomicField.instField
+                                            (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                            Rat.instField)))))
+                                  (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                                φ
+                                (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+                                  (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                    Rat Rat.instField)
+                                  z)))
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@Neg.neg Complex Complex.instNeg s))))
+                  (@OfNat.ofNat Complex (nat_lit 6) (@instOfNatAtLeastTwo Complex (nat_lit 6) Complex.instNatCast ⋯)))
+              (G s) (SummationFilter.unconditional OAI.SevenEighths.HeckeFamily.O)) →
+        ∀ {s : Complex},
+          @LT.lt Real Real.instLT
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@OfNat.ofNat Real (nat_lit 7) (@instOfNatAtLeastTwo Real (nat_lit 7) Real.instNatCast ⋯))
+                (@OfNat.ofNat Real (nat_lit 8) (@instOfNatAtLeastTwo Real (nat_lit 8) Real.instNatCast ⋯)))
+              s.re →
+            @Ne Complex s (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)) →
+              @Ne Complex (G s) (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+HeckeBridge.differentiableAt_LFunction : ∀ (χ : OAI.SevenEighths.HeckeFamily.Character) {s : Complex},
+  @Ne Complex s (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero)) →
+    @Ne Complex s (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)) →
+      @DifferentiableAt Complex (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)
+        Complex Complex.addCommGroup
+        (@Semiring.toModule Complex
+          (@DivisionSemiring.toSemiring Complex
+            (@Semifield.toDivisionSemiring Complex
+              (@Field.toSemifield Complex
+                (@NormedField.toField Complex
+                  (@NontriviallyNormedField.toNormedField Complex
+                    (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+        Complex Complex.addCommGroup
+        (@Semiring.toModule Complex
+          (@DivisionSemiring.toSemiring Complex
+            (@Semifield.toDivisionSemiring Complex
+              (@Field.toSemifield Complex
+                (@NormedField.toField Complex
+                  (@NontriviallyNormedField.toNormedField Complex
+                    (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+        (OAI.SevenEighths.HeckeFamily.LFunction χ) s
+HeckeBridge.eqOn_LFunction_of_differentiableOn : ∀ (χ : OAI.SevenEighths.HeckeFamily.Character)
+  (φ :
+    @RingHom OAI.SevenEighths.HeckeFamily.K Complex
+      (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+        (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+          (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                Rat.instField)))))
+      (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+  {G : Complex → Complex},
+  @DifferentiableOn Complex (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)
+      Complex Complex.addCommGroup
+      (@Semiring.toModule Complex
+        (@DivisionSemiring.toSemiring Complex
+          (@Semifield.toDivisionSemiring Complex
+            (@Field.toSemifield Complex
+              (@NormedField.toField Complex
+                (@NontriviallyNormedField.toNormedField Complex
+                  (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedRing.toPseudoMetricSpace Complex
+            (@SeminormedCommRing.toSeminormedRing Complex
+              (@NormedCommRing.toSeminormedCommRing Complex
+                (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+      Complex Complex.addCommGroup
+      (@Semiring.toModule Complex
+        (@DivisionSemiring.toSemiring Complex
+          (@Semifield.toDivisionSemiring Complex
+            (@Field.toSemifield Complex
+              (@NormedField.toField Complex
+                (@NontriviallyNormedField.toNormedField Complex
+                  (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedRing.toPseudoMetricSpace Complex
+            (@SeminormedCommRing.toSeminormedRing Complex
+              (@NormedCommRing.toSeminormedCommRing Complex
+                (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+      G
+      (@compl (Set Complex) (@Set.instCompl Complex)
+        (@insert Complex (Set Complex) (@Set.instInsert Complex)
+          (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+          (@singleton Complex (Set Complex) (@Set.instSingletonSet Complex)
+            (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))))) →
+    (∀ (s : Complex),
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) s.re →
+          @HasSum Complex OAI.SevenEighths.HeckeFamily.O Complex.instAddCommMonoid
+            (@UniformSpace.toTopologicalSpace Complex
+              (@PseudoMetricSpace.toUniformSpace Complex
+                (@SeminormedRing.toPseudoMetricSpace Complex
+                  (@SeminormedCommRing.toSeminormedRing Complex
+                    (@NormedCommRing.toSeminormedCommRing Complex
+                      (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+            (fun (z : OAI.SevenEighths.HeckeFamily.O) =>
+              @HDiv.hDiv Complex Complex Complex
+                (@instHDiv Complex (@DivInvMonoid.toDiv Complex Complex.instDivInvMonoid))
+                (@ite Complex
+                  (@Eq OAI.SevenEighths.HeckeFamily.O z
+                    (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                      (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                        (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                          (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                              (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                                (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                  (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                    Rat Rat.instField)))))))))
+                  (Classical.propDecidable
+                    (@Eq OAI.SevenEighths.HeckeFamily.O z
+                      (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                        (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                          (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                            (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                              (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                                (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                                  (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                                    (@CyclotomicField.instField
+                                      (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                      Rat.instField))))))))))
+                  (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+                  (@HMul.hMul Complex Complex Complex (@instHMul Complex Complex.instMul)
+                    (OAI.SevenEighths.HeckeFamily.elementCoeff χ z)
+                    (@HPow.hPow Complex Complex Complex (@instHPow Complex Complex Complex.instPow)
+                      (↑(@HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                          (@norm Complex Complex.instNorm
+                            (@DFunLike.coe
+                              (@RingHom OAI.SevenEighths.HeckeFamily.K Complex
+                                (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                                  (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                                    (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                      (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                        (@CyclotomicField.instField
+                                          (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                          Rat.instField)))))
+                                (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                              OAI.SevenEighths.HeckeFamily.K (fun (x : OAI.SevenEighths.HeckeFamily.K) => Complex)
+                              (@RingHom.instFunLike OAI.SevenEighths.HeckeFamily.K Complex
+                                (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                                  (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                                    (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                      (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                        (@CyclotomicField.instField
+                                          (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                          Rat.instField)))))
+                                (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                              φ
+                              (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+                                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                  Rat Rat.instField)
+                                z)))
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                      (@Neg.neg Complex Complex.instNeg s))))
+                (@OfNat.ofNat Complex (nat_lit 6) (@instOfNatAtLeastTwo Complex (nat_lit 6) Complex.instNatCast ⋯)))
+            (G s) (SummationFilter.unconditional OAI.SevenEighths.HeckeFamily.O)) →
+      @Set.EqOn Complex Complex G (OAI.SevenEighths.HeckeFamily.LFunction χ)
+        (@compl (Set Complex) (@Set.instCompl Complex)
+          (@insert Complex (Set Complex) (@Set.instInsert Complex)
+            (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+            (@singleton Complex (Set Complex) (@Set.instSingletonSet Complex)
+              (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)))))
+HeckeBridge.hasSum_LFunction : ∀ (χ : OAI.SevenEighths.HeckeFamily.Character)
+  (φ :
+    @RingHom OAI.SevenEighths.HeckeFamily.K Complex
+      (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+        (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+          (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                Rat.instField)))))
+      (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+  {s : Complex},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) s.re →
+    @HasSum Complex OAI.SevenEighths.HeckeFamily.O Complex.instAddCommMonoid
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedRing.toPseudoMetricSpace Complex
+            (@SeminormedCommRing.toSeminormedRing Complex
+              (@NormedCommRing.toSeminormedCommRing Complex
+                (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+      (fun (z : OAI.SevenEighths.HeckeFamily.O) =>
+        @HDiv.hDiv Complex Complex Complex (@instHDiv Complex (@DivInvMonoid.toDiv Complex Complex.instDivInvMonoid))
+          (@ite Complex
+            (@Eq OAI.SevenEighths.HeckeFamily.O z
+              (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                  (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                    (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                      (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                        (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                              Rat.instField)))))))))
+            (Classical.propDecidable
+              (@Eq OAI.SevenEighths.HeckeFamily.O z
+                (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.O (nat_lit 0)
+                  (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.O
+                    (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.O
+                      (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.O
+                        (@CommSemiring.toSemiring OAI.SevenEighths.HeckeFamily.O
+                          (@CommRing.toCommSemiring OAI.SevenEighths.HeckeFamily.O
+                            (@NumberField.instCommRingRingOfIntegers OAI.SevenEighths.HeckeFamily.K
+                              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                                Rat.instField))))))))))
+            (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero))
+            (@HMul.hMul Complex Complex Complex (@instHMul Complex Complex.instMul)
+              (OAI.SevenEighths.HeckeFamily.elementCoeff χ z)
+              (@HPow.hPow Complex Complex Complex (@instHPow Complex Complex Complex.instPow)
+                (↑(@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                    (@norm Complex Complex.instNorm
+                      (@DFunLike.coe
+                        (@RingHom OAI.SevenEighths.HeckeFamily.K Complex
+                          (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                            (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                              (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                  (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                    Rat Rat.instField)))))
+                          (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                        OAI.SevenEighths.HeckeFamily.K (fun (x : OAI.SevenEighths.HeckeFamily.K) => Complex)
+                        (@RingHom.instFunLike OAI.SevenEighths.HeckeFamily.K Complex
+                          (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+                            (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                              (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                                (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                                  (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                    Rat Rat.instField)))))
+                          (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+                        φ
+                        (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+                          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                            Rat.instField)
+                          z)))
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@Neg.neg Complex Complex.instNeg s))))
+          (@OfNat.ofNat Complex (nat_lit 6) (@instOfNatAtLeastTwo Complex (nat_lit 6) Complex.instNatCast ⋯)))
+      (OAI.SevenEighths.HeckeFamily.LFunction χ s) (SummationFilter.unconditional OAI.SevenEighths.HeckeFamily.O)
+HeckeBridge.norm_sq_coordinateElement : ∀
+  (φ :
+    @RingHom OAI.SevenEighths.HeckeFamily.K Complex
+      (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+        (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+          (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+              (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                Rat.instField)))))
+      (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+  (X Y : Int),
+  @Eq Real
+    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+      (@norm Complex Complex.instNorm
+        (@DFunLike.coe
+          (@RingHom OAI.SevenEighths.HeckeFamily.K Complex
+            (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+              (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                  (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                    (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                      Rat.instField)))))
+            (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+          OAI.SevenEighths.HeckeFamily.K (fun (x : OAI.SevenEighths.HeckeFamily.K) => Complex)
+          (@RingHom.instFunLike OAI.SevenEighths.HeckeFamily.K Complex
+            (@Semiring.toNonAssocSemiring OAI.SevenEighths.HeckeFamily.K
+              (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                  (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                    (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                      Rat.instField)))))
+            (@Semiring.toNonAssocSemiring Complex Complex.instSemiring))
+          φ
+          (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+            (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat Rat.instField)
+            (OAI.SevenEighths.HeckeFamily.coordinateElement X Y))))
+      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@Int.cast Real Real.instIntCast (HeckeBridge.normForm (@Prod.mk Int Int X Y)))
+HeckeBridge.omega_sq_add_omega_add_one : @Eq OAI.SevenEighths.HeckeFamily.K
+  (@HAdd.hAdd OAI.SevenEighths.HeckeFamily.K OAI.SevenEighths.HeckeFamily.K OAI.SevenEighths.HeckeFamily.K
+    (@instHAdd OAI.SevenEighths.HeckeFamily.K
+      (@Distrib.toAdd OAI.SevenEighths.HeckeFamily.K
+        (@instDistribOfSemiring OAI.SevenEighths.HeckeFamily.K
+          (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+              (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                  Rat.instField)))))))
+    (@HAdd.hAdd OAI.SevenEighths.HeckeFamily.K OAI.SevenEighths.HeckeFamily.K OAI.SevenEighths.HeckeFamily.K
+      (@instHAdd OAI.SevenEighths.HeckeFamily.K
+        (@Distrib.toAdd OAI.SevenEighths.HeckeFamily.K
+          (@instDistribOfSemiring OAI.SevenEighths.HeckeFamily.K
+            (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+              (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                  (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                    Rat.instField)))))))
+      (@HPow.hPow OAI.SevenEighths.HeckeFamily.K Nat OAI.SevenEighths.HeckeFamily.K
+        (@instHPow OAI.SevenEighths.HeckeFamily.K Nat
+          (@NPow.toPow OAI.SevenEighths.HeckeFamily.K
+            (@Monoid.toNPow OAI.SevenEighths.HeckeFamily.K
+              (@Semiring.toMonoid OAI.SevenEighths.HeckeFamily.K
+                (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+                  (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+                    (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                      (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                        Rat.instField))))))))
+        (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+          (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat Rat.instField)
+          OAI.SevenEighths.HeckeFamily.omega)
+        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@NumberField.RingOfIntegers.val OAI.SevenEighths.HeckeFamily.K
+        (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat Rat.instField)
+        OAI.SevenEighths.HeckeFamily.omega))
+    (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.K (nat_lit 1)
+      (@One.toOfNat1 OAI.SevenEighths.HeckeFamily.K
+        (@AddMonoidWithOne.toOne OAI.SevenEighths.HeckeFamily.K
+          (@AddGroupWithOne.toAddMonoidWithOne OAI.SevenEighths.HeckeFamily.K
+            (@Ring.toAddGroupWithOne OAI.SevenEighths.HeckeFamily.K
+              (@DivisionRing.toRing OAI.SevenEighths.HeckeFamily.K
+                (@Field.toDivisionRing OAI.SevenEighths.HeckeFamily.K
+                  (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                    Rat.instField)))))))))
+  (@OfNat.ofNat OAI.SevenEighths.HeckeFamily.K (nat_lit 0)
+    (@Zero.toOfNat0 OAI.SevenEighths.HeckeFamily.K
+      (@MulZeroClass.toZero OAI.SevenEighths.HeckeFamily.K
+        (@instMulZeroClassOfSemiring OAI.SevenEighths.HeckeFamily.K
+          (@DivisionSemiring.toSemiring OAI.SevenEighths.HeckeFamily.K
+            (@Semifield.toDivisionSemiring OAI.SevenEighths.HeckeFamily.K
+              (@Field.toSemifield OAI.SevenEighths.HeckeFamily.K
+                (@CyclotomicField.instField (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) Rat
+                  Rat.instField))))))))
+OAI.SevenEighths.ThetaProduct.product._proof_3 : ∀
+  (P Q :
+    @WeakFEPair Complex Complex.instNormedAddCommGroup
+      (@NonUnitalCStarAlgebra.toNormedSpace Complex
+        (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+          (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))),
+  @LT.lt Real (@Preorder.toLT Real Real.instPreorder)
+    (@OfNat.ofNat Real (nat_lit 0)
+      (@Zero.toOfNat0 Real
+        (@AddZero.toZero Real (@AddZeroClass.toAddZero Real (@AddMonoid.toAddZeroClass Real Real.instAddMonoid)))))
+    (@HAdd.hAdd Real Real Real
+      (@instHAdd Real
+        (@AddZero.toAdd Real (@AddZeroClass.toAddZero Real (@AddMonoid.toAddZeroClass Real Real.instAddMonoid))))
+      (@WeakFEPair.k Complex Complex.instNormedAddCommGroup
+        (@NonUnitalCStarAlgebra.toNormedSpace Complex
+          (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+            (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+        P)
+      (@WeakFEPair.k Complex Complex.instNormedAddCommGroup
+        (@NonUnitalCStarAlgebra.toNormedSpace Complex
+          (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+            (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+        Q))
+problems/hecke_bridge/export_diff/out/chk.lean:13:8: warning: `OAI.SevenEighths.ThetaProduct.product._proof_3` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+OAI.SevenEighths.ThetaProduct.rescale._proof_1 : ∀
+  (P :
+    @WeakFEPair Complex Complex.instNormedAddCommGroup
+      (@NonUnitalCStarAlgebra.toNormedSpace Complex
+        (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+          (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))),
+  @ContinuousOn Real Complex
+      (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedRing.toPseudoMetricSpace Complex
+            (@SeminormedCommRing.toSeminormedRing Complex
+              (@NormedCommRing.toSeminormedCommRing Complex
+                (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+      (@WeakFEPair.f Complex Complex.instNormedAddCommGroup
+        (@NonUnitalCStarAlgebra.toNormedSpace Complex
+          (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+            (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+        P)
+      (@Set.Ioi Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+    ∀ (u : Real),
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) u →
+        @MeasureTheory.LocallyIntegrableOn Real Complex Real.measurableSpace
+          (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+          (@SeminormedAddGroup.toContinuousENorm Complex
+            (@SeminormedAddCommGroup.toSeminormedAddGroup Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup)))
+          (@Function.comp Real Real Complex
+            (@WeakFEPair.f Complex Complex.instNormedAddCommGroup
+              (@NonUnitalCStarAlgebra.toNormedSpace Complex
+                (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+                  (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+              P)
+            fun (x : Real) =>
+            @HMul.hMul Real Real Real
+              (@instHMul Real (@MulZeroClass.toMul Real (@instMulZeroClassOfSemiring Real Real.semiring))) u x)
+          (fun (x : Real) =>
+            Real.lt✝
+              (@OfNat.ofNat Real (nat_lit 0)
+                (@Zero.toOfNat0 Real (@MulZeroClass.toZero Real (@instMulZeroClassOfSemiring Real Real.semiring))))
+              x)
+          (@MeasureTheory.volume Real Real.measureSpace)
+problems/hecke_bridge/export_diff/out/chk.lean:14:8: warning: `OAI.SevenEighths.ThetaProduct.rescale._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+OAI.SevenEighths.ThetaProduct.rescale._proof_2 : ∀
+  (P :
+    @WeakFEPair Complex Complex.instNormedAddCommGroup
+      (@NonUnitalCStarAlgebra.toNormedSpace Complex
+        (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+          (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))),
+  @ContinuousOn Real Complex
+      (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace Complex
+        (@PseudoMetricSpace.toUniformSpace Complex
+          (@SeminormedRing.toPseudoMetricSpace Complex
+            (@SeminormedCommRing.toSeminormedRing Complex
+              (@NormedCommRing.toSeminormedCommRing Complex
+                (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+      (@WeakFEPair.g Complex Complex.instNormedAddCommGroup
+        (@NonUnitalCStarAlgebra.toNormedSpace Complex
+          (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+            (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+        P)
+      (@Set.Ioi Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))) →
+    ∀ (u : Real),
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) u →
+        @MeasureTheory.LocallyIntegrableOn Real Complex Real.measurableSpace
+          (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+          (@UniformSpace.toTopologicalSpace Complex
+            (@PseudoMetricSpace.toUniformSpace Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup))))
+          (@SeminormedAddGroup.toContinuousENorm Complex
+            (@SeminormedAddCommGroup.toSeminormedAddGroup Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Complex Complex.instNormedAddCommGroup)))
+          (@Function.comp Real Real Complex
+            (@WeakFEPair.g Complex Complex.instNormedAddCommGroup
+              (@NonUnitalCStarAlgebra.toNormedSpace Complex
+                (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+                  (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+              P)
+            fun (x : Real) =>
+            @HMul.hMul Real Real Real
+              (@instHMul Real
+                (@MulZeroClass.toMul Real
+                  (@MulZeroOneClass.toMulZeroClass Real
+                    (@MonoidWithZero.toMulZeroOneClass Real
+                      (@GroupWithZero.toMonoidWithZero Real
+                        (@DivisionSemiring.toGroupWithZero Real
+                          (@Semifield.toDivisionSemiring Real (@Field.toSemifield Real Real.instField))))))))
+              (@Inv.inv Real
+                (@InvOneClass.toInv Real
+                  (@DivInvOneMonoid.toInvOneClass Real
+                    (@DivisionMonoid.toDivInvOneMonoid Real
+                      (@GroupWithZero.toDivisionMonoid Real
+                        (@DivisionSemiring.toGroupWithZero Real
+                          (@Semifield.toDivisionSemiring Real (@Field.toSemifield Real Real.instField)))))))
+                u)
+              x)
+          (fun (x : Real) =>
+            Real.lt✝
+              (@OfNat.ofNat Real (nat_lit 0)
+                (@Zero.toOfNat0 Real
+                  (@MulZeroClass.toZero Real
+                    (@MulZeroOneClass.toMulZeroClass Real
+                      (@MonoidWithZero.toMulZeroOneClass Real
+                        (@GroupWithZero.toMonoidWithZero Real
+                          (@DivisionSemiring.toGroupWithZero Real
+                            (@Semifield.toDivisionSemiring Real (@Field.toSemifield Real Real.instField)))))))))
+              x)
+          (@MeasureTheory.volume Real Real.measureSpace)
+problems/hecke_bridge/export_diff/out/chk.lean:15:8: warning: `OAI.SevenEighths.ThetaProduct.rescale._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+OAI.SevenEighths.ThetaProduct.shiftedPair_differentiableAt : ∀ (a b : UnitAddCircle) {s : Complex},
+  @Ne Complex s (@OfNat.ofNat Complex (nat_lit 0) (@Zero.toOfNat0 Complex Complex.instZero)) →
+    @Ne Complex s (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)) →
+      @DifferentiableAt Complex (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)
+        Complex Complex.addCommGroup
+        (@Semiring.toModule Complex
+          (@DivisionSemiring.toSemiring Complex
+            (@Semifield.toDivisionSemiring Complex
+              (@Field.toSemifield Complex
+                (@NormedField.toField Complex
+                  (@NontriviallyNormedField.toNormedField Complex
+                    (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+        Complex Complex.addCommGroup
+        (@Semiring.toModule Complex
+          (@DivisionSemiring.toSemiring Complex
+            (@Semifield.toDivisionSemiring Complex
+              (@Field.toSemifield Complex
+                (@NormedField.toField Complex
+                  (@NontriviallyNormedField.toNormedField Complex
+                    (@DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace Complex
+          (@PseudoMetricSpace.toUniformSpace Complex
+            (@SeminormedRing.toPseudoMetricSpace Complex
+              (@SeminormedCommRing.toSeminormedRing Complex
+                (@NormedCommRing.toSeminormedCommRing Complex
+                  (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+        (@WeakFEPair.Λ Complex Complex.instNormedAddCommGroup
+          (@NonUnitalCStarAlgebra.toNormedSpace Complex
+            (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+              (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex)))
+          (OAI.SevenEighths.ThetaProduct.shiftedPair a b))
+        s

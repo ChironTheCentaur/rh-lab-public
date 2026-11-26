@@ -1,0 +1,17 @@
+name = "Pi01RH"
+version = "0.1.0"
+defaultTargets = ["Pi01RH"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+# The halting equivalences are proved in google-deepmind/cryptids (Apache-2.0), pinned to a fixed
+# main commit (2026-10-23). Mathlib and the toolchain are inherited from its manifest.
+[[require]]
+name = "Cryptids"
+git = "https://github.com/google-deepmind/cryptids"
+rev = "6c28d8524fa008c6fb5aadb759df74a55ce96423"
+
+[[lean_lib]]
+name = "Pi01RH"

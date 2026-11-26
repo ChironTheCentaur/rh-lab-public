@@ -1,0 +1,6 @@
+lhs = 16.964600329384883209
+true                          16.964600329384883209  diff 3.16e-30
+plant_weight_from_right       20.734511513692635653  diff 3.77
+plant_pi                      8.4823001646924416043  diff 8.48
+plant_outside_counted         33.300882128051808607  diff 16.3
+NUMERIC SANITY: AGREES WITH THE STATEMENT, ALL 3 PLANTS DISAGREE

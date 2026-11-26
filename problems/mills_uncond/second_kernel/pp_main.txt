@@ -1,0 +1,27 @@
+theorem MillsUncond.mills_exists' : Exists (fun (A : Real) => And (GT.gt A (OfNat.ofNat 1)) (Mills.IsMills A)) := _
+
+theorem MillsUncond.mills_exists_least : Exists (fun (A : Real) => Mills.IsMinMills A) := _
+
+def Mills.IsMills (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (n : PNat), Prime (Nat.floor (HPow.hPow a._@._internal._hyg.0 (HPow.hPow (OfNat.ofNat 3) (PNat.val n))))
+
+def Mills.IsMinMills (a._@._internal._hyg.0 : Real) : Prop :=
+  IsLeast (Set.ofPred (fun (A : Real) => And (GT.gt A (OfNat.ofNat 1)) (Mills.IsMills A))) a._@._internal._hyg.0
+
+theorem MillsUncond.eventually_prime_between_cubes :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    Exists
+      (fun (p : Nat) =>
+      And (Nat.Prime p)
+        (And (LE.le (HPow.hPow n (OfNat.ofNat 3)) p)
+          (LT.lt (HAdd.hAdd p (OfNat.ofNat 1)) (HPow.hPow (HAdd.hAdd n (OfNat.ofNat 1)) (OfNat.ofNat 3))))))
+    Filter.atTop :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,6 @@
+pristine: s VERIFIED
+premature empty clause (cut at line 831 of 1663): s NOT VERIFIED
+false unit -1 (e(0,1) is a BFS unit) first: s NOT VERIFIED
+dropped 1340 clauses of 6 negative literals (the longest blocked cycles)
+proof against the CNF without its C6 clauses: s NOT VERIFIED
+ATTACK PASS

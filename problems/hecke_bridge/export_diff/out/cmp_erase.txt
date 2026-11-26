@@ -1,0 +1,454 @@
+ONLY_A	AddMonoid.toAdd	dep	def
+ONLY_A	AddZeroClass.toAdd	dep	def
+ONLY_A	AddZeroClass.toZero	dep	def
+ONLY_A	AdjoinRoot.instCommRing._aux_13	dep	def
+ONLY_A	AdjoinRoot.instCommRing._aux_3	dep	def
+ONLY_A	CyclotomicField.instField._aux_15	dep	def
+ONLY_A	CyclotomicField.instField._aux_3	dep	def
+ONLY_A	Int.instPreorder	dep	def
+ONLY_A	MeasureTheory.Measure.instModuleOfIsScalarTowerENNReal	dep	def
+ONLY_A	Monoid.toMul	dep	def
+ONLY_A	MulOneClass.toMul	dep	def
+ONLY_A	MulOneClass.toOne	dep	def
+ONLY_A	Nonneg	dep	def
+ONLY_A	NumberField.instCommRingRingOfIntegers._aux_15	dep	def
+ONLY_A	NumberField.instCommRingRingOfIntegers._aux_3	dep	def
+ONLY_A	Polynomial.SplittingField.instCommRing._aux_13	dep	def
+ONLY_A	Polynomial.SplittingField.instCommRing._aux_3	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.1259013419._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.1745762101._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.3158186288._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.326038627._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.3335671075._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.339334276._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.4282658333._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.6358291._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition.match_1._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition.match_1._@.Mathlib.Basic.Real.Basic.4282658333._hygCtx._hyg.2	dep	def
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.1259013419._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.1745762101._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.3158186288._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.326038627._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.3335671075._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.339334276._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.4282658333._hygCtx._hyg.2	dep	opaque
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.6358291._hygCtx._hyg.2	dep	opaque
+ONLY_A	Set.equivOfEq	dep	def
+ONLY_A	Set.orderIsoOfEq	dep	def
+ONLY_A	WellFoundedLT.min	dep	def
+ONLY_A	WithTop.LE	dep	induct 2 2 false
+ONLY_A	WithTop.LE.coe_le_coe	dep	ctor WithTop.LE 1 2 3
+ONLY_A	WithTop.LE.le_top	dep	ctor WithTop.LE 0 2 1
+ONLY_A	WithTop.LT	dep	induct 2 2 false
+ONLY_A	WithTop.LT.coe_lt_coe	dep	ctor WithTop.LT 1 2 3
+ONLY_A	WithTop.LT.lt_top	dep	ctor WithTop.LT 0 2 1
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.add	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.inf	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.inv'	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.le	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.lt	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.mul	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.neg	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.one	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.sup	dep	def
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.zero	dep	def
+ONLY_A	definition._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.26	dep	def
+ONLY_A	instAddMonoidWithOneENat._aux_4	dep	def
+ONLY_A	instOneENat	dep	def
+ONLY_A	instOneENat._aux_1	dep	def
+ONLY_A	instZeroENat	dep	def
+ONLY_A	instZeroENat._aux_1	dep	def
+ONLY_A	wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.25	dep	opaque
+ONLY_B	AddAction.instAddAction	dep	def
+ONLY_B	AddMemClass.toAddSemigroup	dep	def
+ONLY_B	AddOpposite.instAddZero	dep	def
+ONLY_B	AdjoinRoot.instCommRing._aux_14	dep	def
+ONLY_B	AdjoinRoot.instCommRing._aux_4	dep	def
+ONLY_B	Bool.and.match_1	dep	def
+ONLY_B	CyclotomicField.instField._aux_16	dep	def
+ONLY_B	CyclotomicField.instField._aux_4	dep	def
+ONLY_B	Equiv.setCongr	dep	def
+ONLY_B	IsWellFounded	dep	induct 2 0 false
+ONLY_B	IsWellFounded.mk	dep	ctor IsWellFounded 0 2 1
+ONLY_B	MeasureTheory.Measure.instModule	dep	def
+ONLY_B	MulMemClass.toSemigroup	dep	def
+ONLY_B	NumberField.instCommRingRingOfIntegers._aux_16	dep	def
+ONLY_B	NumberField.instCommRingRingOfIntegers._aux_4	dep	def
+ONLY_B	OrderIso.setCongr	dep	def
+ONLY_B	Polynomial.SplittingField.instCommRing._aux_14	dep	def
+ONLY_B	Polynomial.SplittingField.instCommRing._aux_4	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.1138242547._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.1279875089._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.1850581184._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.1934218611._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.2451848184._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.3793047190._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.4214226450._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.4277896327._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.702802587._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition.match_1._@.Mathlib.Data.Real.Basic.1138242547._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition.match_1._@.Mathlib.Data.Real.Basic.2451848184._hygCtx._hyg.8	dep	def
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.1138242547._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.1279875089._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.1850581184._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.1934218611._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.2451848184._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.3793047190._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.4214226450._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.4277896327._hygCtx._hyg.8	dep	opaque
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.702802587._hygCtx._hyg.8	dep	opaque
+ONLY_B	Subalgebra.module'	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.add	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.inf	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.inv'	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.le	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.lt	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.mul	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.neg	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.one	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.sup	dep	def
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.zero	dep	def
+ONLY_B	_private.Mathlib.GroupTheory.OreLocalization.Basic.0.OreLocalization.smul'	dep	def
+ONLY_B	_private.Mathlib.GroupTheory.OreLocalization.Basic.0.OreLocalization.smul''	dep	def
+ONLY_B	cond	dep	def
+ONLY_B	cond.match_1	dep	def
+ONLY_B	definition._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.22	dep	def
+ONLY_B	instAddMonoidWithOneENat._aux_10	dep	def
+ONLY_B	instAddMonoidWithOneENat._aux_2	dep	def
+ONLY_B	instAddMonoidWithOneENat._aux_6	dep	def
+ONLY_B	instLatticeInt	dep	def
+ONLY_B	wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.21	dep	opaque
+DIFF	AddCancelCommMonoid.mk	dep	ctor AddCancelCommMonoid 0 1 2	|	ctor AddCancelCommMonoid 0 1 2
+DIFF	AddCommGroup.mk	dep	ctor AddCommGroup 0 1 2	|	ctor AddCommGroup 0 1 2
+DIFF	AddCommGroupWithOne.mk	dep	ctor AddCommGroupWithOne 0 1 8	|	ctor AddCommGroupWithOne 0 1 8
+DIFF	AddCommMonoid.mk	dep	ctor AddCommMonoid 0 1 2	|	ctor AddCommMonoid 0 1 2
+DIFF	AddCommMonoid.toAddCommSemigroup	dep	def	|	def
+DIFF	AddCommMonoidWithOne.mk	dep	ctor AddCommMonoidWithOne 0 1 2	|	ctor AddCommMonoidWithOne 0 1 2
+DIFF	AddCon.addZeroClass	dep	def	|	def
+DIFF	AddGroup.mk	dep	ctor AddGroup 0 1 2	|	ctor AddGroup 0 1 2
+DIFF	AddGroupWithOne.mk	dep	ctor AddGroupWithOne 0 1 12	|	ctor AddGroupWithOne 0 1 12
+DIFF	AddMonoid.mk	dep	ctor AddMonoid 0 1 8	|	ctor AddMonoid 0 1 7
+DIFF	AddMonoid.toAddSemigroup	dep	def	|	def
+DIFF	AddMonoid.toAddZeroClass	dep	def	|	def
+DIFF	AddMonoid.toNSMul	dep	def	|	def
+DIFF	AddMonoid.toZero	dep	def	|	def
+DIFF	AddMonoidAlgebra.instAddMonoid	dep	def	|	def
+DIFF	AddMonoidAlgebra.semiring	dep	def	|	def
+DIFF	AddMonoidWithOne.mk	dep	ctor AddMonoidWithOne 0 1 5	|	ctor AddMonoidWithOne 0 1 5
+DIFF	AddOpposite.instAddMonoid	dep	def	|	def
+DIFF	AddOpposite.instAddZeroClass	dep	def	|	def
+DIFF	AddSubgroup.seminormedAddGroup	dep	def	|	def
+DIFF	AddSubgroup.subtype	dep	def	|	def
+DIFF	AddSubmonoidClass.toAddMonoid	dep	def	|	def
+DIFF	AddSubmonoidClass.toAddZeroClass	dep	def	|	def
+DIFF	AddZeroClass.mk	dep	ctor AddZeroClass 0 1 4	|	ctor AddZeroClass 0 1 3
+DIFF	AddZeroClass.toAddZero	dep	def	|	def
+DIFF	AdjoinRoot.instCommRing	dep	def	|	def
+DIFF	AdjoinRoot.instCommRing._aux_1	dep	def	|	def
+DIFF	AdjoinRoot.instCommRing._aux_11	dep	def	|	def
+DIFF	AdjoinRoot.instField	dep	def	|	def
+DIFF	AdjoinRoot.instGroupWithZero	dep	def	|	def
+DIFF	AdjoinRoot.powerBasisAux'	dep	def	|	def
+DIFF	Algebra.ofSubsemiring	dep	def	|	def
+DIFF	Bool.and	dep	def	|	def
+DIFF	CStarAlgebra.mk	dep	ctor CStarAlgebra 0 1 6	|	ctor CStarAlgebra 0 1 6
+DIFF	CStarAlgebra.toStarRing	dep	def	|	def
+DIFF	Cardinal.commSemiring	dep	def	|	def
+DIFF	CauSeq	dep	def	|	def
+DIFF	CauSeq.Completion.Cauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instAddCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instIntCastCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instInvCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instMulCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instNNRatCast	dep	def	|	def
+DIFF	CauSeq.Completion.instNatCastCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instNegCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instOneCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.instRatCast	dep	def	|	def
+DIFF	CauSeq.Completion.instZeroCauchy	dep	def	|	def
+DIFF	CauSeq.Completion.mk	dep	def	|	def
+DIFF	CauSeq.Completion.ofRat	dep	def	|	def
+DIFF	CauSeq.IsComplete	dep	induct 8 0 false	|	induct 8 0 false
+DIFF	CauSeq.IsComplete.mk	dep	ctor CauSeq.IsComplete 0 8 1	|	ctor CauSeq.IsComplete 0 8 1
+DIFF	CauSeq.LimZero	dep	def	|	def
+DIFF	CauSeq.Pos	dep	def	|	def
+DIFF	CauSeq.const	dep	def	|	def
+DIFF	CauSeq.equiv	dep	def	|	def
+DIFF	CauSeq.instAdd	dep	def	|	def
+DIFF	CauSeq.instIntCast	dep	def	|	def
+DIFF	CauSeq.instLTAbs	dep	def	|	def
+DIFF	CauSeq.instMaxAbs	dep	def	|	def
+DIFF	CauSeq.instMinAbs	dep	def	|	def
+DIFF	CauSeq.instMul	dep	def	|	def
+DIFF	CauSeq.instNatCast	dep	def	|	def
+DIFF	CauSeq.instNeg	dep	def	|	def
+DIFF	CauSeq.instSub	dep	def	|	def
+DIFF	CauSeq.instZero	dep	def	|	def
+DIFF	CauSeq.inv	dep	def	|	def
+DIFF	CauSeq.lim	dep	def	|	def
+DIFF	CauSeq.ofEq	dep	def	|	def
+DIFF	CommCStarAlgebra.mk	dep	ctor CommCStarAlgebra 0 1 6	|	ctor CommCStarAlgebra 0 1 6
+DIFF	CommCStarAlgebra.toStarRing	dep	def	|	def
+DIFF	CommGroupWithZero.mk	dep	ctor CommGroupWithZero 0 1 11	|	ctor CommGroupWithZero 0 1 11
+DIFF	CommMonoid.mk	dep	ctor CommMonoid 0 1 2	|	ctor CommMonoid 0 1 2
+DIFF	CommMonoid.toCommSemigroup	dep	def	|	def
+DIFF	CommMonoidWithZero.mk	dep	ctor CommMonoidWithZero 0 1 4	|	ctor CommMonoidWithZero 0 1 4
+DIFF	CommRing.mk	dep	ctor CommRing 0 1 2	|	ctor CommRing 0 1 2
+DIFF	CommRing.toNonUnitalCommRing	dep	def	|	def
+DIFF	CommSemiring.mk	dep	ctor CommSemiring 0 1 2	|	ctor CommSemiring 0 1 2
+DIFF	CommSemiring.toNonUnitalCommSemiring	dep	def	|	def
+DIFF	Complex.addCommGroup	dep	def	|	def
+DIFF	Complex.commRing	dep	def	|	def
+DIFF	Complex.instDivInvMonoid	dep	def	|	def
+DIFF	Complex.instField	dep	def	|	def
+DIFF	Complex.instRCLike	dep	def	|	def
+DIFF	ContinuousLinearMap.extend	dep	def	|	def
+DIFF	CyclotomicField.instField	dep	def	|	def
+DIFF	CyclotomicField.instField._aux_1	dep	def	|	def
+DIFF	CyclotomicField.instField._aux_13	dep	def	|	def
+DIFF	CyclotomicField.instField._aux_46	dep	def	|	def
+DIFF	CyclotomicField.instField._aux_48	dep	def	|	def
+DIFF	CyclotomicField.instField._aux_50	dep	def	|	def
+DIFF	CyclotomicField.instField._aux_8	dep	def	|	def
+DIFF	CyclotomicField.instSMulOfAlgebra	dep	def	|	def
+DIFF	CyclotomicField.instSMulOfAlgebra._aux_1	dep	def	|	def
+DIFF	DifferentiableAt	dep	def	|	def
+DIFF	DifferentiableOn	dep	def	|	def
+DIFF	DifferentiableWithinAt	dep	def	|	def
+DIFF	DivInvMonoid.mk	dep	ctor DivInvMonoid 0 1 8	|	ctor DivInvMonoid 0 1 8
+DIFF	DivisionCommMonoid.mk	dep	ctor DivisionCommMonoid 0 1 2	|	ctor DivisionCommMonoid 0 1 2
+DIFF	DivisionMonoid.mk	dep	ctor DivisionMonoid 0 1 4	|	ctor DivisionMonoid 0 1 4
+DIFF	DivisionRing.mk	dep	ctor DivisionRing 0 1 19	|	ctor DivisionRing 0 1 19
+DIFF	DivisionRing.toRatAlgebra	dep	def	|	def
+DIFF	DivisionSemiring.mk	dep	ctor DivisionSemiring 0 1 15	|	ctor DivisionSemiring 0 1 15
+DIFF	ENNReal.instAddCommMonoidWithOne	dep	def	|	def
+DIFF	ENNReal.instCommSemiring	dep	def	|	def
+DIFF	ENNReal.instCommSemiring._aux_1	dep	def	|	def
+DIFF	ENNReal.instLE._aux_1	dep	def	|	def
+DIFF	ENNReal.instPartialOrder._aux_1	dep	def	|	def
+DIFF	EuclideanSpace.single	dep	def	|	def
+DIFF	Field.mk	dep	ctor Field 0 1 19	|	ctor Field 0 1 19
+DIFF	Filter.Germ.instAddMonoid	dep	def	|	def
+DIFF	Filter.Germ.instAddZeroClass	dep	def	|	def
+DIFF	FiniteDimensional	dep	def	|	def
+DIFF	Finsupp	dep	induct 3 0 false	|	induct 3 0 false
+DIFF	Finsupp.domLCongr	dep	def	|	def
+DIFF	Finsupp.instAddMonoid	dep	def	|	def
+DIFF	Finsupp.instAddZeroClass	dep	def	|	def
+DIFF	Finsupp.linearEquivFunOnFinite	dep	def	|	def
+DIFF	FloorRing.mk	dep	ctor FloorRing 0 3 4	|	ctor FloorRing 0 3 4
+DIFF	FloorRing.ofFloor	dep	def	|	def
+DIFF	Function.Injective.addMonoid	dep	def	|	def
+DIFF	Function.Injective.addZeroClass	dep	def	|	def
+DIFF	Function.Surjective.addMonoid	dep	def	|	def
+DIFF	Function.Surjective.addZeroClass	dep	def	|	def
+DIFF	GroupWithZero.mk	dep	ctor GroupWithZero 0 1 11	|	ctor GroupWithZero 0 1 11
+DIFF	HasFDerivAt	dep	def	|	def
+DIFF	HasFDerivAtFilter	dep	induct 13 0 false	|	induct 13 0 false
+DIFF	HasFDerivAtFilter.of_isLittleOTVS	dep	ctor HasFDerivAtFilter 0 13 1	|	ctor HasFDerivAtFilter 0 13 1
+DIFF	HasFDerivWithinAt	dep	def	|	def
+DIFF	HeckeBridge.LFunction_eq_tsum	root	thm	|	thm
+DIFF	HeckeBridge.continuation_ne_zero_of_oai	root	thm	|	thm
+DIFF	HeckeBridge.differentiableAt_LFunction	root	thm	|	thm
+DIFF	HeckeBridge.eqOn_LFunction_of_differentiableOn	root	thm	|	thm
+DIFF	HeckeBridge.hasSum_LFunction	root	thm	|	thm
+DIFF	HeckeBridge.norm_sq_coordinateElement	root	thm	|	thm
+DIFF	HeckeBridge.omega_sq_add_omega_add_one	root	thm	|	thm
+DIFF	HurwitzZeta.hurwitzEvenFEPair	dep	def	|	def
+DIFF	Ideal.Quotient.ring	dep	def	|	def
+DIFF	Ideal.Quotient.ring._aux_1	dep	def	|	def
+DIFF	Inner.rclikeToReal	dep	def	|	def
+DIFF	InnerProductSpace.mk	dep	ctor InnerProductSpace 0 4 6	|	ctor InnerProductSpace 0 4 6
+DIFF	Int.instAddCommGroup	dep	def	|	def
+DIFF	Int.instCommMonoid	dep	def	|	def
+DIFF	Int.instCommRing	dep	def	|	def
+DIFF	IsCauSeq	dep	def	|	def
+DIFF	IsPrimitiveRoot.adjoinEquivRingOfIntegers	dep	def	|	def
+DIFF	LinearIsometryEquiv	dep	induct 14 0 false	|	induct 14 0 false
+DIFF	LinearIsometryEquiv.mk	dep	ctor LinearIsometryEquiv 0 14 2	|	ctor LinearIsometryEquiv 0 14 2
+DIFF	LinearMap.addMonoid	dep	def	|	def
+DIFF	List.countP.go._f	dep	def	|	def
+DIFF	List.findIdx.go._f	dep	def	|	def
+DIFF	MeasureTheory.L1.SimpleFunc.integralCLM'	dep	def	|	def
+DIFF	MeasureTheory.L1.definition._@.Mathlib.MeasureTheory.Integral.Bochner.L1.1479606858._hygCtx._hyg.2	dep	def	|	def
+DIFF	MeasureTheory.L1.integralCLM	dep	def	|	def
+DIFF	MeasureTheory.L1.integralCLM'	dep	def	|	def
+DIFF	MeasureTheory.Lp	dep	def	|	def
+DIFF	MeasureTheory.Lp.instModule	dep	def	|	def
+DIFF	MeasureTheory.Lp.instNorm	dep	def	|	def
+DIFF	MeasureTheory.Lp.instNormedAddCommGroup	dep	def	|	def
+DIFF	MeasureTheory.Lp.simpleFunc.coeToLp	dep	def	|	def
+DIFF	MeasureTheory.Lp.simpleFunc.module	dep	def	|	def
+DIFF	MeasureTheory.Lp.simpleFunc.smul	dep	def	|	def
+DIFF	MeasureTheory.Measure.addHaarMeasure	dep	def	|	def
+DIFF	MeasureTheory.Measure.instAddCommMonoid	dep	def	|	def
+DIFF	MeasureTheory.Measure.instSMul	dep	def	|	def
+DIFF	MeasureTheory.Measure.liftLinear	dep	def	|	def
+DIFF	MeasureTheory.Measure.restrict	dep	def	|	def
+DIFF	MeasureTheory.Measure.restrictₗ	dep	def	|	def
+DIFF	MeasureTheory.MemLp	dep	def	|	def
+DIFF	MeasureTheory.OuterMeasure.addCommMonoid	dep	def	|	def
+DIFF	MeasureTheory.eLpNorm	dep	def	|	def
+DIFF	Monoid.mk	dep	ctor Monoid 0 1 8	|	ctor Monoid 0 1 7
+DIFF	Monoid.toMulOneClass	dep	def	|	def
+DIFF	Monoid.toNPow	dep	def	|	def
+DIFF	Monoid.toOne	dep	def	|	def
+DIFF	Monoid.toSemigroup	dep	def	|	def
+DIFF	MonoidWithZero.mk	dep	ctor MonoidWithZero 0 1 4	|	ctor MonoidWithZero 0 1 4
+DIFF	MonoidWithZero.toMulZeroOneClass	dep	def	|	def
+DIFF	MulOneClass.mk	dep	ctor MulOneClass 0 1 4	|	ctor MulOneClass 0 1 3
+DIFF	MulOneClass.toMulOne	dep	def	|	def
+DIFF	MulZeroOneClass.mk	dep	ctor MulZeroOneClass 0 1 4	|	ctor MulZeroOneClass 0 1 4
+DIFF	MulZeroOneClass.toMulZeroClass	dep	def	|	def
+DIFF	Multiset.instAddCancelCommMonoid	dep	def	|	def
+DIFF	NNReal.instSemiring	dep	def	|	def
+DIFF	NNReal.instSemiring._aux_1	dep	def	|	def
+DIFF	NNReal.instSemiring._aux_11	dep	def	|	def
+DIFF	NNReal.instSemiring._aux_16	dep	def	|	def
+DIFF	NNReal.instSemiring._aux_6	dep	def	|	def
+DIFF	Nat.instAddCancelCommMonoid	dep	def	|	def
+DIFF	Nat.instCommMonoid	dep	def	|	def
+DIFF	Nat.instMulOneClass	dep	def	|	def
+DIFF	Nat.instMulZeroOneClass	dep	def	|	def
+DIFF	Nat.instNonAssocSemiring	dep	def	|	def
+DIFF	Nat.instSemiring	dep	def	|	def
+DIFF	NonAssocRing.mk	dep	ctor NonAssocRing 0 1 10	|	ctor NonAssocRing 0 1 10
+DIFF	NonAssocSemiring.mk	dep	ctor NonAssocSemiring 0 1 7	|	ctor NonAssocSemiring 0 1 7
+DIFF	NonAssocSemiring.toMulZeroOneClass	dep	def	|	def
+DIFF	NonUnitalCStarAlgebra.mk	dep	ctor NonUnitalCStarAlgebra 0 1 8	|	ctor NonUnitalCStarAlgebra 0 1 8
+DIFF	NonUnitalCommCStarAlgebra.mk	dep	ctor NonUnitalCommCStarAlgebra 0 1 8	|	ctor NonUnitalCommCStarAlgebra 0 1 8
+DIFF	NonUnitalNonAssocRing.mk	dep	ctor NonUnitalNonAssocRing 0 1 6	|	ctor NonUnitalNonAssocRing 0 1 6
+DIFF	NonUnitalNonAssocSemiring.mk	dep	ctor NonUnitalNonAssocSemiring 0 1 6	|	ctor NonUnitalNonAssocSemiring 0 1 6
+DIFF	NonUnitalNonAssocSemiring.toDistrib	dep	def	|	def
+DIFF	NonUnitalNormedRing.mk	dep	ctor NonUnitalNormedRing 0 1 5	|	ctor NonUnitalNormedRing 0 1 5
+DIFF	NonUnitalSeminormedRing.mk	dep	ctor NonUnitalSeminormedRing 0 1 5	|	ctor NonUnitalSeminormedRing 0 1 5
+DIFF	Nonneg.nsmul	dep	def	|	def
+DIFF	Nonneg.pow	dep	def	|	def
+DIFF	NormedAddCommGroup.mk	dep	ctor NormedAddCommGroup 0 1 4	|	ctor NormedAddCommGroup 0 1 4
+DIFF	NormedAddGroup.mk	dep	ctor NormedAddGroup 0 1 4	|	ctor NormedAddGroup 0 1 4
+DIFF	NormedAlgebra.id	dep	def	|	def
+DIFF	NormedCommRing.mk	dep	ctor NormedCommRing 0 1 2	|	ctor NormedCommRing 0 1 2
+DIFF	NormedCommRing.toNonUnitalNormedCommRing	dep	def	|	def
+DIFF	NormedField.mk	dep	ctor NormedField 0 1 5	|	ctor NormedField 0 1 5
+DIFF	NormedField.toNormedSpace	dep	def	|	def
+DIFF	NormedRing.mk	dep	ctor NormedRing 0 1 5	|	ctor NormedRing 0 1 5
+DIFF	NormedRing.toNonUnitalNormedRing	dep	def	|	def
+DIFF	NormedSpace.mk	dep	ctor NormedSpace 0 4 2	|	ctor NormedSpace 0 4 2
+DIFF	NormedSpace.restrictScalars	dep	def	|	def
+DIFF	NormedSpace.toModule	dep	def	|	def
+DIFF	NumberField.RingOfIntegers.instAlgebra_1	dep	def	|	def
+DIFF	NumberField.RingOfIntegers.val	dep	def	|	def
+DIFF	NumberField.instCommRingRingOfIntegers	dep	def	|	def
+DIFF	NumberField.instCommRingRingOfIntegers._aux_1	dep	def	|	def
+DIFF	NumberField.instCommRingRingOfIntegers._aux_13	dep	def	|	def
+DIFF	NumberField.instCommRingRingOfIntegers._aux_8	dep	def	|	def
+DIFF	OAI.SevenEighths.ThetaProduct.product._proof_3	root	thm	|	thm
+DIFF	OAI.SevenEighths.ThetaProduct.rescale._proof_1	root	thm	|	thm
+DIFF	OAI.SevenEighths.ThetaProduct.rescale._proof_2	root	thm	|	thm
+DIFF	OAI.SevenEighths.ThetaProduct.shiftedPair_differentiableAt	root	thm	|	thm
+DIFF	OreLocalization.instAddMonoid	dep	def	|	def
+DIFF	OreLocalization.instMonoid	dep	def	|	def
+DIFF	OreLocalization.instSemiring	dep	def	|	def
+DIFF	OreLocalization.smul	dep	def	|	def
+DIFF	OrthonormalBasis.instFunLike	dep	def	|	def
+DIFF	OrthonormalBasis.ofRepr	dep	ctor OrthonormalBasis 0 7 1	|	ctor OrthonormalBasis 0 7 1
+DIFF	OrthonormalBasis.reindex	dep	def	|	def
+DIFF	OrthonormalBasis.repr	dep	def	|	def
+DIFF	OrthonormalBasis.toBasis	dep	def	|	def
+DIFF	Pi.addMonoid	dep	def	|	def
+DIFF	Pi.addZeroClass	dep	def	|	def
+DIFF	Polynomial.SplittingField	dep	def	|	def
+DIFF	Polynomial.SplittingField.algEquivSplittingFieldAux	dep	def	|	def
+DIFF	Polynomial.SplittingField.instAlgebra	dep	def	|	def
+DIFF	Polynomial.SplittingField.instAlgebra._aux_1	dep	def	|	def
+DIFF	Polynomial.SplittingField.instAlgebra_1	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_1	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_11	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_18	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_26	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_30	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_32	dep	def	|	def
+DIFF	Polynomial.SplittingField.instCommRing._aux_39	dep	def	|	def
+DIFF	Polynomial.SplittingField.instSMulOfIsScalarTower	dep	def	|	def
+DIFF	Polynomial.SplittingField.instSMulOfIsScalarTower._aux_1	dep	def	|	def
+DIFF	Polynomial.SplittingFieldAux	dep	def	|	def
+DIFF	Polynomial.SplittingFieldAux.algebra	dep	def	|	def
+DIFF	Polynomial.SplittingFieldAux.field	dep	def	|	def
+DIFF	Polynomial.SplittingFieldAuxAux	dep	def	|	def
+DIFF	Polynomial.SplittingFieldAuxAux.match_1	dep	def	|	def
+DIFF	Polynomial.coeff	dep	def	|	def
+DIFF	Polynomial.factor	dep	def	|	def
+DIFF	Polynomial.leadingCoeff	dep	def	|	def
+DIFF	Polynomial.removeFactor	dep	def	|	def
+DIFF	Polynomial.semiring	dep	def	|	def
+DIFF	Polynomial.sum	dep	def	|	def
+DIFF	QuotientAddGroup.Quotient.addGroup	dep	def	|	def
+DIFF	QuotientAddGroup.leftRel	dep	def	|	def
+DIFF	RCLike.innerProductSpace	dep	def	|	def
+DIFF	RCLike.mk	dep	ctor RCLike 0 1 22	|	ctor RCLike 0 1 22
+DIFF	RCLike.re	dep	def	|	def
+DIFF	RCLike.toStarRing	dep	def	|	def
+DIFF	Rat.addCommGroup	dep	def	|	def
+DIFF	Rat.castHom	dep	def	|	def
+DIFF	Rat.commMonoid	dep	def	|	def
+DIFF	Rat.instField	dep	def	|	def
+DIFF	Real.commRing	dep	def	|	def
+DIFF	Real.instAdd	dep	def	|	def
+DIFF	Real.instDivInvMonoid	dep	def	|	def
+DIFF	Real.instField	dep	def	|	def
+DIFF	Real.instInv	dep	def	|	def
+DIFF	Real.instLE	dep	def	|	def
+DIFF	Real.instLT	dep	def	|	def
+DIFF	Real.instMax	dep	def	|	def
+DIFF	Real.instMin	dep	def	|	def
+DIFF	Real.instMul	dep	def	|	def
+DIFF	Real.instNeg	dep	def	|	def
+DIFF	Real.instOne	dep	def	|	def
+DIFF	Real.instRCLike	dep	def	|	def
+DIFF	Real.instZero	dep	def	|	def
+DIFF	Real.sinOrderIso	dep	def	|	def
+DIFF	Ring.mk	dep	ctor Ring 0 1 12	|	ctor Ring 0 1 12
+DIFF	Ring.toNonAssocRing	dep	def	|	def
+DIFF	Semifield.mk	dep	ctor Semifield 0 1 15	|	ctor Semifield 0 1 15
+DIFF	SeminormedAddCommGroup.mk	dep	ctor SeminormedAddCommGroup 0 1 4	|	ctor SeminormedAddCommGroup 0 1 4
+DIFF	SeminormedAddGroup.mk	dep	ctor SeminormedAddGroup 0 1 4	|	ctor SeminormedAddGroup 0 1 4
+DIFF	SeminormedCommRing.mk	dep	ctor SeminormedCommRing 0 1 2	|	ctor SeminormedCommRing 0 1 2
+DIFF	SeminormedCommRing.toNonUnitalSeminormedCommRing	dep	def	|	def
+DIFF	SeminormedRing.mk	dep	ctor SeminormedRing 0 1 5	|	ctor SeminormedRing 0 1 5
+DIFF	SeminormedRing.toNonUnitalSeminormedRing	dep	def	|	def
+DIFF	Semiring.mk	dep	ctor Semiring 0 1 9	|	ctor Semiring 0 1 9
+DIFF	Semiring.toNonAssocSemiring	dep	def	|	def
+DIFF	Semiring.toNonUnitalSemiring	dep	def	|	def
+DIFF	StrictMono.orderIsoOfSurjective	dep	def	|	def
+DIFF	SubNegMonoid.mk	dep	ctor SubNegMonoid 0 1 8	|	ctor SubNegMonoid 0 1 8
+DIFF	Subalgebra.algebra'	dep	def	|	def
+DIFF	Submodule.Quotient.addMonoid	dep	def	|	def
+DIFF	Submodule.Quotient.addMonoid._aux_1	dep	def	|	def
+DIFF	SubmonoidClass.toMonoid	dep	def	|	def
+DIFF	SubmonoidClass.toMulOneClass	dep	def	|	def
+DIFF	Subsemiring.toSemiring	dep	def	|	def
+DIFF	SubsemiringClass.toSemiring	dep	def	|	def
+DIFF	SubtractionCommMonoid.mk	dep	ctor SubtractionCommMonoid 0 1 2	|	ctor SubtractionCommMonoid 0 1 2
+DIFF	SubtractionMonoid.mk	dep	ctor SubtractionMonoid 0 1 4	|	ctor SubtractionMonoid 0 1 4
+DIFF	WellFoundedLT	dep	def	|	def
+DIFF	WellFoundedLT.conditionallyCompleteLinearOrderBot	dep	def	|	def
+DIFF	WithTop.instLE	dep	def	|	def
+DIFF	WithTop.instLT	dep	def	|	def
+DIFF	definition._@.Mathlib.Analysis.InnerProductSpace.PiL2.2921777918._hygCtx._hyg.2	dep	def	|	def
+DIFF	instAddMonoidWithOneENat	dep	def	|	def
+DIFF	instCommSemiringENat	dep	def	|	def
+DIFF	instCommSemiringENat._aux_2	dep	def	|	def
+DIFF	instLEENat._aux_1	dep	def	|	def
+DIFF	instLTENat._aux_1	dep	def	|	def
+DIFF	measureSpaceOfInnerProductSpace	dep	def	|	def
+DIFF	stdOrthonormalBasis	dep	def	|	def
+DIFF	tsum	dep	def	|	def
+DIFF	wrapped._@.Mathlib.Analysis.InnerProductSpace.PiL2.2921777918._hygCtx._hyg.2	dep	opaque	|	opaque
+SUMMARY A=3798 B=3794 common=3733 onlyA=65 onlyB=61 diff=327 rootsA=179 rootsB=179 rootsEqualSet=True rootDiff=11

@@ -1,0 +1,26 @@
+name = "RhKPowers"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["RhKPowers"]
+
+# Same options as ryankalfus/rh-mills-cubes-lean (which sets those of its vendored cryptids subset).
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# Vendored, unmodified subset of google-deepmind/cryptids (Apache-2.0), byte-identical to the copy in
+# ryankalfus/rh-mills-cubes-lean 68bb40d9: the explicit bound |psi(x) - x| <= (7/8) sqrt(x) (log x)^2 under RH.
+[[lean_lib]]
+name = "Cryptids"
+srcDir = "vendor-cryptids"
+globs = ["Cryptids.+"]
+
+[[lean_lib]]
+name = "RhKPowers"
+globs = ["RhKPowers", "RhKPowers.+"]

@@ -1,0 +1,118 @@
+import @IMPORT@
+/-! Dump the dependency closure of every constant declared in the modules @MODS@:
+one line per constant `name<TAB>kind<TAB>#levelParams<TAB>h1<TAB>h2`, where h1/h2 are two independently seeded
+64-bit structural hashes (own hash, not `Expr.hash`, so it does not depend on the Lean version) of the constant's
+type, plus the value for definitions/opaques and the constructor list for inductives. Theorem PROOFS are not
+followed (proof irrelevance); theorem STATEMENTS are. Binder names and mdata are ignored; binder info is kept. -/
+open Lean Meta
+
+/-- module-qualified names (private, aux) are made package-independent -/
+def nm (n : Name) : String := n.toString.replace "LeanClassics.Hecke." "HeckeBridge."
+
+def mixS (s : UInt64) (a b : UInt64) : UInt64 := mixHash (mixHash s a) b
+
+/-- universe parameters are hashed by POSITION in the constant's parameter list (`u` vs `u_1` is a rename) -/
+partial def hLevel (ps : List Name) (s : UInt64) : Level → UInt64
+  | .zero => mixS s 1 0
+  | .succ u => mixS s 2 (hLevel ps s u)
+  | .max u v => mixS s 3 (mixS s (hLevel ps s u) (hLevel ps s v))
+  | .imax u v => mixS s 4 (mixS s (hLevel ps s u) (hLevel ps s v))
+  | .param n => mixS s 5 (hash (ps.idxOf n))
+  | .mvar _ => mixS s 6 0
+
+abbrev M := StateM (Std.HashMap Expr UInt64)
+
+partial def hExpr (ps : List Name) (s : UInt64) (e : Expr) : M UInt64 := do
+  if let some h := (← get)[e]? then return h
+  let h ← match e with
+    | .bvar i => pure (mixS s 11 (hash i))
+    | .fvar _ => pure (mixS s 12 0)
+    | .mvar _ => pure (mixS s 13 0)
+    | .sort u => pure (mixS s 14 (hLevel ps s u))
+    | .const n us => pure (mixS s 15 (us.foldl (fun a u => mixS s a (hLevel ps s u)) (hash (nm n))))
+    | .app f a => return mixS s 16 (mixS s (← hExpr ps s f) (← hExpr ps s a))
+    | .lam _ t b bi => return mixS s 17 (mixS s (mixS s (← hExpr ps s t) (← hExpr ps s b)) (hash (toString (repr bi))))
+    | .forallE _ t b bi => return mixS s 18 (mixS s (mixS s (← hExpr ps s t) (← hExpr ps s b)) (hash (toString (repr bi))))
+    | .letE _ t v b _ => return mixS s 19 (mixS s (← hExpr ps s t) (mixS s (← hExpr ps s v) (← hExpr ps s b)))
+    | .lit (.natVal n) => pure (mixS s 20 (hash (toString n)))
+    | .lit (.strVal t) => pure (mixS s 21 (hash t))
+    | .mdata _ b => hExpr ps s b
+    | .proj S i b => return mixS s 22 (mixS s (hash (nm S)) (mixS s (hash i) (← hExpr ps s b)))
+  modify (·.insert e h)
+  return h
+
+def seeds : UInt64 × UInt64 := (0x9e3779b97f4a7c15, 0xc2b2ae3d27d4eb4f)
+
+/-- (kind, the expressions that define the constant, extra names to hash in, constants to follow) -/
+def parts (ci : ConstantInfo) : String × List Expr × List Name :=
+  match ci with
+  | .axiomInfo v => ("axiom", [v.type], [])
+  | .defnInfo v => ("def", [v.type, v.value], [])
+  | .thmInfo v => ("thm", [v.type], [])
+  | .opaqueInfo v => ("opaque", [v.type, v.value], [])
+  | .quotInfo v => ("quot", [v.type], [])
+  | .inductInfo v => (s!"induct {v.numParams} {v.numIndices} {v.isRec}", [v.type], v.ctors)
+  | .ctorInfo v => (s!"ctor {nm v.induct} {v.cidx} {v.numParams} {v.numFields}", [v.type], [v.induct])
+  | .recInfo v => (s!"rec {v.numParams} {v.numIndices} {v.numMotives} {v.numMinors} {v.k}", [v.type], v.all)
+
+/-- Replace every proof subterm by the constant `_PROOF` (proof irrelevance: which lemma a proof cites does not
+change what a definition or statement means), and with `inst` every instance subterm (a term whose type is a
+class) by `_INST C` with C its class type (instances inside C erased the same way), so that two instance paths to the same structure (e.g. `CommSemiring.toSemiring ∘
+Semifield.toCommSemiring` vs `DivisionSemiring.toSemiring ∘ Semifield.toDivisionSemiring`) compare equal.
+Subterms that fail to typecheck in MetaM are kept as they are. -/
+def eraseProofs (inst : Bool) (e : Expr) : MetaM Expr :=
+  Meta.transform e (pre := fun x => do
+    if x.hasLooseBVars || x.isSort then return .continue
+    try
+      if ← Meta.isProof x then return .done (mkConst `_PROOF)
+      if inst then
+        let ty ← Meta.inferType x
+        -- keep WHICH class on WHICH type (`_INST (Module ℂ E)`), forget the path that built the instance
+        if (← Meta.isClass? ty).isSome then return .visit (mkApp (mkConst `_INST) ty)
+      return .continue
+    catch _ => return .continue)
+
+def hashConst (erase inst : Bool) (ci : ConstantInfo) : MetaM (String × UInt64 × UInt64 × List Name) := do
+  let (kind, es, extra) := parts ci
+  let ps := ci.levelParams
+  let mut h1 := hash kind; let mut h2 := hash (kind ++ "#")
+  let mut used : List Name := []
+  for e in es do
+    let e' ← if erase then eraseProofs inst e else pure e
+    h1 := mixHash h1 ((hExpr ps seeds.1 e').run' {})
+    h2 := mixHash h2 ((hExpr ps seeds.2 e').run' {})
+    used := e'.getUsedConstants.toList ++ used
+  for x in extra do h1 := mixHash h1 (hash (nm x)); h2 := mixHash h2 (hash (nm x ++ "#"))
+  return (kind, h1, h2, extra ++ used)
+
+/-- Runs at elaboration time (`lake env lean Dump.lean`) on the environment of the imported module, so class and
+instance attributes are loaded exactly as in a normal build. OUT and MODE are filled in by mk.sh. MODE: `erase`
+erases proofs inside definitions and statements; `erase-inst` also erases instance arguments; `raw` hashes terms as
+stored. -/
+def dump (mods : List Name) (path mode : String) : MetaM Unit := do
+  let erase := mode != "raw"
+  let inst := mode == "erase-inst"
+  let env ← getEnv
+  let idxs := mods.filterMap env.getModuleIdx?
+  unless idxs.length == mods.length do throwError s!"module not found among {mods}"
+  let roots : Std.HashSet Name := env.constants.toList.foldl (init := {}) fun acc (n, _) =>
+    match env.getModuleIdxFor? n with
+    | some i => if idxs.contains i then acc.insert n else acc
+    | none => acc
+  let mut todo := roots.toList
+  let mut seen : Std.HashSet Name := {}
+  let mut out : Array String := #[]
+  while !todo.isEmpty do
+    let n := todo.head!; todo := todo.tail!
+    if seen.contains n || n == `_PROOF || n == `_INST then continue
+    seen := seen.insert n
+    let some ci := env.find? n | throwError s!"missing {n}"
+    let (kind, h1, h2, next) ← hashConst erase inst ci
+    todo := next ++ todo
+    let root := if roots.contains n then "root" else "dep"
+    out := out.push s!"{nm n}\t{root}\t{kind}\t{ci.levelParams.length}\t{h1}\t{h2}"
+  IO.FS.writeFile path (String.intercalate "\n" (out.qsort (· < ·)).toList ++ "\n")
+  IO.println s!"{roots.size} roots, {out.size} constants in closure (mode={mode}) -> {path}"
+
+set_option maxHeartbeats 0 in
+#eval dump [@MODS@] "@OUT@" "@MODE@"

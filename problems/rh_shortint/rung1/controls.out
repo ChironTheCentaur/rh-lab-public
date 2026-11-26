@@ -1,0 +1,15 @@
+control                                   plant | expected | got | verdict
+C1 hat L1 encloses truth                  none (truth = 1) | bound>=1 | bound>=1 | OK
+C2 hat, tail dropped                      CERT_PLANT_NOTAIL | bound<1 | bound<1 | OK
+C3 f_a3611_h40.json at claim 11987/10000  none | PASS | PASS | OK
+C4 f_a3611_h40.json overclaim +1e-3       claim above J(F) | FAIL | FAIL | OK
+C6 f_a3611_h40.json u_1 negated           corrupted coefficient | FAIL | FAIL | OK
+C7 f_a3611_h40.json float L1 vs cert      none (independent quadrature) | float<=cert, gap<1e-4 | float<=cert, gap<1e-4 | OK
+C8 f_a3611_h40.json positive part         none (independent quadrature) | agree<1e-9 | agree<1e-9 | OK
+C3 f_a4_h40.json at claim 2349/2000       none | PASS | PASS | OK
+C4 f_a4_h40.json overclaim +1e-3          claim above J(F) | FAIL | FAIL | OK
+C6 f_a4_h40.json u_1 negated              corrupted coefficient | FAIL | FAIL | OK
+C7 f_a4_h40.json float L1 vs cert         none (independent quadrature) | float<=cert, gap<1e-4 | float<=cert, gap<1e-4 | OK
+C8 f_a4_h40.json positive part            none (independent quadrature) | agree<1e-9 | agree<1e-9 | OK
+C9 hand positive part                     none (truth 1/4) | 1/4 | 1/4 | OK
+13/13 controls as expected

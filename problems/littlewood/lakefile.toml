@@ -1,0 +1,17 @@
+name = "Littlewood"
+version = "0.1.0"
+defaultTargets = ["Littlewood"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib only, at v4.35.0 (56a00585), the Mathlib that PNT+ 127b50e3 resolves (jensen_polya, xi_turan).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Littlewood"

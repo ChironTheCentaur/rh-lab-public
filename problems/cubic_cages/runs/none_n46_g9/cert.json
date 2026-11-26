@@ -1,0 +1,24 @@
+{
+ "n": 46,
+ "g": 9,
+ "cnf_sha256": "01ddfd42ad5c161d4fb4899f021e8f7551c69e74574ddb23c9d915fa9a4cff0b",
+ "lrat_sha256": "020a204759d6e265e30e15231811f9338388484132e87827546a0e73469d6014",
+ "drat_sha256": "3e519903ebee2e4a6b961528683b977a665134b79e37d1f7e9f1584735d95f0c",
+ "checks": {
+  "cnf_valid": true,
+  "cadical_lrat_unsat": true,
+  "lrat_check": true,
+  "cadical_drat_unsat": true,
+  "drat_trim": true,
+  "cnf_unchanged": true,
+  "models": "none"
+ },
+ "validate": "n=46 g=9 header=['p', 'cnf', '1035', '392502'] clauses=392502 {'CYC': {3: 15180, 4: 2588, 5: 16280, 6: 182412, 7: 63208, 8: 47292}, 'AM3': 18920, 'AL3': 45539, 'BFS': 1083, 'BLK': 0} unsound=0",
+ "sec_cumulative": [
+  11,
+  33,
+  43,
+  64
+ ],
+ "verdict": "CERTIFIED"
+}

@@ -1,0 +1,5 @@
+file=gd_a4.json A=4 h=1/40 N=320 K=10 w=1/8 n=30
+G^ checks: =1 on [-1,1], in [1-A,1]: OK;  int|G^| = 17.987993
+sup_[0,X] |G| <= [1.22761707995 +/- 1.59e-12] (largest cell starts at x=17/4),  tail sup <= [0.0201946 +/- 2.32e-8]
+C+(4) <= sup|G| <= [1.22761707995 +/- 1.59e-12];  so the CMS method's constant 1/C+ >= [0.8145862552 +/- 1.85e-11]
+claim sup|G| <= 12277/10000 (1.2277): PASS

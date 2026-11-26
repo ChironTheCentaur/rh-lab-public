@@ -1,0 +1,37 @@
+ONLY_A	Real.definition._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2	dep	def
+ONLY_A	Real.definition.match_1._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2	dep	def
+ONLY_A	Real.wrapped._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2	dep	opaque
+ONLY_A	_private.Mathlib.Basic.Real.Basic.0.Real.lt	dep	def
+ONLY_A	definition._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.26	dep	def
+ONLY_A	wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.25	dep	opaque
+ONLY_B	AddSemigroup	dep	induct 1 0 false
+ONLY_B	AddSemigroup.mk	dep	ctor AddSemigroup 0 1 2
+ONLY_B	Real.definition._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8	dep	def
+ONLY_B	Real.definition.match_1._@.Mathlib.Data.Real.Basic.1138242547._hygCtx._hyg.8	dep	def
+ONLY_B	Real.wrapped._@.Mathlib.Data.Real.Basic.1175651576._hygCtx._hyg.8	dep	opaque
+ONLY_B	_private.Mathlib.Data.Real.Basic.0.Real.lt	dep	def
+ONLY_B	cond	dep	def
+ONLY_B	cond.match_1	dep	def
+ONLY_B	definition._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.22	dep	def
+ONLY_B	wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.21	dep	opaque
+DIFF	AddMonoid.mk	dep	ctor AddMonoid 0 1 8	|	ctor AddMonoid 0 1 7
+DIFF	AddZeroClass.mk	dep	ctor AddZeroClass 0 1 4	|	ctor AddZeroClass 0 1 3
+DIFF	AdjoinRoot.powerBasisAux'	dep	def	|	def
+DIFF	ContinuousLinearMap.extend	dep	def	|	def
+DIFF	Finsupp	dep	induct 3 0 false	|	induct 3 0 false
+DIFF	Finsupp.domLCongr	dep	def	|	def
+DIFF	Finsupp.linearEquivFunOnFinite	dep	def	|	def
+DIFF	List.countP.go._f	dep	def	|	def
+DIFF	MeasureTheory.L1.integralCLM'	dep	def	|	def
+DIFF	MeasureTheory.Lp	dep	def	|	def
+DIFF	MeasureTheory.MemLp	dep	def	|	def
+DIFF	MeasureTheory.eLpNorm	dep	def	|	def
+DIFF	Monoid.mk	dep	ctor Monoid 0 1 8	|	ctor Monoid 0 1 7
+DIFF	MulOneClass.mk	dep	ctor MulOneClass 0 1 4	|	ctor MulOneClass 0 1 3
+DIFF	OAI.SevenEighths.ThetaProduct.rescale._proof_1	root	thm	|	thm
+DIFF	OAI.SevenEighths.ThetaProduct.rescale._proof_2	root	thm	|	thm
+DIFF	Polynomial.coeff	dep	def	|	def
+DIFF	Polynomial.leadingCoeff	dep	def	|	def
+DIFF	Polynomial.sum	dep	def	|	def
+DIFF	tsum	dep	def	|	def
+SUMMARY A=1473 B=1477 common=1467 onlyA=6 onlyB=10 diff=20 rootsA=179 rootsB=179 rootsEqualSet=True rootDiff=2

@@ -26,6 +26,29 @@ import hashlib, json, os, re, subprocess, sys, time
 PACKAGES = [l.strip() for l in open("PACKAGES.txt") if l.strip()] if os.path.exists("PACKAGES.txt") else []
 # Steps a package needs before `lake build` (generated, uncommitted inputs): package -> [(cmd, cwd relative to pkg)].
 PRE = {"problems/speiser_iff": [(["lake", "env", "true"], "../speiser"), (["bash", "setup_zeta23.sh"], ".")]}
+# Round 2: packages whose Lake project sits in a subdirectory and whose own audit script judges them (each script
+# compares SETS of (name, verdict), planted defects included, and prints the given line only on an exact match).
+SCRIPTED = {
+    "problems/graph_classics": ("lean", ["python3", "-I", "../audit/audit.py"], r"^AUDIT OK: \d+ theorems PASS, 4 planted defects FAIL"),
+    "problems/f4_six78": ("lean", ["python3", "-I", "../audit/audit.py"], r"^VERDICT: PASS$"),
+}
+# Round 2: certificate packages with no Lean. Each command's own exit status is its verdict (documented in the
+# package); every listed line must appear in the output. A package whose tools are missing is SKIPPED, never PASS.
+DATA = {
+    "problems/rh_shortint": {"needs": ["python3 -c 'import flint'"], "steps": [
+        ("rung1", ["sha256sum", "-c", "SHA256SUMS"], r": OK$"),
+        ("rung1", ["python3", "-I", "cert.py", "f_a3611_h40.json", "11987/10000", "20"], None),
+        ("rung1", ["python3", "-I", "cert.py", "f_a4_h40.json", "11745/10000", "20"], None),
+        ("rung3", ["sha256sum", "-c", "SHA256SUMS"], r": OK$"),
+        ("rung3", ["python3", "-I", "cert_dual.py", "gd_a3611.json", "12477/10000", "10"], None),
+        ("rung3", ["python3", "-I", "cert_dual.py", "gd_a4.json", "12277/10000", "10"], None)]},
+    "problems/cubic_cages": {"needs": ["test -x \"$CADICAL\"", "test -x \"$DRATTRIM\"", "python3 -c 'import pysat, networkx'"], "steps": [
+        (".", ["bash", "recheck.sh", "none_n22_g7"], r"RECHECK PASS none_n22_g7"),
+        (".", ["bash", "recheck.sh", "unique_n10_g5", "petersen"], r"RECHECK PASS unique_n10_g5"),
+        (".", ["bash", "recheck.sh", "unique_n14_g6", "heawood"], r"RECHECK PASS unique_n14_g6"),
+        (".", ["bash", "recheck.sh", "unique_n24_g7", "mcgee"], r"RECHECK PASS unique_n24_g7"),
+        (".", ["bash", "recheck.sh", "unique_n30_g8", "tutte8"], r"RECHECK PASS unique_n30_g8")]},
+}
 STANDARD = frozenset({"propext", "Classical.choice", "Quot.sound"})
 _DEP = re.compile(r"^'(?P<name>[^\n]+)' depends on axioms: \[(?P<ax>[^\]]*)\]", re.M)
 _NONE = re.compile(r"^'(?P<name>[^\n]+)' does not depend on any axioms", re.M)
@@ -111,7 +134,41 @@ def run(cmd, cwd, log):
     return p.returncode, p.stdout + p.stderr
 
 
+def verify_data(pkg, log):
+    r = {"package": pkg, "pass": False, "kind": "certificate"}
+    for need in DATA[pkg]["needs"]:
+        if subprocess.run(["bash", "-c", need]).returncode != 0:
+            r.update(skipped=True, why=[f"SKIPPED: tool check failed: {need}"])
+            return r
+    why = []
+    for cwd, cmd, line in DATA[pkg]["steps"]:
+        rc, out = run(cmd, os.path.join(pkg, cwd), log)
+        if rc != 0:
+            why.append(f"{' '.join(cmd)}: rc {rc}")
+        elif line and not re.search(line, out, re.M):
+            why.append(f"{' '.join(cmd)}: no line {line!r}")
+    r.update(why=why, pass_=not why)
+    r["pass"] = r.pop("pass_")
+    return r
+
+
+def verify_scripted(pkg, log):
+    sub, cmd, line = SCRIPTED[pkg]
+    root = os.path.join(pkg, sub)
+    r = {"package": pkg, "pass": False, "kind": "scripted audit"}
+    run(["lake", "exe", "cache", "get"], root, log)
+    rc, out = run(cmd, root, log)
+    ok = rc == 0 and re.search(line, out, re.M) is not None
+    r.update(audit_rc=rc, why=[] if ok else [f"audit script rc {rc} or no line {line!r}: " + out[-400:]], pass_=ok)
+    r["pass"] = r.pop("pass_")
+    return r
+
+
 def verify(pkg, log):
+    if pkg in DATA:
+        return verify_data(pkg, log)
+    if pkg in SCRIPTED:
+        return verify_scripted(pkg, log)
     r = {"package": pkg, "pass": False}
     man = json.load(open(os.path.join(pkg, "lake-manifest.json")))
     if any(e["name"] == "mathlib" for e in man["packages"]):
@@ -153,6 +210,10 @@ def self_test():
         "plant caught": judge_plant("#print axioms p\n", "'p' depends on axioms: [sorryAx]\n")[0] is True,
         "plant missed": judge_plant("#print axioms p\n", "'p' depends on axioms: [propext]\n")[0] is False,
         "plant unreported": judge_plant("#print axioms p\n", "")[0] is False,
+        "scripted line required": re.search(SCRIPTED["problems/graph_classics"][2], "AUDIT OK: 1657 theorems PASS, 4 planted defects FAIL, 1 planted clean PASS", re.M) is not None
+            and re.search(SCRIPTED["problems/graph_classics"][2], "AUDIT OK: 1657 theorems PASS, 3 planted defects FAIL", re.M) is None,
+        "f4 line exact": re.search(SCRIPTED["problems/f4_six78"][2], "VERDICT: PASS", re.M) is not None
+            and re.search(SCRIPTED["problems/f4_six78"][2], "VERDICT: FAIL", re.M) is None,
     }
     for k, v in cases.items():
         print(("ok   " if v else "FAIL ") + k)

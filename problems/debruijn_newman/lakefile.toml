@@ -1,0 +1,24 @@
+name = "DeBruijnNewman"
+version = "0.1.0"
+defaultTargets = ["DeBruijnNewman"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib only, at tag v4.35.0 (moved 2026-11-04 from v4.33.0-rc2 by labkit.pinbump, ref hurwitz/pin_v4_35;
+# the six v4.35.0 packages that path-depend on this one already built these sources there).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "DeBruijnNewman"
+
+# Hurwitz's theorem (zero-location forms), rh-lab main d5991d3d; its own lakefile pins an older
+# Mathlib, which lake overrides with this root's pin.
+[[require]]
+name = "Hurwitz"
+path = "../hurwitz"

@@ -1,0 +1,16 @@
+name = "Robin1984V435"
+version = "0.1.0"
+defaultTargets = ["Robin1984"]
+# Robin1984's lakefile: one Lean worker per process (memory-heavy certificate modules)
+weakLeanArgs = ["-j1"]
+
+# The PrimeNumberTheoremAnd modules (rebased fork) are the sub-package pnt/; Mathlib and the rest come through it.
+[[require]]
+name = "PrimeNumberTheoremAndV435"
+path = "pnt"
+
+# The import closure of nicolas_rh + robin_finite in kimihiro64/Robin1984 acab1a3 (make_copy.py), module names unchanged.
+[[lean_lib]]
+name = "Robin1984"
+globs = ["Robin1984.+"]
+

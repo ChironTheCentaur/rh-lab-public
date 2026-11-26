@@ -1,0 +1,25 @@
+name = "LeanClassics"
+version = "0.1.0"
+defaultTargets = ["LeanClassics"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+# Anthropic's zeta23 library (More than two thirds of zeta zeros are simple and on the critical
+# line): upstream e1a4e650, the commit surveyed in reports/lean-gaps/LEAN_GAPS.md, as ported to Lean v4.35.0 /
+# Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 in problems/zeta23_v435 (provenance and checks in its README).
+# This package inherits that Mathlib.
+[[require]]
+name = "Zeta23"
+path = "../zeta23_v435/zeta23"
+
+[[lean_lib]]
+name = "LeanClassics"
+
+# LeanCert (alerad/leancert d3e7f686, the pin PNT+ and problems/dbn_converse, xi_turan use; its Mathlib is the same
+# 56a005855ea1 commit): checked rational interval arithmetic (log, exp, sin, cos) for the Davenport-Heilbronn evaluator.
+[[require]]
+name = "leancert"
+git = "https://github.com/alerad/leancert.git"
+rev = "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e"

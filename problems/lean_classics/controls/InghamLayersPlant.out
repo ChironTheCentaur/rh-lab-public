@@ -1,0 +1,48 @@
+controls/InghamLayersPlant.lean:7:123: error: Type mismatch
+  ind_layer hjh
+has type
+  (if jh ≤ max (?m.53 - 1 / 2) 0 then 1 else 0) = if 1 / 2 + jh ≤ ?m.53 then 1 else 0
+but is expected to have type
+  (if jh ≤ max (β - 1 / 2) 0 then 1 else 0) = if 1 / 2 + jh < β then 1 else 0
+controls/InghamLayersPlant.lean:9:119: error: Application type mismatch: The argument
+  le_refl ?m.56
+has type
+  ?m.56 ≤ ?m.56
+but is expected to have type
+  0 < 0
+in the application
+  ind_layer (le_refl ?m.56)
+controls/InghamLayersPlant.lean:11:171: error: Type mismatch
+  w_le_dyadic hT htK
+has type
+  T ^ 2 / (T ^ 2 + t ^ 2) ≤ ∑ k ∈ Finset.range (K + 1), 4 * (1 / 4) ^ k * if t ≤ 2 ^ k * T then 1 else 0
+but is expected to have type
+  T ^ 2 / (T ^ 2 + t ^ 2) ≤ ∑ k ∈ Finset.range (K + 1), (1 / 4) ^ k * if t ≤ 2 ^ k * T then 1 else 0
+controls/InghamLayersPlant.lean:13:213: error: Application type mismatch: The argument
+  he
+has type
+  e ≤ 2
+but is expected to have type
+  e < 2
+in the application
+  upper_layer_le hT he
+controls/InghamLayersPlant.lean:15:220: error: Type mismatch
+  exp_layer hu hh hΛ huJ
+has type
+  Real.exp (u * Λ) ≤ Real.exp (h * Λ) + ∑ j ∈ Finset.Icc 1 J, Real.exp ((↑j + 1) * h * Λ) * if ↑j * h ≤ u then 1 else 0
+but is expected to have type
+  Real.exp (u * Λ) ≤ Real.exp (h * Λ) + ∑ j ∈ Finset.Icc 0 J, Real.exp ((↑j + 1) * h * Λ) * if ↑j * h ≤ u then 1 else 0
+controls/InghamLayersPlant.lean:17:231: error: Type mismatch
+  carrier_layer_le hT he hK
+has type
+  ∑' (ρ : ↑zetaZeroConfig.carrier), ↑(zeroMult ↑ρ) * wS σ T ↑ρ ≤ 2 * (4 * (Kc * T ^ e) * (1 - 2 ^ e / 4)⁻¹)
+but is expected to have type
+  ∑' (ρ : ↑zetaZeroConfig.carrier), ↑(zeroMult ↑ρ) * wS σ T ↑ρ ≤ 4 * (Kc * T ^ e) * (1 - 2 ^ e / 4)⁻¹
+controls/InghamLayersPlant.lean:19:118: error: Application type mismatch: The argument
+  hε1
+has type
+  ε ≤ 1 / 2
+but is expected to have type
+  ε < 1 / 2
+in the application
+  tsum_wOff_le hb hh hε hε1

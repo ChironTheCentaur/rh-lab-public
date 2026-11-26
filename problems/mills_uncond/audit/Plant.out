@@ -1,0 +1,3 @@
+<tmp>:2:8: warning: declaration uses `sorry`
+'plant_sorry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'plant_axiom_use' depends on axioms: [plant_ax, propext, Classical.choice, Quot.sound]

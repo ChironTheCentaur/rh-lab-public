@@ -1,0 +1,70 @@
+controls/LogZetaSigmaRHPlant.lean:9:2: error: Type mismatch
+  abs_log_norm_zeta_sigma_le hRH h1 h2
+has type
+  ∃ C T₀,
+    ∀ (T : ℝ), T₀ ≤ T → |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T ^ (2 - 2 * σ) / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ), T₀ ≤ T → |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T ^ (1 - 2 * σ) / Real.log (Real.log T))
+controls/LogZetaSigmaRHPlant.lean:13:29: error: Application type mismatch: The argument
+  h1
+has type
+  1 / 2 < σ
+but is expected to have type
+  RiemannHypothesis
+in the application
+  @abs_log_norm_zeta_sigma_le h1
+controls/LogZetaSigmaRHPlant.lean:17:2: error: Type mismatch
+  abs_log_norm_zeta_sigma_le hRH h1
+has type
+  σ < 1 →
+    ∃ C T₀,
+      ∀ (T : ℝ),
+        T₀ ≤ T → |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T ^ (2 - 2 * σ) / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ), T₀ ≤ T → |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T ^ (2 - 2 * σ) / Real.log (Real.log T))
+controls/LogZetaSigmaRHPlant.lean:25:2: error: Type mismatch
+  abs_log_norm_le_sigma hRH hM hy hxT hσ hq
+has type
+  |Real.log ‖riemannZeta (pt T σ)‖| ≤
+    2 + 3 * (M + 6) + 4 * h (Real.exp 1 * y) σ +
+      8 * (Real.log (T + 3) + 6) / (σ - 1 / 2) * (y ^ (1 / 2 - σ) / Real.log y)
+but is expected to have type
+  |Real.log ‖riemannZeta (pt T σ)‖| ≤
+    2 + 3 * (M + 5) + 4 * h (Real.exp 1 * y) σ +
+      8 * (Real.log (T + 3) + 6) / (σ - 1 / 2) * (y ^ (1 / 2 - σ) / Real.log y)
+controls/LogZetaSigmaRHPlant.lean:34:40: error: Application type mismatch: The argument
+  hq
+has type
+  4 * y ^ (1 / 2 - σ) ≤ σ - 1 / 2
+but is expected to have type
+  8 * y ^ (1 / 2 - σ) ≤ σ - 1 / 2
+in the application
+  norm_logDeriv_le hRH hM hy hxT hσ hσ4 hq
+controls/LogZetaSigmaRHPlant.lean:38:2: error: Type mismatch
+  norm_logDeriv_zeta_sigma_le hRH h1 h2
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → ‖logDeriv riemannZeta (↑σ + ↑T * I)‖ ≤ C * Real.log T ^ (2 - 2 * σ)
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → ‖logDeriv riemannZeta (↑σ + ↑T * I)‖ ≤ C * Real.log T ^ (1 - σ)
+controls/LogZetaSigmaRHPlant.lean:41:56: error: Type mismatch
+  g_le hx h0 h1
+has type
+  g x σ ≤ (Real.log 4 + 4) * x ^ (1 - σ) / (1 - σ)
+but is expected to have type
+  g x σ ≤ (Real.log 4 + 3) * x ^ (1 - σ) / (1 - σ)
+controls/LogZetaSigmaRHPlant.lean:43:85: error: Type mismatch
+  h_le x hz σ
+has type
+  h x σ ≤ 2 * g z σ + g x σ / Real.log z
+but is expected to have type
+  h x σ ≤ g z σ + g x σ / Real.log z
+controls/LogZetaSigmaRHPlant.lean:48:2: error: Type mismatch
+  log_norm_inv_zeta_sigma_isBigO hRH h1 h2
+has type
+  (fun T => Real.log ‖(riemannZeta (↑σ + ↑T * I))⁻¹‖) =O[Filter.atTop] fun T =>
+    Real.log T ^ (2 - 2 * σ) / Real.log (Real.log T)
+but is expected to have type
+  (fun T => Real.log ‖(riemannZeta (↑σ + ↑T * I))⁻¹‖) =O[Filter.atTop] fun T =>
+    Real.log T ^ (2 - 2 * σ) / Real.log (Real.log T) ^ 2

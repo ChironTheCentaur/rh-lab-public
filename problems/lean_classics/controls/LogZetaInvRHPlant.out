@@ -1,0 +1,88 @@
+controls/LogZetaInvRHPlant.lean:8:91: error: Type mismatch
+  abs_log_norm_zeta_le hRH
+has type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ),
+          1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+            |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ),
+          1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+            |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T / Real.log (Real.log T) ^ 2)
+controls/LogZetaInvRHPlant.lean:11:87: error: Type mismatch
+  abs_log_norm_zeta_le
+has type
+  RiemannHypothesis →
+    ∃ C T₀,
+      ∀ (T : ℝ),
+        T₀ ≤ T →
+          ∀ (σ : ℝ),
+            1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+              |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ),
+          1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+            |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T / Real.log (Real.log T))
+controls/LogZetaInvRHPlant.lean:14:89: error: Type mismatch
+  log_norm_inv_zeta_le hRH
+has type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ),
+          1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+            Real.log ‖(riemannZeta (↑σ + ↑T * I))⁻¹‖ ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ), 1 / 2 ≤ σ → Real.log ‖(riemannZeta (↑σ + ↑T * I))⁻¹‖ ≤ C * (Real.log T / Real.log (Real.log T))
+controls/LogZetaInvRHPlant.lean:21:2: error: Type mismatch
+  abs_log_norm_le_explicit hRH hM hx hℓ hT hσ
+has type
+  |Real.log ‖riemannZeta (pt T σ)‖| ≤ 2 + (13 * M + 124) * (x * Real.log x + (Real.log (T + 3) + 5) / Real.log x)
+but is expected to have type
+  |Real.log ‖riemannZeta (pt T σ)‖| ≤ 2 + (13 * M + 123) * (x * Real.log x + (Real.log (T + 3) + 5) / Real.log x)
+controls/LogZetaInvRHPlant.lean:28:44: error: Application type mismatch: The argument
+  h1
+has type
+  1 / 2 + 4 / Real.log x ≤ σ₁
+but is expected to have type
+  1 / 2 + 8 / Real.log x ≤ σ₁
+in the application
+  norm_integral_le_explicit hRH hM hx hℓ hT h1
+controls/LogZetaInvRHPlant.lean:30:72: error: Type mismatch
+  abs_log_norm_le_two hs
+has type
+  |Real.log ‖riemannZeta s‖| ≤ 2
+but is expected to have type
+  |Real.log ‖riemannZeta s‖| ≤ 2 / 5
+controls/LogZetaInvRHPlant.lean:35:2: error: Type mismatch
+  norm_inv_zeta_le_exp hRH
+has type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ),
+          1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+            ‖(riemannZeta (↑σ + ↑T * I))⁻¹‖ ≤ Real.exp (C * (Real.log T / Real.log (Real.log T))) ∧
+              ‖riemannZeta (↑σ + ↑T * I)‖ ≤ Real.exp (C * (Real.log T / Real.log (Real.log T)))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        ∀ (σ : ℝ),
+          1 / 2 + 16 / Real.log (Real.log T) ≤ σ →
+            ‖(riemannZeta (↑σ + ↑T * I))⁻¹‖ ≤ Real.exp (C * (Real.log T / Real.log (Real.log T) ^ 2)) ∧
+              ‖riemannZeta (↑σ + ↑T * I)‖ ≤ Real.exp (C * (Real.log T / Real.log (Real.log T)))
+controls/LogZetaInvRHPlant.lean:40:45: error: unsolved goals
+hRH : RiemannHypothesis
+⊢ False

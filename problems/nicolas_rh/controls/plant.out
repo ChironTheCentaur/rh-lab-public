@@ -1,0 +1,32 @@
+controls/NicolasRHPlant.lean:9:48: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (run 1094 2 2 2 = true) = true → decide (run 1094 2 2 2 = true) = true
+controls/NicolasRHPlant.lean:13:48: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (NicolasRH.cond 2310 2310 = true) = true → decide (NicolasRH.cond 2310 2310 = true) = true
+controls/NicolasRHPlant.lean:24:2: error: linarith failed to find a contradiction
+u v a b c : ℝ
+hu : 0 < u
+hv : 0 < v
+hv7 : v ≤ 1 / 7
+huv : u ≤ 1 / 2 * v
+ha0 : 0 ≤ a
+hau : a ≤ u
+hb0 : 0 ≤ b
+hb : b ≤ 1 / 20
+hc0 : 0 ≤ c
+hc : c ≤ 46 / 25
+huv0 : 0 < u * v
+t1 : 4 * u ^ 2 ≤ 2 * (u * v)
+a✝ :
+  0 ≤
+    4 * u ^ 2 + b * u * v * (1 + v + 4 * v ^ 2) - (2 * u * v - 2 * u * v ^ 2) +
+      (b * a * v * (2 + 2 * v + 16 / 3 * v ^ 2) + c * u ^ 2 * v)
+⊢ False
+failed

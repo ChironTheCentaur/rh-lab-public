@@ -1,0 +1,44 @@
+controls/IdonealL1PartBTsumPlant.lean:11:86: error: Application type mismatch: The argument
+  heven
+has type
+  χ.Even
+but is expected to have type
+  χ.Odd
+in the application
+  hadamardReChi_of_primitive_odd hq hprim heven
+controls/IdonealL1PartBTsumPlant.lean:16:2: error: Type mismatch
+  re_logDeriv_completedLSym_eq_tsum hq hprim hodd hΛs
+has type
+  (logDeriv (completedLSym χ) s).re =
+    ∑' (ρ : ↑(LZeros ⋯).carrier), ↑(zeroMultL χ ↑ρ) * ((s.re - (↑ρ).re) / Complex.normSq (s - ↑ρ))
+but is expected to have type
+  (logDeriv (completedLSym χ) s).re =
+    ∑' (ρ : ↑(LZeros ⋯).carrier), ↑(zeroMultL χ ↑ρ) * (((↑ρ).re - s.re) / Complex.normSq (s - ↑ρ))
+controls/IdonealL1PartBTsumPlant.lean:23:55: error: Type mismatch
+  log_L_one_ge_of_primitive_odd hq hprim hodd hχ2 hg hg1 hzf hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (2 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+controls/IdonealL1PartBTsumPlant.lean:29:55: error: Type mismatch
+  log_L_one_ge_of_oai_primitive_odd (fun {q} [NeZero q] => H) hq hprim hodd hχ2 hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * (1 / 8))) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * (1 / 8)) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * (1 / 4))) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * (1 / 4)) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖

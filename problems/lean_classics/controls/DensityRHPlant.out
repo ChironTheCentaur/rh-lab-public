@@ -1,0 +1,32 @@
+controls/DensityRHPlant.lean:7:117: error: unsolved goals
+hRH : RiemannHypothesis
+T₁ T₂ : ℝ
+⊢ False
+controls/DensityRHPlant.lean:9:105: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 < σ
+but is expected to have type
+  RiemannHypothesis
+in the application
+  @Nsigma_eq_zero_of_riemannHypothesis hσ
+controls/DensityRHPlant.lean:11:186: error: unsolved goals
+hRH : RiemannHypothesis
+σ : ℝ
+hσ : 1 / 2 ≤ σ
+⊢ 0 < ?m.37
+controls/DensityRHPlant.lean:13:193: error: unsolved goals
+hRH : RiemannHypothesis
+ε : ℝ
+hε : 0 < ε
+⊢ False
+controls/DensityRHPlant.lean:15:111: error: unsolved goals
+⊢ False
+controls/DensityRHPlant.lean:17:120: error: Application type mismatch: The argument
+  hρ
+has type
+  riemannZeta ρ = 0
+but is expected to have type
+  Zeta23.IsNontrivialZero ρ
+in the application
+  re_eq_half_of_isNontrivialZero hRH hρ

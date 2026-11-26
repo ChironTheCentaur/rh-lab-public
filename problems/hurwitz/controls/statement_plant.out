@@ -1,0 +1,13 @@
+sha256 d44adb53efc584965de5a31c6ac10cc4383cb3886a027ad04bb211587d106bc8  Hurwitz/Basic.lean
+sha256 e70addbe02916660aa6fa8c6d348b28af04d5a953e9ec59e3d05f1d64f81cf10  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['localWithoutIsolated', 'minModulusWithZeros', 'noDichotomy', 'realZerosWithoutNonconst', 'zeroLocusNotClosed', 'zerosAttractWithoutNonconst']; red=['localWithoutIsolated', 'minModulusWithZeros', 'noDichotomy', 'realZerosWithoutNonconst', 'zeroLocusNotClosed', 'zerosAttractWithoutNonconst']; error lines=[19, 26, 33, 39, 47, 54]; stray=[]
+controls/StatementPlant.lean:19:2: error: Type mismatch
+controls/StatementPlant.lean:26:47: error: Tactic `assumption` failed
+controls/StatementPlant.lean:33:62: error: Tactic `assumption` failed
+controls/StatementPlant.lean:39:45: error: Tactic `assumption` failed
+controls/StatementPlant.lean:47:62: error: Tactic `assumption` failed
+controls/StatementPlant.lean:54:59: error: Tactic `assumption` failed
+STATEMENT PLANT: RED AS PLANTED (6 of 6)
+sha256 3e71007ee282b8c7e491d394971294541971fbe0e83ec89886eb421c3daed93b  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

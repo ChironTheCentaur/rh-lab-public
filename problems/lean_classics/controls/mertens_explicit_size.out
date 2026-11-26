@@ -1,0 +1,9 @@
+direct 7/8 eps=1/8: log C = 5.85651489718869e+226 inside interval: True
+direct 7/8 eps=1/100: log C = 4.77732300050886e+4566 inside interval: True
+direct bLiu eps=125042980579901053/1000000000000000000: log C = 4.88922026198307e+226 inside interval: True
+direct 1/2 (RH) eps=1/2: log C = 5.73145639028147e+66 inside interval: True
+direct 1/2 (RH) eps=1/100: log C = 4.71444780413309e+8261 inside interval: True
+plant 6/d -> 7/d: interval moved up: True
+plant 45/2 -> 46/2: interval moved up: True
+plant b+1/1000: interval moved: True
+SELFTEST PASS

@@ -1,0 +1,76 @@
+controls/UnifyPlant.lean:10:2: error: Type mismatch
+  zeroFreeRight_iff_re_logDeriv_xi_pos b
+has type
+  ZeroFreeRight b ↔ ∀ (s : ℂ), b < s.re → LeanClassics.Lagarias.ξ s ≠ 0 → 0 < (logDeriv LeanClassics.Lagarias.ξ s).re
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (s : ℂ), b ≤ s.re → LeanClassics.Lagarias.ξ s ≠ 0 → 0 < (logDeriv LeanClassics.Lagarias.ξ s).re
+controls/UnifyPlant.lean:14:2: error: Type mismatch
+  zeroFreeRight_iff_strictMonoOn_norm_xi b
+has type
+  ZeroFreeRight b ↔ ∀ (t : ℝ), StrictMonoOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Ioi b)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (t : ℝ), StrictMonoOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Ici b)
+controls/UnifyPlant.lean:17:51: error: Type mismatch
+  zeroFreeRight_iff_inv_zeta_continuation b
+has type
+  ZeroFreeRight b ↔ ∃ g, DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = (riemannZeta s)⁻¹
+but is expected to have type
+  ZeroFreeRight b ↔ ∃ g, DifferentiableOn ℂ g {s | b ≤ s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = (riemannZeta s)⁻¹
+controls/UnifyPlant.lean:20:32: error: Type mismatch
+  zeroFreeRight_iff_mertens_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n => ↑n ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n => ↑n ^ b
+controls/UnifyPlant.lean:22:56: error: Type mismatch
+  zeroFreeRight_iff_zeroAbscissa_le b
+has type
+  ZeroFreeRight b ↔ zeroAbscissa ≤ b
+but is expected to have type
+  ZeroFreeRight b ↔ zeroAbscissa < b
+controls/UnifyPlant.lean:24:34: error: Type mismatch
+  half_le_zeroAbscissa
+has type
+  1 / 2 ≤ zeroAbscissa
+but is expected to have type
+  1 / 2 < zeroAbscissa
+controls/UnifyPlant.lean:26:30: error: Type mismatch
+  zeroAbscissa_le_one
+has type
+  zeroAbscissa ≤ 1
+but is expected to have type
+  zeroAbscissa < 1
+controls/UnifyPlant.lean:30:61: error: linarith failed to find a contradiction
+b : ℝ
+h : ZeroFreeRight b
+hb1 : b < 1
+a✝ : b < 1 / 2
+⊢ False
+failed
+controls/UnifyPlant.lean:32:50: error: Type mismatch
+  riemannHypothesis_iff_zeroAbscissa_eq_half
+has type
+  RiemannHypothesis ↔ zeroAbscissa = 1 / 2
+but is expected to have type
+  RiemannHypothesis ↔ zeroAbscissa = 1
+controls/UnifyPlant.lean:35:2: error: Type mismatch
+  zeroFreeRight_iff_salem b
+has type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b < σ → 0 < σ → σ < 1 → LeanClassics.Salem.SalemCondition σ
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b < σ → 0 < σ → σ ≤ 1 → LeanClassics.Salem.SalemCondition σ
+controls/UnifyPlant.lean:39:34: error: Type mismatch
+  LeanClassics.UnifyArith.zeroFreeRight_iff_liouville_bound b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n)) =O[atTop] fun N => ↑N ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ), 0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n)) =O[atTop] fun N => ↑N ^ b
+controls/UnifyPlant.lean:43:40: error: Type mismatch
+  LeanClassics.UnifyArith.zeroFreeRight_iff_det_redheffer_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun n => ↑(LeanClassics.Redheffer.redheffer n).det) =O[atTop] fun n => ↑n ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun n => ↑(LeanClassics.Redheffer.redheffer n).det) =O[atTop] fun n => ↑n ^ (b - ε)

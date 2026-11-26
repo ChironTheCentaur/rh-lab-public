@@ -1,0 +1,54 @@
+controls/LogZetaSigmaBPlant.lean:11:2: error: Type mismatch
+  abs_log_norm_zeta_le_b hH hb h1 h2
+has type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T ^ ((1 - σ) / (1 - b)) / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T →
+        |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ C * (Real.log T ^ ((1 - σ) / (1 - b) ^ 2) / Real.log (Real.log T))
+controls/LogZetaSigmaBPlant.lean:16:25: error: Application type mismatch: The argument
+  hb
+has type
+  0 < b
+but is expected to have type
+  ZeroFreeRight ?m.58
+in the application
+  abs_log_norm_zeta_le_b hb
+controls/LogZetaSigmaBPlant.lean:21:31: error: Application type mismatch: The argument
+  h1
+has type
+  b ≤ σ
+but is expected to have type
+  b < σ
+in the application
+  abs_log_norm_zeta_le_b hH hb h1
+controls/LogZetaSigmaBPlant.lean:26:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+controls/LogZetaSigmaBPlant.lean:34:44: error: Application type mismatch: The argument
+  hq
+has type
+  4 * y ^ (b - σ) ≤ σ - b
+but is expected to have type
+  8 * y ^ (b - σ) ≤ σ - b
+in the application
+  norm_logDeriv_le_b hH hb hM hy hxT hσ hσ4 hq
+controls/LogZetaSigmaBPlant.lean:42:2: error: Type mismatch
+  abs_log_norm_le_b hH hb hM hy hxT hσ hq
+has type
+  |Real.log ‖riemannZeta (pt T σ)‖| ≤
+    2 + 4 * (M + 6) + 4 * h (Real.exp 1 * y) σ + 8 * (Real.log (T + 3) + 6) / (σ - b) * (y ^ (b - σ) / Real.log y)
+but is expected to have type
+  |Real.log ‖riemannZeta (pt T σ)‖| ≤
+    2 + 3 * (M + 6) + 4 * h (Real.exp 1 * y) σ + 8 * (Real.log (T + 3) + 6) / (σ - b) * (y ^ (b - σ) / Real.log y)
+controls/LogZetaSigmaBPlant.lean:47:2: error: Type mismatch
+  norm_logDeriv_zeta_le_b hH hb h1 h2
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → ‖logDeriv riemannZeta (↑σ + ↑T * I)‖ ≤ C * Real.log T ^ ((1 - σ) / (1 - b))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → ‖logDeriv riemannZeta (↑σ + ↑T * I)‖ ≤ C * Real.log T ^ ((1 - σ) / (1 - b) - 1 / 2)

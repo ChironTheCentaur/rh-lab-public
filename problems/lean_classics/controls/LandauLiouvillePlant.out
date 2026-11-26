@@ -1,0 +1,57 @@
+controls/LandauLiouvillePlant.lean:11:2: error: Type mismatch
+  liouville_landau_of_riemannHypothesis
+has type
+  RiemannHypothesis →
+    ∃ A,
+      (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+        √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+controls/LandauLiouvillePlant.lean:15:2: error: Type mismatch
+  liouville_landau_of_riemannHypothesis hRH
+has type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n) ^ 2))
+controls/LandauLiouvillePlant.lean:19:2: error: Type mismatch
+  liouville_landau_of_riemannHypothesis hRH
+has type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+      ↑n ^ (1 / 4) * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+controls/LandauLiouvillePlant.lean:23:2: error: Type mismatch
+  riemannHypothesis_iff_liouville_landau
+has type
+  RiemannHypothesis ↔
+    ∃ A,
+      (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+        √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (A : ℝ),
+      (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(liouville k)) =O[atTop] fun n =>
+        √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+controls/LandauLiouvillePlant.lean:26:26: error: Type mismatch
+  sum_q_le N
+has type
+  ∑ n ∈ Finset.Ioc 0 N, |↑(LeanClassics.LiouvilleRH.q n)| / √↑n ≤ 1 + Real.log ↑N
+but is expected to have type
+  ∑ n ∈ Finset.Ioc 0 N, |↑(LeanClassics.LiouvilleRH.q n)| / √↑n ≤ 1 / 2 + Real.log ↑N
+controls/LandauLiouvillePlant.lean:28:95: error: Application type mismatch: The argument
+  hN
+has type
+  Real.exp 16 ≤ N
+but is expected to have type
+  Real.exp (Real.exp 16) ≤ N
+in the application
+  one_add_log_le hN

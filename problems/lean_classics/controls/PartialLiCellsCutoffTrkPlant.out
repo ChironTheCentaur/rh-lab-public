@@ -1,0 +1,28 @@
+controls/PartialLiCellsCutoffTrkPlant.lean:7:217: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3000175332800 → (↑ρ).re = 1 / 2
+hQ : ∀ (ρ : StripZero), (↑ρ).re ≤ 8733819666133 / 10 ^ 13
+⊢ False
+controls/PartialLiCellsCutoffTrkPlant.lean:9:189: error: Application type mismatch: The argument
+  hRH
+has type
+  ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+but is expected to have type
+  ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3000175332800 → (↑ρ).re = 1 / 2
+in the application
+  liCoeff_pos_of_RH_H_Trk hRH
+controls/PartialLiCellsCutoffTrkPlant.lean:11:200: error: Application type mismatch: The argument
+  hQ
+has type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 874957019420098947 / 10 ^ 18
+but is expected to have type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 8733819666133 / 10 ^ 13
+in the application
+  @liCoeff_pos_of_RH_H_Trk hRH hQ
+controls/PartialLiCellsCutoffTrkPlant.lean:13:441: error: unsolved goals
+⊢ False
+controls/PartialLiCellsCutoffTrkPlant.lean:15:135: error: Type mismatch
+  abs_two_re_sub_one_le_of_trk hQ ρ
+has type
+  |2 * (↑ρ).re - 1| ≤ 7467639332266 / 10 ^ 13
+but is expected to have type
+  |2 * (↑ρ).re - 1| ≤ 7467639332265 / 10 ^ 13

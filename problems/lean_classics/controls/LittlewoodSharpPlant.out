@@ -1,0 +1,88 @@
+controls/LittlewoodSharpPlant.lean:10:69: error: Type mismatch
+  (h t ht).left
+has type
+  ‖riemannZeta (1 + ↑t * I)‖ ≤ (2 * rexp eulerMascheroniConstant + ε) * Real.log (Real.log t)
+but is expected to have type
+  ‖riemannZeta (1 + ↑t * I)‖ ≤ (rexp eulerMascheroniConstant + ε) * Real.log (Real.log t)
+controls/LittlewoodSharpPlant.lean:15:69: error: Type mismatch
+  (h t ht).right
+has type
+  ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ (12 * rexp eulerMascheroniConstant / π ^ 2 + ε) * Real.log (Real.log t)
+but is expected to have type
+  ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ (6 * rexp eulerMascheroniConstant / π ^ 2 + ε) * Real.log (Real.log t)
+controls/LittlewoodSharpPlant.lean:19:39: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+but is expected to have type
+  RiemannHypothesis
+in the application
+  @zeta_one_line_sharp hε
+controls/LittlewoodSharpPlant.lean:19:9: error: Tactic `rcases` failed: `x✝ : 0 < ?m.37 →
+  ∃ T,
+    ∀ (t : ℝ),
+      T ≤ t →
+        ‖riemannZeta (1 + ↑t * I)‖ ≤ (2 * rexp eulerMascheroniConstant + ?m.37) * Real.log (Real.log t) ∧
+          ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤
+            (12 * rexp eulerMascheroniConstant / π ^ 2 + ?m.37) * Real.log (Real.log t)` is not an inductive datatype
+controls/LittlewoodSharpPlant.lean:23:53: error: unsolved goals
+hRH : RiemannHypothesis
+⊢ False
+controls/LittlewoodSharpPlant.lean:23:89: error: Type mismatch
+  (h t ht).left
+has type
+  ‖riemannZeta (1 + ↑t * I)‖ ≤ (2 * rexp eulerMascheroniConstant + 0) * Real.log (Real.log t)
+but is expected to have type
+  ‖riemannZeta (1 + ↑t * I)‖ ≤ 2 * rexp eulerMascheroniConstant * Real.log (Real.log t)
+controls/LittlewoodSharpPlant.lean:28:54: error: Type mismatch
+  h.right
+has type
+  ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ (6 * a * rexp eulerMascheroniConstant / π ^ 2 + δ) * Real.log (Real.log t)
+but is expected to have type
+  ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ (a * rexp eulerMascheroniConstant / π ^ 2 + δ) * Real.log (Real.log t)
+controls/LittlewoodSharpPlant.lean:33:2: error: Type mismatch
+  (R_bounds t hY).left
+has type
+  (∑ n ∈ Finset.range (Y + 1), ↑(Λ n / Real.log ↑n) * ↑n ^ (-(1 + ↑t * I))).re ≤
+    ∑ p ∈ (Y + 1).primesBelow, -Real.log (1 - 1 / ↑p) + 2 * (1 + Real.log ↑Y) / √↑Y
+but is expected to have type
+  (∑ n ∈ Finset.range (Y + 1), ↑(Λ n / Real.log ↑n) * ↑n ^ (-(1 + ↑t * I))).re ≤
+    ∑ p ∈ (Y + 1).primesBelow, -Real.log (1 - 1 / ↑p)
+controls/LittlewoodSharpPlant.lean:44:2: error: Type mismatch
+  perron_error hRH diffν νpos suppν mass_one ha hσ₀ hσ₀' hκ
+has type
+  ∃ K T,
+    0 ≤ K ∧
+      8 ≤ T ∧
+        ∀ (u t : ℝ),
+          1 ≤ u →
+            u ≤ 2 →
+              T ≤ t →
+                ‖LeanClassics.LittlewoodOne.F (↑u + ↑t * I) -
+                      ∑ n ∈ Finset.range ⌈2 * Real.log t ^ a⌉₊,
+                        ↑(Λ n) * ↑n ^ (-(↑u + ↑t * I)) * ↑(Smooth1 ν (1 / 2) (↑n / Real.log t ^ a))‖ ≤
+                  K * Real.log t ^ (-(a * (1 - σ₀) - 1))
+but is expected to have type
+  ∃ K T,
+    0 ≤ K ∧
+      8 ≤ T ∧
+        ∀ (u t : ℝ),
+          1 ≤ u →
+            u ≤ 2 →
+              T ≤ t →
+                ‖LeanClassics.LittlewoodOne.F (↑u + ↑t * I) -
+                      ∑ n ∈ Finset.range ⌈2 * Real.log t ^ a⌉₊,
+                        ↑(Λ n) * ↑n ^ (-(↑u + ↑t * I)) * ↑(Smooth1 ν (1 / 2) (↑n / Real.log t ^ a))‖ ≤
+                  K * Real.log t ^ (-(a * (1 - σ₀)))
+controls/LittlewoodSharpPlant.lean:48:73: error: Type mismatch
+  (h t ht).left
+has type
+  ‖riemannZeta (1 + ↑t * I)‖ ≤ (2 * rexp eulerMascheroniConstant + ε) * Real.log (Real.log |t|)
+but is expected to have type
+  ‖riemannZeta (1 + ↑t * I)‖ ≤ (2 * rexp eulerMascheroniConstant + ε) * Real.log (Real.log t)
+controls/LittlewoodSharpPlant.lean:64:47: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

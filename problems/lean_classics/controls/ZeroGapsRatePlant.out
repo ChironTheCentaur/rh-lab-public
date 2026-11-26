@@ -1,0 +1,86 @@
+controls/ZeroGapsRatePlant.lean:8:66: error: Type mismatch
+  riemannZeta_zero_in_window_rate
+has type
+  ∃ A,
+    0 < A ∧
+      ∃ T₀,
+        ∀ (T : ℝ),
+          T₀ ≤ T →
+            ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log (Real.log T))
+but is expected to have type
+  ∃ A,
+    0 < A ∧
+      ∃ T₀,
+        ∀ (T : ℝ),
+          T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log T)
+controls/ZeroGapsRatePlant.lean:12:2: error: Type mismatch
+  riemannZeta_zero_in_window_rate
+has type
+  ∃ A,
+    0 < A ∧
+      ∃ T₀,
+        ∀ (T : ℝ),
+          T₀ ≤ T →
+            ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log (Real.log T))
+but is expected to have type
+  ∃ A,
+    0 < A ∧
+      ∃ T₀,
+        ∀ (T : ℝ),
+          T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log (Real.log T))
+controls/ZeroGapsRatePlant.lean:16:2: error: Type mismatch
+  riemannZeta_zero_in_window_rate
+has type
+  ∃ A,
+    0 < A ∧
+      ∃ T₀,
+        ∀ (T : ℝ),
+          T₀ ≤ T →
+            ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log (Real.log T))
+but is expected to have type
+  ∀ (A : ℝ),
+    0 < A →
+      ∃ T₀,
+        ∀ (T : ℝ),
+          T₀ ≤ T →
+            ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log (Real.log T))
+controls/ZeroGapsRatePlant.lean:19:73: error: Type mismatch
+  eventually_zero_near_rate
+has type
+  ∀ᶠ (T : ℝ) in atTop,
+    ∀ (δ : ℝ),
+      Aconst / Real.log (Real.log (Real.log T)) ≤ δ →
+        δ ≤ 1 / 4 → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - T| ≤ δ
+but is expected to have type
+  ∀ᶠ (T : ℝ) in atTop,
+    ∀ (δ : ℝ),
+      Aconst / Real.log (Real.log (Real.log T)) / 2 ≤ δ →
+        δ ≤ 1 / 4 → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - T| ≤ δ
+controls/ZeroGapsRatePlant.lean:22:67: error: Type mismatch
+  step_le h0 h1
+has type
+  (4 * ε) ^ (1 - θ₀) * (6 * (3 + ε)) ^ θ₀ ≤ 24 * ε ^ (1 - θ₀)
+but is expected to have type
+  (4 * ε) ^ (1 - θ₀) * (6 * (3 + ε)) ^ θ₀ ≤ 23 * ε ^ (1 - θ₀)
+controls/ZeroGapsRatePlant.lean:24:82: error: Type mismatch
+  bnd_succ he k
+has type
+  25 * bnd e k ^ (1 - θ₀) ≤ bnd e (k + 1)
+but is expected to have type
+  26 * bnd e k ^ (1 - θ₀) ≤ bnd e (k + 1)
+controls/ZeroGapsRatePlant.lean:27:2: error: Type mismatch
+  nSteps_succ_le h0 h
+has type
+  ↑(nSteps δ + 1) ≤ 11 / δ
+but is expected to have type
+  ↑(nSteps δ + 1) ≤ 10 / δ
+controls/ZeroGapsRatePlant.lean:31:2: error: Type mismatch
+  exists_zero_near_of_bnd
+has type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 / 4 → bnd (Real.log 3 / Real.log T) (nSteps δ + 1) ≤ δ / 8 → ¬NoZeroNear T δ
+but is expected to have type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 / 4 → bnd (Real.log 3 / Real.log T) (nSteps δ + 1) ≤ δ / 16 → ¬NoZeroNear T δ

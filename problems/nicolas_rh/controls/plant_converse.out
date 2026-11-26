@@ -1,0 +1,47 @@
+controls/ConversePlant.lean:7:48: error: linarith failed to find a contradiction
+x y : ℝ
+h0 : 0 ≤ y
+h1 : y ≤ x
+h2 : x ≤ y + 2
+h3 : 1 ≤ x
+a✝ : y + 1 < x
+⊢ False
+failed
+controls/ConversePlant.lean:13:2: error: Type mismatch
+  abs_thetaError_le_of_max hb0 hb1 hx hh0 hh1 hL hR
+has type
+  |Chebyshev.theta x - x| ≤ 2 * log x + 4 * b * x * x ^ (-b) * log x
+but is expected to have type
+  |Chebyshev.theta x - x| ≤ 4 * b * x * x ^ (-b) * log x
+controls/ConversePlant.lean:19:42: error: Application type mismatch: The argument
+  hh1
+has type
+  h ≤ 2
+but is expected to have type
+  h ≤ 1
+in the application
+  abs_thetaError_le_of_max hb0 hb1 hx hh0 hh1
+controls/ConversePlant.lean:23:47: error: Application type mismatch: The argument
+  h
+has type
+  1 / 2 ≤ rho.re
+but is expected to have type
+  1 / 2 < rho.re
+in the application
+  frequently_one_lt_nicolasFunction_of_zero h0 h
+controls/ConversePlant.lean:26:67: error: Application type mismatch: The argument
+  h
+has type
+  RiemannHypothesis
+but is expected to have type
+  ¬RiemannHypothesis
+in the application
+  not_nicolasStatement_of_not_riemannHypothesis h
+controls/ConversePlant.lean:27:50: error: Application type mismatch: The argument
+  h
+has type
+  ¬NicolasStatement
+but is expected to have type
+  RiemannHypothesis
+in the application
+  nicolasStatement_of_riemannHypothesis h

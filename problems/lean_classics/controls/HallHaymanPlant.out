@@ -1,0 +1,63 @@
+controls/HallHaymanPlant.lean:9:2: error: Type mismatch
+  riemannZeta_zero_in_window_hallHayman hε
+has type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 2 + ε) / log (log (log T))
+but is expected to have type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 4 + ε) / log (log (log T))
+controls/HallHaymanPlant.lean:13:2: error: Type mismatch
+  eventually_zero_near_hallHayman hε
+has type
+  ∀ᶠ (T : ℝ) in atTop, ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - T| ≤ (π / 4 + ε) / log (log (log T))
+but is expected to have type
+  ∀ᶠ (T : ℝ) in atTop, ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - T| ≤ (π / 8 + ε) / log (log (log T))
+controls/HallHaymanPlant.lean:17:2: error: Type mismatch
+  riemannZeta_zero_in_window_hallHayman hε
+has type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 2 + ε) / log (log (log T))
+but is expected to have type
+  ∃ T₀,
+    ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 2 + ε) / log (log (log T))
+controls/HallHaymanPlant.lean:21:2: error: Type mismatch
+  riemannZeta_zero_in_window_hallHayman hε
+has type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 2 + ε) / log (log (log T))
+but is expected to have type
+  ∃ T₀,
+    ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 2 + ε) / log (log T)
+controls/HallHaymanPlant.lean:25:2: error: Type mismatch
+  riemannZeta_zero_in_window_hallHayman ?m.38
+has type
+  ∃ T₀,
+    ∀ (T : ℝ),
+      T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + (π / 2 + ?m.34) / log (log (log T))
+but is expected to have type
+  ∃ T₀,
+    ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + π / 2 / log (log (log T))
+controls/HallHaymanPlant.lean:32:2: error: Type mismatch
+  siegel hX hh hε0 hε1 hf hle hright
+has type
+  ∀ z ∈ Set.Icc 0 X ×ℂ Set.Icc (-h) h, ‖f z‖ ≤ ε ^ Hm X h z
+but is expected to have type
+  ∀ z ∈ Set.Icc 0 X ×ℂ Set.Icc (-h) h, ‖f z‖ ≤ ε ^ (2 * Hm X h z)
+controls/HallHaymanPlant.lean:37:2: error: Type mismatch
+  Hm_lower hb0 hb hη hre1 him
+has type
+  rexp (-(π * (1 + 2 * η) / (4 * b))) / 12 ≤ Hm (3 / 4 + η) b z
+but is expected to have type
+  rexp (-(π * (1 + 2 * η) / (4 * b))) / 6 ≤ Hm (3 / 4 + η) b z
+controls/HallHaymanPlant.lean:42:2: error: Type mismatch
+  norm_logDeriv_le_of_le hσ₀ hσ t
+has type
+  ‖deriv riemannZeta (↑σ + ↑t * Complex.I) / riemannZeta (↑σ + ↑t * Complex.I)‖ ≤
+    ‖deriv riemannZeta ↑σ₀ / riemannZeta ↑σ₀‖
+but is expected to have type
+  ‖deriv riemannZeta (↑σ₀ + ↑t * Complex.I) / riemannZeta (↑σ₀ + ↑t * Complex.I)‖ ≤
+    ‖deriv riemannZeta ↑σ / riemannZeta ↑σ‖

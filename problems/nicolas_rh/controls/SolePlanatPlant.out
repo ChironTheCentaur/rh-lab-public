@@ -1,0 +1,28 @@
+controls/SolePlanatPlant.lean:9:2: error: Type mismatch
+  riemannHypothesis_iff_solePlanatStatement
+has type
+  RiemannHypothesis ↔ SolePlanatStatement
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (k : ℕ), 3 ≤ k → rexp eulerMascheroniConstant * (π ^ 2 / 6) < psiRatio (primorialK k)
+controls/SolePlanatPlant.lean:12:59: error: Application type mismatch: The argument
+  hk
+has type
+  1 ≤ k
+but is expected to have type
+  3 ≤ k
+in the application
+  solePlanatStatement_of_riemannHypothesis h k hk
+controls/SolePlanatPlant.lean:14:45: error: Type mismatch
+  smoothSum_lt N
+has type
+  smoothSum N < π ^ 2 / 6
+but is expected to have type
+  π ^ 2 / 6 < smoothSum N
+controls/SolePlanatPlant.lean:16:66: error: Type mismatch
+  zeta_two_sub_smoothSum_le hN
+has type
+  π ^ 2 / 6 - smoothSum N ≤ 2 / ↑N
+but is expected to have type
+  π ^ 2 / 6 - smoothSum N ≤ 1 / ↑N
+controls/SolePlanatPlant.lean:18:47: error: unsolved goals
+⊢ False

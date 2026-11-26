@@ -1,0 +1,26 @@
+controls/IdonealPositivityPlant.lean:10:55: error: Type mismatch
+  LFunction_one_re_pos hχ1 hχ2
+has type
+  0 < (DirichletCharacter.LFunction χ 1).re
+but is expected to have type
+  (DirichletCharacter.LFunction χ 1).re < 0
+controls/IdonealPositivityPlant.lean:12:55: error: Type mismatch
+  LFunction_one_im_eq_zero hχ1 hχ2
+has type
+  (DirichletCharacter.LFunction χ 1).im = 0
+but is expected to have type
+  0 < (DirichletCharacter.LFunction χ 1).im
+controls/IdonealPositivityPlant.lean:15:37: error: Application type mismatch: The argument
+  le_refl 1
+has type
+  1 ≤ 1
+but is expected to have type
+  1 < 1
+in the application
+  LFunction_ofReal_pos_of_one_lt hχ2 (le_refl 1)
+controls/IdonealPositivityPlant.lean:18:2: error: Type mismatch
+  norm_LFunction_one_eq_re hχ1 hχ2
+has type
+  ‖DirichletCharacter.LFunction χ 1‖ = (DirichletCharacter.LFunction χ 1).re
+but is expected to have type
+  ‖DirichletCharacter.LFunction χ 1‖ = -(DirichletCharacter.LFunction χ 1).re

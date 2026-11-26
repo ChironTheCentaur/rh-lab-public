@@ -1,0 +1,23 @@
+controls/HeilmannLiebPlant.lean:8:128: error: Application type mismatch: The argument
+  hx
+has type
+  x.im < 0
+but is expected to have type
+  0 < im ?m.32
+in the application
+  ne_zero_and_im_ratio_pos S hx
+controls/HeilmannLiebPlant.lean:10:149: error: `simp` made no progress
+controls/HeilmannLiebPlant.lean:12:64: error: Type mismatch
+  heilmannLieb S h
+has type
+  x.im = 0
+but is expected to have type
+  x.re = 0
+controls/HeilmannLiebPlant.lean:14:61: error: Application type mismatch: The argument
+  hz
+has type
+  z.im < 0
+but is expected to have type
+  0 < z.im
+in the application
+  im_inv_neg hz

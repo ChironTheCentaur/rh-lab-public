@@ -1,0 +1,36 @@
+controls/InghamZeroSumPlant.lean:7:108: error: Type mismatch
+  paperFT_shift f c z
+has type
+  paperFT f z = cexp (I * z * ↑c) * paperFT (fun v => f (v + c)) z
+but is expected to have type
+  paperFT f z = cexp (-(I * z * ↑c)) * paperFT (fun v => f (v + c)) z
+controls/InghamZeroSumPlant.lean:9:70: error: Type mismatch
+  norm_phase z c
+has type
+  ‖cexp (I * z * ↑c)‖ = Real.exp (-z.im * c)
+but is expected to have type
+  ‖cexp (I * z * ↑c)‖ = Real.exp (z.im * c)
+controls/InghamZeroSumPlant.lean:11:115: error: Type mismatch
+  exp_factor_le hrc ρ
+has type
+  -(gammaOf ρ).im * c + |(gammaOf ρ).im| * r ≤ max (ρ.re - 1 / 2) 0 * (c + r)
+but is expected to have type
+  -(gammaOf ρ).im * c + |(gammaOf ρ).im| * r ≤ max (ρ.re - 1 / 2) 0 * c
+controls/InghamZeroSumPlant.lean:13:107: error: Type mismatch
+  exp_factor_le le_rfl ρ
+has type
+  -(gammaOf ρ).im * ?m.48 + |(gammaOf ρ).im| * ?m.48 ≤ max (ρ.re - 1 / 2) 0 * (?m.48 + ?m.48)
+but is expected to have type
+  -(gammaOf ρ).im * c + |(gammaOf ρ).im| * r ≤ max (ρ.re - 1 / 2) 0 * (c + r)
+controls/InghamZeroSumPlant.lean:15:51: error: Type mismatch
+  gammaOf_im ρ
+has type
+  (gammaOf ρ).im = 1 / 2 - ρ.re
+but is expected to have type
+  (gammaOf ρ).im = ρ.re - 1 / 2
+controls/InghamZeroSumPlant.lean:17:105: error: Type mismatch
+  rfl
+has type
+  ?m.64 = ?m.64
+but is expected to have type
+  wOff Λ T ρ = Real.exp ((ρ.re - 1 / 2) * Λ) * (T ^ 2 / (T ^ 2 + ρ.im ^ 2))

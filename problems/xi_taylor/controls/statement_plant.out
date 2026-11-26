@@ -1,0 +1,17 @@
+sha256 d3c1ed3df7650f7d593b130918edabc20918b873aca2a95134c4c4e2b4a2834e  XiTaylor/Basic.lean
+sha256 1c2b0ff6f694391ea806b6e7854ec9902e6f26e0a382d9a65d07d925e13c623a  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['constant32', 'gammaNeg', 'jensenZero', 'momentNeg', 'noSign', 'oddDeriv', 'oddMoment', 'power2', 'xiHalfNeg', 'xiShift8']; red=['constant32', 'gammaNeg', 'jensenZero', 'momentNeg', 'noSign', 'oddDeriv', 'oddMoment', 'power2', 'xiHalfNeg', 'xiShift8']; error lines=[15, 19, 23, 27, 30, 34, 37, 42, 45, 49]; stray=[]
+controls/StatementPlant.lean:15:56: error: Type mismatch
+controls/StatementPlant.lean:19:77: error: Type mismatch
+controls/StatementPlant.lean:23:77: error: Type mismatch
+controls/StatementPlant.lean:27:81: error: Type mismatch
+controls/StatementPlant.lean:30:44: error: Type mismatch
+controls/StatementPlant.lean:34:2: error: Type mismatch
+controls/StatementPlant.lean:37:75: error: Type mismatch
+controls/StatementPlant.lean:42:2: error: Type mismatch
+controls/StatementPlant.lean:45:79: error: Type mismatch
+controls/StatementPlant.lean:49:2: error: Type mismatch
+STATEMENT PLANT: RED AS PLANTED (10 of 10)
+sha256 4341df9ddd42a71a698503c78df73836c5ef27b5d09160a32631665dab2ebdeb  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

@@ -1,0 +1,22 @@
+rh-lab
+Copyright 2026 Sky (GitHub: ChironTheCentaur)
+
+The original work in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository also contains, or copies files from, third-party work. Those files remain under their own
+licenses and copyright notices, which are kept next to them. They are not relicensed by LICENSE. Known items:
+
+* zeta-23-lean (Anthropic, PBC), Apache-2.0: problems/zeta23_v435/zeta23/ (LICENSE, NOTICE there) and copies
+  under problems/af_lean/**/Vendor/Zeta23/.
+* PrimeNumberTheoremAnd (its contributors), Apache-2.0: problems/robin1984_v435/pnt/, problems/pntplus_upstream/.
+* Robin1984 (kimihiro64), Apache-2.0: problems/robin1984_v435/ (LICENSE.Robin1984).
+* rh-mills-cubes-lean (ryankalfus), Apache-2.0: problems/mills_uncond/MillsUncond/Vendor/ (LICENSE-ryankalfus),
+  which in turn copies formal-conjectures (Google DeepMind), Apache-2.0.
+* Sidon (TomasOrtega), Apache-2.0: a Lake dependency of problems/mills_uncond, fetched at build time, not included.
+* Frontier (Apache-2.0) and Teal (MIT, Copyright (c) 2026 Thomas Lince): problems/af_lean/**/Vendor/.
+* openai-zeta-proof-check (MIT, Copyright (c) 2026 Dave Goldblatt): problems/qrh1/raw/t7/goldblatt/.
+* Mathlib and the Lean toolchain packages (Apache-2.0; Cli is MIT) are fetched at build time, not included,
+  except excerpts under problems/mathlib_upstream/ and problems/qrh1/raw/mathlib/, which keep Mathlib's license.
+* Files saved for audit or comparison under */raw/, */incumbents/ and rh/work/ (for example copies of
+  openai/math and other public repositories, and API responses) belong to their authors. They are kept as
+  records of what was checked, not offered under LICENSE.

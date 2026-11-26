@@ -1,0 +1,55 @@
+controls/WeilPlant.lean:10:82: error: Application type mismatch: The argument
+  hf
+has type
+  Continuous f
+but is expected to have type
+  ContDiff ℝ 2 f
+in the application
+  weilDistribution_weilSquare_nonneg hRH hf
+controls/WeilPlant.lean:13:43: error: Type mismatch
+  weilDistribution_weilSquare_nonneg hRH hf hfc
+has type
+  0 ≤ weilDistribution (weilSquare f)
+but is expected to have type
+  0 < weilDistribution (weilSquare f)
+controls/WeilPlant.lean:19:63: error: Application type mismatch: The argument
+  hi₀
+has type
+  0 ≤ (p i₀).re
+but is expected to have type
+  0 < (p i₀).re
+in the application
+  exp_sum_coeff_eq_zero p a hp hre hfin ha hB i₀ hi₀
+controls/WeilPlant.lean:21:45: error: Type mismatch
+  W_swap f g
+has type
+  Z.W g f = (starRingEnd ℂ) (Z.W f g)
+but is expected to have type
+  Z.W g f = Z.W f g
+controls/WeilPlant.lean:24:43: error: Type mismatch
+  riemannHypothesis_iff_weil_nonneg
+has type
+  RiemannHypothesis ↔ ∀ (f : ℝ → ℂ), ContDiff ℝ 2 f → HasCompactSupport f → 0 ≤ weilDistribution (weilSquare f)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (f : ℝ → ℂ), ContDiff ℝ 2 f → HasCompactSupport f → 0 < weilDistribution (weilSquare f)
+controls/WeilPlant.lean:28:79: error: Type mismatch
+  rfl
+has type
+  ?m.76 = ?m.76
+but is expected to have type
+  weilDistribution k =
+    paperFT k (I / 2) + paperFT k (-I / 2) +
+        ∑' (n : ℕ), ↑(ArithmeticFunction.vonMangoldt n / √↑n) * (k (Real.log ↑n) + k (-Real.log ↑n)) +
+      1 / (2 * ↑Real.pi) * ∫ (r : ℝ), paperFT k ↑r * ↑(gammaBracket r)
+controls/WeilPlant.lean:31:57: error: Type mismatch
+  weilDistribution_weilSquare hf hfc
+has type
+  weilDistribution (weilSquare f) = Z.W f f
+but is expected to have type
+  weilDistribution (weilSquare f) = Z.W f (tilde f)
+controls/WeilPlant.lean:34:22: error: Type mismatch
+  norm_le_of_forall_re_nonneg h
+has type
+  ‖b‖ ≤ w.re
+but is expected to have type
+  ‖b‖ ≤ w.re / 2

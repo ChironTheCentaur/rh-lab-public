@@ -1,0 +1,24 @@
+controls/HeckeCellPairPlant.lean:7:2: error: Type mismatch
+  cellTheta_inv lam mu a b hlam hmu l hx
+has type
+  cellTheta lam mu a b l (1 / x) = (↑(lam * mu))⁻¹ * (-I) ^ l * ↑(x ^ (1 + ↑l)) * cellThetaHat lam mu a b l x
+but is expected to have type
+  cellTheta lam mu a b l (1 / x) = (↑(lam * mu))⁻¹ * I ^ l * ↑(x ^ (1 + ↑l)) * cellThetaHat lam mu a b l x
+controls/HeckeCellPairPlant.lean:10:2: error: Type mismatch
+  cellTheta_inv lam mu a b hlam hmu l hx
+has type
+  cellTheta lam mu a b l (1 / x) = (↑(lam * mu))⁻¹ * (-I) ^ l * ↑(x ^ (1 + ↑l)) * cellThetaHat lam mu a b l x
+but is expected to have type
+  cellTheta lam mu a b l (1 / x) = (↑(lam * mu))⁻¹ * (-I) ^ l * ↑(x ^ ↑l) * cellThetaHat lam mu a b l x
+controls/HeckeCellPairPlant.lean:13:2: error: Type mismatch
+  cellFEPair_k lam mu a b hlam hmu l hl
+has type
+  (cellFEPair lam mu a b hlam hmu l hl).k = 1 + ↑l
+but is expected to have type
+  (cellFEPair lam mu a b hlam hmu l hl).k = ↑l
+controls/HeckeCellPairPlant.lean:16:49: error: unsolved goals
+lam mu a b : ℝ
+hlam : 0 < lam
+hmu : 0 < mu
+r : ℝ
+⊢ False

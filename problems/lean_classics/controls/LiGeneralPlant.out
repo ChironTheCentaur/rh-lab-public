@@ -1,0 +1,46 @@
+controls/LiGeneralPlant.lean:8:43: error: unsolved goals
+⊢ False
+controls/LiGeneralPlant.lean:12:2: error: Type mismatch
+  rfl
+has type
+  ?m.38 = ?m.38
+but is expected to have type
+  liCoeffGen a n = ∑' (ρ : StripZero), mult ρ * (1 - ((↑ρ - ↑a) / (↑ρ + ↑a)) ^ n).re
+controls/LiGeneralPlant.lean:15:48: error: Type mismatch
+  liCoeffGen_one n
+has type
+  liCoeffGen 1 n = liCoeff n
+but is expected to have type
+  liCoeffGen 0 n = liCoeff n
+controls/LiGeneralPlant.lean:19:2: error: Type mismatch
+  one_sub_inv_zs ha ρ
+has type
+  1 - 1 / zs a ρ = (↑ρ - ↑a) / (↑ρ + ↑a - 1)
+but is expected to have type
+  1 - 1 / zs a ρ = (↑ρ + ↑a - 1) / (↑ρ - ↑a)
+controls/LiGeneralPlant.lean:23:2: error: Type mismatch
+  re_zs_sub_half ha ρ
+has type
+  (zs a ρ).re - 1 / 2 = ((↑ρ).re - 1 / 2) / (2 * a - 1)
+but is expected to have type
+  (zs a ρ).re - 1 / 2 = ((↑ρ).re - 1 / 2) / (2 * a + 1)
+controls/LiGeneralPlant.lean:27:2: error: Type mismatch
+  frequently_liCoeffGen_neg ha hRH
+has type
+  ∃ᶠ (n : ℕ) in atTop, liCoeffGen a n < 0
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, 0 < liCoeffGen a n
+controls/LiGeneralPlant.lean:31:52: error: Application type mismatch: The argument
+  hre
+has type
+  ∀ (i : ι), (z i).re ≤ 1 / 2
+but is expected to have type
+  ∀ (i : ι), (z i).re = 1 / 2
+in the application
+  blSum_nonneg hm hz hre
+controls/LiGeneralPlant.lean:35:2: error: Type mismatch
+  riemannHypothesis_iff_liCoeffGen_pos ha
+has type
+  RiemannHypothesis ↔ ∀ (n : ℕ), 1 ≤ n → 0 < liCoeffGen a n
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (n : ℕ), 0 < liCoeffGen a n

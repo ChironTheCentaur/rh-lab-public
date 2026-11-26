@@ -1,0 +1,44 @@
+controls/LittlewoodELI3Plant.lean:7:142: error: Tactic `assumption` failed
+
+hRH : RiemannHypothesis
+⊢ ELI2
+controls/LittlewoodELI3Plant.lean:9:102: error: Type mismatch
+  exists_psi_lt_rate_sq hE
+has type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, Chebyshev.psi t < t - c * lll t ^ 2 * √t
+but is expected to have type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, Chebyshev.psi t < t - c * lll t ^ 3 * √t
+controls/LittlewoodELI3Plant.lean:11:101: error: Type mismatch
+  (exists_psi_lt_rate_sq hE).2.right
+has type
+  ∃ᶠ (t : ℝ) in atTop, Chebyshev.psi t < t - ⋯.1 * lll t ^ 2 * √t
+but is expected to have type
+  ∃ᶠ (t : ℝ) in atTop, Chebyshev.psi t < t - 1 / (2 * Real.pi) * lll t ^ 2 * √t
+controls/LittlewoodELI3Plant.lean:13:102: error: Type mismatch
+  exists_psi_lt_rate_sq hE
+has type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, Chebyshev.psi t < t - c * lll t ^ 2 * √t
+but is expected to have type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, t + c * lll t ^ 2 * √t < Chebyshev.psi t
+controls/LittlewoodELI3Plant.lean:15:159: error: Type mismatch
+  exists_primeCounting_lt_rate_sq_of_ELI2 hE
+has type
+  ∃ c,
+    0 < c ∧ ∃ᶠ (n : ℕ) in atTop, ↑n.primeCounting < LeanClassics.PiLiOmegaPM.Li ↑n - c * lll ↑n ^ 2 * √↑n / Real.log ↑n
+but is expected to have type
+  ∃ c,
+    0 < c ∧ ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting < LeanClassics.PiLiOmegaPM.Li ↑n - c * lll ↑n ^ 2 * √↑n / Real.log ↑n
+controls/LittlewoodELI3Plant.lean:17:637: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ LeanClassics.PiLiOmegaPM.Li ↑n + κ ↑n * √↑n / Real.log ↑n
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, LeanClassics.PiLiOmegaPM.Li ↑n - κ ↑n * √↑n / Real.log ↑n ≤ ↑n.primeCounting
+in the application
+  false_of_rate_gen_lower hRH hCE hfreq hκ0 hκm hπ
+controls/LittlewoodELI3Plant.lean:19:119: error: Type mismatch
+  (psi_omega_minus_of_not_RH h).2.right
+has type
+  ∀ (c : ℝ), ∃ᶠ (n : ℕ) in atTop, Chebyshev.psi ↑n - ↑n < -(c * ↑n ^ ⋯.1)
+but is expected to have type
+  ∀ (c : ℝ), ∃ᶠ (n : ℕ) in atTop, Chebyshev.psi ↑n - ↑n < -(c * ↑n ^ (1 / 2))

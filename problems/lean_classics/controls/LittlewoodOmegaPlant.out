@@ -1,0 +1,62 @@
+controls/LittlewoodOmegaPlant.lean:9:2: error: Type mismatch
+  zeta_one_line_omega hε
+has type
+  ∃ᶠ (t : ℝ) in atTop, (rexp eulerMascheroniConstant - ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖
+but is expected to have type
+  ∃ᶠ (t : ℝ) in atTop, (rexp eulerMascheroniConstant + ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖
+controls/LittlewoodOmegaPlant.lean:13:44: error: unsolved goals
+⊢ False
+controls/LittlewoodOmegaPlant.lean:17:2: error: Type mismatch
+  zeta_one_line_omega hε
+has type
+  ∃ᶠ (t : ℝ) in atTop, (rexp eulerMascheroniConstant - ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖
+but is expected to have type
+  ∀ᶠ (t : ℝ) in atTop, (rexp eulerMascheroniConstant - ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖
+controls/LittlewoodOmegaPlant.lean:22:2: error: Type mismatch
+  inv_zeta_one_line_omega hε
+has type
+  ∃ᶠ (t : ℝ) in atTop,
+    (6 * rexp eulerMascheroniConstant / π ^ 2 - ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖⁻¹
+but is expected to have type
+  ∃ᶠ (t : ℝ) in atTop,
+    (12 * rexp eulerMascheroniConstant / π ^ 2 - ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖⁻¹
+controls/LittlewoodOmegaPlant.lean:26:2: error: Type mismatch
+  zeta_one_line_omega hε
+has type
+  ∃ᶠ (t : ℝ) in atTop, (rexp eulerMascheroniConstant - ε) * Real.log (Real.log t) ≤ ‖riemannZeta (1 + ↑t * I)‖
+but is expected to have type
+  ∃ᶠ (t : ℝ) in atTop, (rexp eulerMascheroniConstant - ε) * Real.log t ≤ ‖riemannZeta (1 + ↑t * I)‖
+controls/LittlewoodOmegaPlant.lean:34:26: error: unsolved goals
+y M : ℕ
+hM : 1 ≤ M
+σ : ℝ
+hσ : 1 < σ
+η : ℝ
+hη : 0 < η
+T : ℝ
+hT : (4 / (σ - 1) + η) * (4 * ↑M ^ (y + 1).primesBelow.card * Ybd M (y + 1).primesBelow) < η * T
+⊢ False
+controls/LittlewoodOmegaPlant.lean:39:53: error: Application type mismatch: The argument
+  this
+has type
+  ‖(∫ (t : ℝ) in T..2 * T, ↑(Phi S M 1 t)) - ↑T‖ ≤ 4 * ↑M ^ S.card * Ybd M S
+but is expected to have type
+  ‖(∫ (t : ℝ) in T..2 * T, ↑(Phi S M 1 t)) - ↑T‖ ≤ 0
+in the application
+  le_antisymm this
+controls/LittlewoodOmegaPlant.lean:44:2: error: Type mismatch
+  transfer
+has type
+  ∃ C,
+    0 < C ∧
+      ∀ (t : ℝ),
+        3 < t →
+          ∀ (δ : ℝ),
+            0 ≤ δ → δ ≤ 1 → ‖riemannZeta (↑(1 + δ) + ↑t * I) - riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log t ^ 2 * δ
+but is expected to have type
+  ∃ C,
+    0 < C ∧
+      ∀ (t : ℝ),
+        3 < t →
+          ∀ (δ : ℝ),
+            0 ≤ δ → δ ≤ 1 → ‖riemannZeta (↑(1 + δ) + ↑t * I) - riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log t ^ 2 * δ ^ 2

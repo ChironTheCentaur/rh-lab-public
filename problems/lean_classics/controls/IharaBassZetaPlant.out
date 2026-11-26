@@ -1,0 +1,36 @@
+controls/IharaBassZetaPlant.lean:8:231: error: Type mismatch
+  iharaZeta_eq_iharaBass G hq hreg hu
+has type
+  iharaZeta G u =
+    ((1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) * (1 - u • SimpleGraph.adjMatrix ℂ G + (↑q * u ^ 2) • 1).det)⁻¹
+but is expected to have type
+  iharaZeta G u = ((1 - u ^ 2) ^ #G.edgeFinset * (1 - u • SimpleGraph.adjMatrix ℂ G + (↑q * u ^ 2) • 1).det)⁻¹
+controls/IharaBassZetaPlant.lean:10:254: error: Type mismatch
+  iharaZeta_eq_iharaBass G hq hreg hu
+has type
+  iharaZeta G u =
+    ((1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) * (1 - u • SimpleGraph.adjMatrix ℂ G + (↑q * u ^ 2) • 1).det)⁻¹
+but is expected to have type
+  iharaZeta G u =
+    ((1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) *
+        (1 - u • SimpleGraph.adjMatrix ℂ G + ((↑q + 1) * u ^ 2) • 1).det)⁻¹
+controls/IharaBassZetaPlant.lean:12:243: error: Tactic `assumption` failed
+
+V : Type u_1
+inst✝² : Fintype V
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+q : ℕ
+hq : 1 ≤ q
+u : ℂ
+hu : ‖u‖ * (↑q + 1) < 1
+⊢ G.IsRegularOfDegree (q + 1)
+controls/IharaBassZetaPlant.lean:14:108: error: unsolved goals
+V : Type u_1
+inst✝² : Fintype V
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+hreg : G.IsRegularOfDegree (0 + 1)
+⊢ False

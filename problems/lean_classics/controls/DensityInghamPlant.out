@@ -1,0 +1,58 @@
+controls/DensityInghamPlant.lean:10:2: error: Type mismatch
+  Nsigma_isBigO_ingham σ hε
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (3 * (1 - σ) + ε)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (8 / 3 * (1 - σ) + ε)
+controls/DensityInghamPlant.lean:14:2: error: Type mismatch
+  Nsigma_isBigO_ingham σ one_pos
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (3 * (1 - σ) + 1)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (3 * (1 - σ))
+controls/DensityInghamPlant.lean:20:2: error: Type mismatch
+  Nsigma_isBigO_ingham_of_mu hμ0 hμ1 hMu σ hε
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 + 2 * μ) * (1 - σ) + ε)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 + μ) * (1 - σ) + ε)
+controls/DensityInghamPlant.lean:24:2: error: Type mismatch
+  integral_fN_right_le hN hδ hα hab
+has type
+  ∫ (t : ℝ) in a..b, ‖fN N (↑α + ↑t * I)‖ ^ 2 ≤ (b - a) * (Sd δ / ↑N) + 52 * Sd δ
+but is expected to have type
+  ∫ (t : ℝ) in a..b, ‖fN N (↑α + ↑t * I)‖ ^ 2 ≤ (b - a) * (Sd δ / ↑N) + 26 * Sd δ
+controls/DensityInghamPlant.lean:28:26: error: Application type mismatch: The argument
+  le_refl 0
+has type
+  0 ≤ 0
+but is expected to have type
+  0 < 0
+in the application
+  integral_fN_right_le hN (le_refl 0)
+controls/DensityInghamPlant.lean:31:2: error: Type mismatch
+  norm_cf_le N n
+has type
+  ‖cf N n‖ ≤ ↑((ArithmeticFunction.sigma 0) n)
+but is expected to have type
+  ‖cf N n‖ ≤ 1
+controls/DensityInghamPlant.lean:35:2: error: Type mismatch
+  weight_le hT hA1 hA2
+has type
+  ‖↑A + ↑?m.93 * I - 1‖ ^ 2 * ‖gW (3 * T / 2) T (↑A + ↑?m.93 * I)‖ ^ 2 ≤ 8 * rexp 8 * T ^ 2
+but is expected to have type
+  ‖↑A + ↑u * I - 1‖ ^ 2 * ‖gW (3 * T / 2) T (↑A + ↑u * I)‖ ^ 2 ≤ 8 * rexp 8 * T
+controls/DensityInghamPlant.lean:39:15: error: Application type mismatch: The argument
+  hs
+has type
+  1 / 2 < s.re
+but is expected to have type
+  1 < s.re
+in the application
+  hasSum_fN hN hs
+controls/DensityInghamPlant.lean:45:2: error: Type mismatch
+  J2_le_ingham hδ hδ1 hT τ
+has type
+  ∫ (t : ℝ) in T - 7..2 * T + 7, ‖Fw ⌈T⌉₊ (3 * T / 2) T (↑(1 + δ) + (↑t + ↑τ) * I)‖ ^ 2 ≤ 432 * rexp 8 * Sd δ * T ^ 2
+but is expected to have type
+  ∫ (t : ℝ) in T - 7..2 * T + 7, ‖Fw ⌈T⌉₊ (3 * T / 2) T (↑(1 + δ) + (↑t + ↑τ) * I)‖ ^ 2 ≤ 432 * rexp 8 * Sd δ * T

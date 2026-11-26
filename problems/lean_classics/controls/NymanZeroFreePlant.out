@@ -1,0 +1,41 @@
+controls/NymanZeroFreePlant.lean:9:68: error: Type mismatch
+  zeroFreeRight_iff_nymanWeighted hb0 hb1
+has type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b < σ → NymanWeighted σ
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b + 1 / 100 < σ → NymanWeighted σ
+controls/NymanZeroFreePlant.lean:11:78: error: Type mismatch
+  nymanWeighted_of_liu H
+has type
+  ∀ (σ : ℝ), bLiu < σ → NymanWeighted σ
+but is expected to have type
+  ∀ (σ : ℝ), bLiu - 1 / 100 < σ → NymanWeighted σ
+controls/NymanZeroFreePlant.lean:13:64: error: Type mismatch
+  rfl
+has type
+  ?m.12 = ?m.12
+but is expected to have type
+  (masterRows b ++ [nymanRow b]).length = 30
+controls/NymanZeroFreePlant.lean:18:2: error: Type mismatch
+  integral_norm_sq_mellin_weighted hg hB hσ
+has type
+  ∫ (x : ℝ) in Ioc 0 1, ‖g x‖ ^ 2 * x ^ (2 * σ - 1) = ∫ (ξ : ℝ), ‖∫ (x : ℝ) in Ioc 0 1, g x * ↑x ^ (sB σ ξ - 1)‖ ^ 2
+but is expected to have type
+  ∫ (x : ℝ) in Ioc 0 1, ‖g x‖ ^ 2 * x ^ (2 * σ) = ∫ (ξ : ℝ), ‖∫ (x : ℝ) in Ioc 0 1, g x * ↑x ^ (sB σ ξ - 1)‖ ^ 2
+controls/NymanZeroFreePlant.lean:20:98: error: Application type mismatch: The argument
+  hσ
+has type
+  σ' ≤ σ
+but is expected to have type
+  σ ≤ σ'
+in the application
+  NymanWeighted.mono h hσ
+controls/NymanZeroFreePlant.lean:22:80: error: Type mismatch
+  zeroFreeRight_iff_nymanRow b
+has type
+  ZeroFreeRight b ↔ 1 / 2 ≤ b ∧ ∀ (σ : ℝ), b < σ → σ < 1 → NymanWeighted σ
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b < σ → σ < 1 → NymanWeighted σ
+controls/NymanZeroFreePlant.lean:24:74: error: Tactic `assumption` failed
+
+⊢ LiuHalfPlane

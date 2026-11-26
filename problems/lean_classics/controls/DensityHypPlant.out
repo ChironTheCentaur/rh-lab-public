@@ -1,0 +1,64 @@
+controls/DensityHypPlant.lean:10:2: error: Type mismatch
+  densityHypothesis_of_lindelof hLH σ one_pos
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 - σ) + 1)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 - σ))
+controls/DensityHypPlant.lean:15:2: error: Type mismatch
+  densityHypothesis_of_lindelof hLH σ hε
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 - σ) + ε)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (1 - σ + ε)
+controls/DensityHypPlant.lean:19:2: error: Type mismatch
+  norm_zeta_mul_moll_sub_one_le hN hs
+has type
+  ‖riemannZeta s * moll N s - 1‖ ≤ 2 * ↑N ^ (3 - s.re)
+but is expected to have type
+  ‖riemannZeta s * moll N s - 1‖ ≤ 2 * ↑N ^ (2 - s.re)
+controls/DensityHypPlant.lean:23:35: error: Application type mismatch: The argument
+  hs
+has type
+  2 ≤ s.re
+but is expected to have type
+  3 ≤ s.re
+in the application
+  norm_zeta_mul_moll_sub_one_le hN hs
+controls/DensityHypPlant.lean:33:2: error: Type mismatch
+  integral_sq_le_interp hF hlu hB hab hJ₁ hJ₂ h₁ h₂ hσ hσ'
+has type
+  ∫ (t : ℝ) in a..b, ‖F (↑σ + ↑t * I)‖ ^ 2 ≤ J₁ ^ (1 - (σ - l) / (u - l)) * J₂ ^ ((σ - l) / (u - l))
+but is expected to have type
+  ∫ (t : ℝ) in a..b, ‖F (↑σ + ↑t * I)‖ ^ 2 ≤ J₁ ^ ((σ - l) / (u - l)) * J₂ ^ (1 - (σ - l) / (u - l))
+controls/DensityHypPlant.lean:38:2: error: Type mismatch
+  integral_norm_sq_moll_le hσ
+has type
+  ∃ C, 0 ≤ C ∧ ∀ (N : ℕ) (a b : ℝ), a ≤ b → ∫ (t : ℝ) in a..b, ‖moll N (↑σ + ↑t * I)‖ ^ 2 ≤ C * (b - a) + 52 * ↑N
+but is expected to have type
+  ∃ C, 0 ≤ C ∧ ∀ (N : ℕ) (a b : ℝ), a ≤ b → ∫ (t : ℝ) in a..b, ‖moll N (↑σ + ↑t * I)‖ ^ 2 ≤ C * (b - a) + 26 * ↑N
+controls/DensityHypPlant.lean:46:2: error: Type mismatch
+  Nsigma_window_le hN2 hκ hκ' hσ hσ1 hT hΛ
+has type
+  κ / 6 * (2 * κ) * ↑(Nsigma σ T (2 * T)) ≤ Λ + (T + 1) * (2 * (2 * ↑N ^ (3 - 5)) ^ 2)
+but is expected to have type
+  κ / 3 * (2 * κ) * ↑(Nsigma σ T (2 * T)) ≤ Λ + (T + 1) * (2 * (2 * ↑N ^ (3 - 5)) ^ 2)
+controls/DensityHypPlant.lean:50:2: error: Type mismatch
+  norm_gW T₀ W σ u hW
+has type
+  ‖gW T₀ W (↑σ + ↑u * I)‖ = rexp ((σ ^ 2 - (u - T₀) ^ 2) / W ^ 2)
+but is expected to have type
+  ‖gW T₀ W (↑σ + ↑u * I)‖ = rexp ((σ ^ 2 + (u - T₀) ^ 2) / W ^ 2)
+controls/DensityHypPlant.lean:57:2: error: Type mismatch
+  Nsigma_dyadic_le hLH hε hε1 hσ hσ1
+has type
+  ∃ C T₁, 1 ≤ T₁ ∧ ∀ (T : ℝ), T₁ ≤ T → ↑(Nsigma σ T (2 * T)) ≤ C * T ^ (2 * (1 - σ) + ε)
+but is expected to have type
+  ∃ C T₁, 1 ≤ T₁ ∧ ∀ (T : ℝ), T₁ ≤ T → ↑(Nsigma σ T (2 * T)) ≤ C * T ^ (2 * (1 - σ) + ε / 2)
+controls/DensityHypPlant.lean:60:27: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 ≤ σ
+but is expected to have type
+  1 ≤ σ
+in the application
+  Nsigma_eq_zero_of_one_le hσ

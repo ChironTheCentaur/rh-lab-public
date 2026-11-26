@@ -1,0 +1,28 @@
+controls/IdonealDirichletPlant.lean:12:2: error: Type mismatch
+  analytic_lower n f hf0 hfb hl
+has type
+  2 * eulerP n * (DirichletCharacter.LFunction (kroneckerChar n) 1).re ≤ l
+but is expected to have type
+  3 * eulerP n * (DirichletCharacter.LFunction (kroneckerChar n) 1).re ≤ l
+controls/IdonealDirichletPlant.lean:18:21: error: Application type mismatch: The argument
+  hfb
+has type
+  ∀ (m : ℕ), 0 < m → m.Coprime (4 * n) → 2 * ∑ d ∈ m.divisors, ((kroneckerChar n) ↑d).re ≤ f m
+but is expected to have type
+  ∀ (m : ℕ), 0 ≤ f m
+in the application
+  analytic_lower n f hfb
+controls/IdonealDirichletPlant.lean:22:22: error: Application type mismatch: The argument
+  hB
+has type
+  GeometricCount n
+but is expected to have type
+  RepLower n
+in the application
+  dirichletLower_at n hB
+controls/IdonealDirichletPlant.lean:26:2: error: Type mismatch
+  dirichletLower_at n hA hB
+has type
+  2 * √↑n / Real.pi * (DirichletCharacter.LFunction (kroneckerChar n) 1).re ≤ ↑(formClassNumber n)
+but is expected to have type
+  2 * √↑n / Real.pi * (DirichletCharacter.LFunction (kroneckerChar n) 1).re < ↑(formClassNumber n)

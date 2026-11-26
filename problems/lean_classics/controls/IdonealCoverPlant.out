@@ -1,0 +1,35 @@
+controls/IdonealCoverPlant.lean:9:2: error: LeanCert recognized: closed numerical comparison
+
+The statement is false.
+
+Certified counterexample: opposite comparison `0.47 < rexp (log 2 * -(13 / 12))`
+LeanCert certified this opposite comparison with a checked point-enclosure proof.
+controls/IdonealCoverPlant.lean:22:2: error: linarith failed to find a contradiction
+h4 : log 4 = 2 * log 2
+h2a : 0.693147 ≤ log 2
+h2b : log 2 ≤ 0.693148
+hpa : 1.144729 ≤ log π
+hpb : log π ≤ 1.144730
+hZ : -2.123821 ≤ log (↑Atoms.Z2lo / ↑Atoms.Z1hi)
+hM : log (17017 / 3072) ≤ 1.711885
+a✝ :
+  log 2 - log π + (log (↑Atoms.Z2lo / ↑Atoms.Z1hi) - 1767061039175863 / 1411359356250000 - 2309 / 96000) -
+      1 / 72 * (2 * log 2 - log π) ≤
+    11 * log 2 + log (17017 / 3072) - 1897 / 144
+⊢ False
+failed
+controls/IdonealCoverPlant.lean:31:2: error: linarith failed to find a contradiction
+hg : 0.57715 < eulerMascheroniConstant
+hH : ↑(harmonic 11) = 83711 / 27720
+h :
+  LeanClassics.IdonealL1.digamma (25 / 24) ≤
+    83711 / 27720 - eulerMascheroniConstant - 21260493963570572688 / 7417145547965828675
+a✝ : -0.51 < LeanClassics.IdonealL1.digamma (1 + 1 / 24)
+⊢ False
+failed
+controls/IdonealCoverPlant.lean:35:2: error: LeanCert recognized: closed numerical comparison
+
+The statement is false.
+
+Certified counterexample: opposite comparison `log (1886843 / 1250000 / (63118881 / 5000000)) < -2.1238`
+LeanCert certified this opposite comparison with a checked point-enclosure proof.

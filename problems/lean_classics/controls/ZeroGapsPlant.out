@@ -1,0 +1,42 @@
+controls/ZeroGapsPlant.lean:8:27: error: Type mismatch
+  riemannZeta_zero_in_short_window one_pos
+has type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + 1
+but is expected to have type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T
+controls/ZeroGapsPlant.lean:11:46: error: Type mismatch
+  riemannZeta_zero_in_short_window hδ
+has type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + δ
+but is expected to have type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ T < ρ.im ∧ ρ.im ≤ T + δ
+controls/ZeroGapsPlant.lean:14:31: error: Type mismatch
+  riemannZeta_zero_in_short_window hδ
+has type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + δ
+but is expected to have type
+  ∀ (T : ℝ), ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + δ
+controls/ZeroGapsPlant.lean:17:42: error: Type mismatch
+  riemannZeta_zero_in_short_window one_pos
+has type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + 1
+but is expected to have type
+  ∃ T₀, ∀ (δ : ℝ), 0 < δ → ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + δ
+controls/ZeroGapsPlant.lean:20:61: error: Type mismatch
+  riemannZeta_zero_in_short_window hδ
+has type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + δ
+but is expected to have type
+  ∃ T₀, ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T - δ < ρ.im ∧ ρ.im ≤ T - δ / 2
+controls/ZeroGapsPlant.lean:22:24: error: Type mismatch
+  theta0_lt_one
+has type
+  θ₀ < 1
+but is expected to have type
+  θ₀ < 1 / 2
+controls/ZeroGapsPlant.lean:24:52: error: Type mismatch
+  stepLen_le hδ
+has type
+  stepLen δ ≤ δ / 4
+but is expected to have type
+  stepLen δ ≤ δ / 8

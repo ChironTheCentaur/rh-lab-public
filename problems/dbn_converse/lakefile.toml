@@ -1,0 +1,22 @@
+name = "DbnConverse"
+version = "0.1.0"
+defaultTargets = ["DbnConverse"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# PNT+ first, so its Mathlib (v4.35.0) is the one resolved; the same pins as problems/laguerre_polya.
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+# Pólya's up-set (problems/laguerre_polya), which itself requires ../debruijn_newman (H_t, Λ, closedness).
+[[require]]
+name = "LaguerrePolya"
+path = "../laguerre_polya"
+
+[[lean_lib]]
+name = "DbnConverse"

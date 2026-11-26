@@ -1,0 +1,42 @@
+controls/ZetaLowLinePlant.lean:7:99: error: Application type mismatch: The argument
+  ht
+has type
+  |t| ≤ 15
+but is expected to have type
+  |t| ≤ 2
+in the application
+  zeta_ne_zero_line ht
+controls/ZetaLowLinePlant.lean:9:80: error: Type mismatch
+  zeta_ne_zero_line ht
+has type
+  riemannZeta (↑(1 / 2) + ↑t * I) ≠ 0
+but is expected to have type
+  riemannZeta (↑(2 / 5) + ↑t * I) ≠ 0
+controls/ZetaLowLinePlant.lean:13:48: error: Type mismatch
+  norm_J2_le hσ
+has type
+  ‖∫ (x : ℝ) in Set.Ioi 2, (↑⌊x⌋ + 1 / 2 - ↑x) * ↑x ^ (-(s + 1))‖ ≤ ‖s + 1‖ * ((Real.pi ^ 2 / 6 - 1) / 12)
+but is expected to have type
+  ‖∫ (x : ℝ) in Set.Ioi 2, (↑⌊x⌋ + 1 / 2 - ↑x) * ↑x ^ (-(s + 1))‖ ≤ ‖s + 1‖ * ((Real.pi ^ 2 / 6 - 1) / 13)
+controls/ZetaLowLinePlant.lean:15:61: error: Type mismatch
+  sin_le_quintic hx
+has type
+  Real.sin x ≤ x - x ^ 3 / 6 + x ^ 5 / 120
+but is expected to have type
+  Real.sin x ≤ x - x ^ 3 / 6
+controls/ZetaLowLinePlant.lean:19:91: error: Type mismatch
+  poly_B ht0 ht2 h
+has type
+  538e-4 ^ 2 * ((t ^ 2 + 1 / 4) ^ 2 * (t ^ 2 + 9 / 4)) <
+    57 / 32 + 9 * t ^ 2 / 8 + 1.41422 * -(2 * t * (0.6932 * t - (0.6932 * t) ^ 3 / 6 + (0.6932 * t) ^ 5 / 120))
+but is expected to have type
+  0.3 ^ 2 * ((t ^ 2 + 1 / 4) ^ 2 * (t ^ 2 + 9 / 4)) <
+    57 / 32 + 9 * t ^ 2 / 8 + 1.41422 * -(2 * t * (0.6932 * t - (0.6932 * t) ^ 3 / 6 + (0.6932 * t) ^ 5 / 120))
+controls/ZetaLowLinePlant.lean:23:84: error: Type mismatch
+  zeta_eq_two hσ hs1
+has type
+  riemannZeta s =
+    1 + 2 ^ (-s) / 2 + 2 * 2 ^ (-s) / (s - 1) + s * ∫ (x : ℝ) in Set.Ioi 2, (↑⌊x⌋ + 1 / 2 - ↑x) * ↑x ^ (-(s + 1))
+but is expected to have type
+  riemannZeta s =
+    1 + 2 ^ (-s) / 2 + 2 ^ (-s) / (s - 1) + s * ∫ (x : ℝ) in Set.Ioi 2, (↑⌊x⌋ + 1 / 2 - ↑x) * ↑x ^ (-(s + 1))

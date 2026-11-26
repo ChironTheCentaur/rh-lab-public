@@ -1,0 +1,72 @@
+controls/LeeYangPlant.lean:10:80: error: Application type mismatch: The argument
+  hz
+has type
+  ∀ (i : ι), ‖z i‖ ≤ 1
+but is expected to have type
+  ∀ (i : ι), ‖z i‖ < 1
+in the application
+  lee_yang a hsym hle z hz
+controls/LeeYangPlant.lean:13:69: error: Application type mismatch: The argument
+  hle
+has type
+  ∀ (i j : ι), ‖a i j‖ ≤ 1
+but is expected to have type
+  ∀ (i j : ι), a j i = (starRingEnd ℂ) (a i j)
+in the application
+  lee_yang a hle
+controls/LeeYangPlant.lean:16:74: error: Application type mismatch: The argument
+  hle
+has type
+  ∀ (i j : ι), ‖a i j‖ ≤ 2
+but is expected to have type
+  ∀ (i j : ι), ‖a i j‖ ≤ 1
+in the application
+  lee_yang a hsym hle
+controls/LeeYangPlant.lean:19:88: error: Application type mismatch: The argument
+  hz
+has type
+  ∀ (i : ι), 1 ≤ ‖z i‖
+but is expected to have type
+  ∀ (i : ι), 1 < ‖z i‖
+in the application
+  lee_yang_outside a hsym hle z hz
+controls/LeeYangPlant.lean:22:58: error: Type mismatch
+  lee_yang_circle a hsym hle x hx
+has type
+  ‖x‖ = 1
+but is expected to have type
+  ‖x‖ < 1
+controls/LeeYangPlant.lean:25:40: error: Type mismatch
+  asano_contract h
+has type
+  ∀ (z : ℂ), ‖z‖ < 1 → A + D * z ≠ 0
+but is expected to have type
+  ∀ (z : ℂ), ‖z‖ ≤ 1 → A + D * z ≠ 0
+controls/LeeYangPlant.lean:28:55: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (x y : ℂ), ‖x‖ < 1 → ‖y‖ < 1 → A + B * x + C * y + D * (x * y) ≠ 0
+but is expected to have type
+  ∀ (x y : ℂ), ‖x‖ < 1 → ‖y‖ < 1 → B + ?m.62 * x + ?m.63 * y + C * (x * y) ≠ 0
+in the application
+  asano_contract h
+controls/LeeYangPlant.lean:31:68: error: Type mismatch
+  edge_ne_zero ha
+has type
+  ∀ (s t : ℂ), ‖s‖ < 1 → ‖t‖ < 1 → 1 + a * s + (starRingEnd ℂ) a * t + s * t ≠ 0
+but is expected to have type
+  ∀ (s t : ℂ), ‖s‖ < 1 → ‖t‖ < 1 → 1 + a * s + a * t + s * t ≠ 0
+controls/LeeYangPlant.lean:35:56: error: Application type mismatch: The argument
+  hJ
+has type
+  ∀ (i j : ι), J i j ≤ 0
+but is expected to have type
+  ∀ (i j : ι), 0 ≤ J i j
+in the application
+  @lee_yang_ising ι ?m.65 ?m.66 J hJs hJ
+controls/LeeYangPlant.lean:38:83: error: Type mismatch
+  lyPoly_reflect a hsym z hz
+has type
+  lyPoly a z = (∏ i, z i) * (starRingEnd ℂ) (lyPoly a fun i => ((starRingEnd ℂ) (z i))⁻¹)
+but is expected to have type
+  lyPoly a z = (∏ i, z i) * lyPoly a fun i => (z i)⁻¹

@@ -1,0 +1,13 @@
+sha256 ae36b9d4d9662a00cbc4b3c6a903bf89d8f8f37d360c4e57dd1bd75cd82bea32  ConnesCvS/Basic.lean
+sha256 c897ece9fbb216475198c3fc6c917b45a497bc0e1b62f00f5a347eac8a590127  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['noCvSTheorem', 'noGroundState', 'noNonzeroConstant', 'noRealZeros', 'noRescaleNonzero', 'noScaleNonzero']; red=['noCvSTheorem', 'noGroundState', 'noNonzeroConstant', 'noRealZeros', 'noRescaleNonzero', 'noScaleNonzero']; error lines=[17, 24, 32, 41, 50, 54]; stray=[]
+controls/StatementPlant.lean:17:47: error: Tactic `assumption` failed
+controls/StatementPlant.lean:24:53: error: Tactic `assumption` failed
+controls/StatementPlant.lean:32:62: error: Tactic `assumption` failed
+controls/StatementPlant.lean:41:70: error: Tactic `assumption` failed
+controls/StatementPlant.lean:50:73: error: Tactic `assumption` failed
+controls/StatementPlant.lean:54:55: error: Tactic `assumption` failed
+STATEMENT PLANT: RED AS PLANTED (6 of 6)
+sha256 46b261adf371cdd49d25845bae323cbd03180bdb2a3c8602ace154f3c174e8a4  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

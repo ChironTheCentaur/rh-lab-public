@@ -1,0 +1,92 @@
+controls/PiLiSqrtPlant.lean:7:141: error: Application type mismatch: The argument
+  K
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  RiemannHypothesis
+of sort `Prop` in the application
+  frequently_Li_add_sqrt_lt_primeCounting_of_RH K
+controls/PiLiSqrtPlant.lean:9:95: error: Type mismatch
+  (primeCounting_sub_Li_sqrt_omega_pm K).left
+has type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n + K * √↑n / Real.log ↑n < ↑n.primeCounting
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, Li ↑n + K * √↑n / Real.log ↑n < ↑n.primeCounting
+controls/PiLiSqrtPlant.lean:11:233: error: Type mismatch
+  re_Khat_mul_ge hT hδ hδ1 hδT hγ
+has type
+  γ ^ 2 / (Real.pi * T) - Real.exp (1 / 2) / 2 ≤ (Khat δ γ * cexp (I * ↑γ * ↑(1 / (2 * T))) * (1 / 2 - I * ↑γ)).re
+but is expected to have type
+  γ ^ 2 / (Real.pi * T) - Real.exp (1 / 2) / 2 ≤ (Khat δ γ * cexp (I * ↑γ * ↑(-(1 / (2 * T)))) * (1 / 2 - I * ↑γ)).re
+controls/PiLiSqrtPlant.lean:13:338: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + K * √↑n / Real.log ↑n
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, Li ↑n - K * √↑n / Real.log ↑n ≤ ↑n.primeCounting
+in the application
+  prime_side_ge_sqrt hK hπ
+controls/PiLiSqrtPlant.lean:15:302: error: Type mismatch
+  prime_side_le_sqrt ?m.82
+has type
+  (∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + ?m.81 * √↑n / Real.log ↑n) →
+    ∃ C₀ V₀,
+      2 ≤ V₀ ∧
+        ∀ (δ v : ℝ),
+          0 < δ →
+            δ ≤ 1 →
+              V₀ ≤ v →
+                cv v *
+                    (∑ k ∈ Finset.Icc 0 ⌊Real.exp (v + 1)⌋₊, ArithmeticFunction.vonMangoldt k * φ δ v (Real.log ↑k) -
+                      ∫ (u : ℝ), Real.exp u * φ δ v u) ≤
+                  C₀
+but is expected to have type
+  ∃ C₀ V₀,
+    2 ≤ V₀ ∧
+      ∀ (δ v : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            V₀ ≤ v →
+              cv v *
+                  (∑ k ∈ Finset.Icc 0 ⌊Real.exp (v + 1)⌋₊, ArithmeticFunction.vonMangoldt k * φ δ v (Real.log ↑k) -
+                    ∫ (u : ℝ), Real.exp u * φ δ v u) ≤
+                C₀
+controls/PiLiSqrtPlant.lean:15:321: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + K * √↑n / Real.log ↑n
+but is expected to have type
+  0 ≤ ?m.81
+in the application
+  prime_side_le_sqrt hπ
+controls/PiLiSqrtPlant.lean:17:94: error: Type mismatch
+  (psi_sub_sqrt_omega_pm K).left
+has type
+  ∃ᶠ (n : ℕ) in atTop, ↑n + K * √↑n < Chebyshev.psi ↑n
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, ↑n + K * √↑n * Real.log ↑n < Chebyshev.psi ↑n
+controls/PiLiSqrtPlant.lean:19:245: error: Application type mismatch: The argument
+  ht₀
+has type
+  2 ≤ t₀
+but is expected to have type
+  21 ≤ t₀
+in the application
+  integral_le_of_le hK ht₀
+controls/PiLiSqrtPlant.lean:21:310: error: Application type mismatch: The argument
+  hPr
+has type
+  ∃ C₀ V₀,
+    2 ≤ V₀ ∧
+      ∀ (δ v : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            V₀ ≤ v →
+              -C₀ ≤
+                cv v *
+                  (∑ k ∈ Finset.Icc 0 ⌊Real.exp (v + 1)⌋₊, ArithmeticFunction.vonMangoldt k * φ δ v (Real.log ↑k) -
+                    ∫ (u : ℝ), Real.exp u * φ δ v u)
+but is expected to have type
+  RiemannHypothesis
+in the application
+  eventually_re_Zf_le_of_prime hPr

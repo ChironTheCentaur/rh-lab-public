@@ -1,0 +1,51 @@
+controls/ThetaPiNamedPlant.lean:6:35: error: unsolved goals
+⊢ 173098598405 = 173098598404
+controls/ThetaPiNamedPlant.lean:10:6: error: unsolved goals
+H : OAIQuasiRH
+hlow : NoLowZeros
+⊢ False
+controls/ThetaPiNamedPlant.lean:10:68: error: Type mismatch
+  theta_explicit_sharp_oai (fun {s} => H) hlow
+has type
+  ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ Ctheta * (t ^ (7 / 8) * Real.log t ^ 2)
+but is expected to have type
+  ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ Ctheta / 2 * (t ^ (7 / 8) * Real.log t ^ 2)
+controls/ThetaPiNamedPlant.lean:14:79: error: Type mismatch
+  theta_le_of h12 hA hψ
+has type
+  ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ (A + 1) * (t ^ b * Real.log t ^ 2)
+but is expected to have type
+  ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ A * (t ^ b * Real.log t ^ 2)
+controls/ThetaPiNamedPlant.lean:16:32: error: unsolved goals
+⊢ 3 * Ctheta = 2 * Ctheta
+controls/ThetaPiNamedPlant.lean:21:6: error: unsolved goals
+H : OAIQuasiRH
+hlow : NoLowZeros
+⊢ False
+controls/ThetaPiNamedPlant.lean:21:67: error: Type mismatch
+  primeCounting_explicit_sharp_oai (fun {s} => H) hlow
+has type
+  ∀ (x : ℝ), 2 ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ Kpi78 * (x ^ (7 / 8) * Real.log x)
+but is expected to have type
+  ∀ (x : ℝ), 2 ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ Kpi78 / 2 * (x ^ (7 / 8) * Real.log x)
+controls/ThetaPiNamedPlant.lean:26:81: error: unsolved goals
+hRH : RiemannHypothesis
+hlow : NoLowZeros
+⊢ False
+controls/ThetaPiNamedPlant.lean:28:33: error: unsolved goals
+⊢ 865492992026 = 865492992025
+controls/ThetaPiNamedPlant.lean:32:6: error: unsolved goals
+H : OAIQuasiRH
+hlow : NoLowZeros
+⊢ False
+controls/ThetaPiNamedPlant.lean:36:31: error: unsolved goals
+b : ℝ
+hb : ZeroFreeRight (9 / 10)
+hlow : NoLowZeros
+⊢ False
+controls/ThetaPiNamedPlant.lean:39:77: error: Type mismatch
+  theta_explicit_sharp_oai fun {s} => H
+has type
+  NoLowZeros → ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ Ctheta * (t ^ (7 / 8) * Real.log t ^ 2)
+but is expected to have type
+  ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ Ctheta * (t ^ (7 / 8) * Real.log t ^ 2)

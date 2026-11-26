@@ -1,0 +1,77 @@
+controls/SharpLittlewoodPlant.lean:7:202: error: Application type mismatch: The argument
+  hc
+has type
+  c < 1 / (2 * Real.pi * ↑(max A 2) ^ 2)
+but is expected to have type
+  c < 1 / (4 * Real.pi * ↑(max A 2) ^ 2)
+in the application
+  psi_gt_rate_sq_sharp hE hc0 hc
+controls/SharpLittlewoodPlant.lean:9:190: error: Application type mismatch: The argument
+  hc
+has type
+  c < 1 / (4 * Real.pi * ↑A ^ 2)
+but is expected to have type
+  c < 1 / (4 * Real.pi * ↑(max A 2) ^ 2)
+in the application
+  psi_gt_rate_sq_sharp hE hc0 hc
+controls/SharpLittlewoodPlant.lean:11:170: error: Application type mismatch: The argument
+  hc
+has type
+  c < 1 / (2 * Real.pi)
+but is expected to have type
+  c < 1 / (16 * Real.pi)
+in the application
+  psi_gt_rate_sq_sharp_of_ELI hE hc0 hc
+controls/SharpLittlewoodPlant.lean:13:319: error: Type mismatch
+  LeanClassics.SharpWeight.sum_le_two_mul_of_forall_ge hμ hs hr hL one_pos le_rfl ?m.101 hpt
+has type
+  ∑ i, r i ≤ 2 * (1 + 1) * L
+but is expected to have type
+  ∑ i, r i ≤ 2 * L
+controls/SharpLittlewoodPlant.lean:13:399: error: Application type mismatch: The argument
+  hX
+has type
+  16 * 2 ^ Fintype.card ι / μ ≤ X
+but is expected to have type
+  16 * 2 ^ Fintype.card ι / (1 * μ) ≤ X
+in the application
+  LeanClassics.SharpWeight.sum_le_two_mul_of_forall_ge hμ hs hr hL one_pos le_rfl hX
+controls/SharpLittlewoodPlant.lean:15:237: error: Type mismatch
+  LeanClassics.SharpTransfer.theta_le_rate_transfer_sharp hκ0 hκm one_pos hθ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ LeanClassics.PiLiOmegaPM.Li ↑n + ((1 + 1) * κ ↑n + 1) * √↑n / Real.log ↑n
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ LeanClassics.PiLiOmegaPM.Li ↑n + (κ ↑n + 1) * √↑n / Real.log ↑n
+controls/SharpLittlewoodPlant.lean:17:172: error: Application type mismatch: The argument
+  hγ1
+has type
+  1 ≤ γ
+but is expected to have type
+  1 / η ≤ γ
+in the application
+  LeanClassics.SharpPair.norm_aa_ge_sharp hη hη1 hγ1
+controls/SharpLittlewoodPlant.lean:19:721: error: Tactic `assumption` failed
+
+hRH : RiemannHypothesis
+A : ℕ
+CE : ℝ
+hCE : 0 < CE
+hfreq :
+  ∃ᶠ (T : ℝ) in atTop,
+    ∀ (G : Finset ℝ),
+      (∀ g ∈ G, IsOrd T g) →
+        ∀ (ℓ : ↥G → ℤ),
+          ℓ ≠ 0 → (∃ k, |ℓ k| ≤ 2 ∧ ∀ (i : ↥G), i ≠ k → |ℓ i| ≤ 1) → CE * Real.exp (-T ^ A) ≤ |∑ i, ↑(ℓ i) * ↑i|
+κ : ℝ → ℝ
+hκ0 : ∀ (x : ℝ), 0 ≤ κ x
+hκm : Monotone κ
+hπ : ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ LeanClassics.PiLiOmegaPM.Li ↑n + κ ↑n * √↑n / Real.log ↑n
+η : ℝ
+hη : 0 < η
+hsmall :
+  ∀ (M c : ℝ),
+    0 < c →
+      ∀ᶠ (T : ℝ) in atTop,
+        M + 2 * (1 + η) ^ 3 * κ (Real.exp (Real.exp (c * T ^ max A 2))) <
+          2 * (1 - 4 * η) * (Real.log (η * T) - Real.log (2 * Real.pi)) ^ 2 / (4 * Real.pi)
+⊢ η ≤ 1 / 4

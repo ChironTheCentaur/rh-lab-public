@@ -1,0 +1,4 @@
+PlantedSorry.lean:3:8: warning: declaration uses `sorry`
+'planted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+AUDIT FAIL: non-standard axioms:
+'planted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

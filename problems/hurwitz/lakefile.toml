@@ -1,0 +1,18 @@
+name = "Hurwitz"
+version = "0.1.0"
+defaultTargets = ["Hurwitz"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib only, at tag v4.35.0 = 56a00585 (PNT+'s pin used by jensen_polya). Moved 2026-11-04 from
+# v4.33.0-rc2 by labkit.pinbump with ref pin_v4_35/, which already built these sources there; see README.md.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Hurwitz"

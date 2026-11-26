@@ -1,0 +1,22 @@
+controls/PartialLiCellsPlant.lean:7:198: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hQ : ∀ (ρ : StripZero), (↑ρ).re ≤ 7 / 8
+⊢ False
+controls/PartialLiCellsPlant.lean:9:222: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hQ : ∀ (ρ : StripZero), (↑ρ).re ≤ 874957019420098947 / 10 ^ 18
+⊢ False
+controls/PartialLiCellsPlant.lean:11:177: error: Application type mismatch: The argument
+  hQ
+has type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 7 / 8
+but is expected to have type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 874957019420098947 / 10 ^ 18
+in the application
+  @liCoeff_pos_of_RH_3e12_Liu hRH hQ
+controls/PartialLiCellsPlant.lean:13:62: error: unsolved goals
+⊢ False
+controls/PartialLiCellsPlant.lean:15:86: error: unsolved goals
+⊢ False
+controls/PartialLiCellsPlant.lean:17:329: error: unsolved goals
+⊢ False

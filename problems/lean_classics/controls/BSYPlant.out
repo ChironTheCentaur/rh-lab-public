@@ -1,0 +1,42 @@
+controls/BSYPlant.lean:8:2: error: Type mismatch
+  riemannHypothesis_iff_bsy
+has type
+  RiemannHypothesis ↔ ∫ (t : ℝ), Real.log ‖riemannZeta (1 / 2 + ↑t * I)‖ / (1 / 4 + t ^ 2) = 0
+but is expected to have type
+  RiemannHypothesis ↔ ∫ (t : ℝ), Real.log ‖riemannZeta (1 / 2 + ↑t * I)‖ / (1 + t ^ 2) = 0
+controls/BSYPlant.lean:11:2: error: Type mismatch
+  riemannHypothesis_iff_bsy
+has type
+  RiemannHypothesis ↔ ∫ (t : ℝ), Real.log ‖riemannZeta (1 / 2 + ↑t * I)‖ / (1 / 4 + t ^ 2) = 0
+but is expected to have type
+  RiemannHypothesis ↔ ∫ (t : ℝ), Real.log ‖riemannZeta (1 / 4 + ↑t * I)‖ / (1 / 4 + t ^ 2) = 0
+controls/BSYPlant.lean:15:2: error: Type mismatch
+  sum_le_bsy S hS
+has type
+  ∑ ρ ∈ S, Real.log (‖ρ‖ / ‖ρ - 1‖) ≤ (2 * Real.pi)⁻¹ * ∫ (t : ℝ), bsyIntegrand t
+but is expected to have type
+  ∑ ρ ∈ S, Real.log (‖ρ - 1‖ / ‖ρ‖) ≤ (2 * Real.pi)⁻¹ * ∫ (t : ℝ), bsyIntegrand t
+controls/BSYPlant.lean:19:2: error: Type mismatch
+  riemannHypothesis_iff_circleAverage_eq_zero
+has type
+  RiemannHypothesis ↔ ∀ (r : ℝ), 0 < r → r < 1 → Real.circleAverage (fun z => Real.log ‖g z‖) 0 r = 0
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (r : ℝ), 0 < r → r ≤ 1 → Real.circleAverage (fun z => Real.log ‖g z‖) 0 r = 0
+controls/BSYPlant.lean:21:37: error: Type mismatch
+  bsy_eq_zero_of_riemannHypothesis
+has type
+  RiemannHypothesis → ∫ (t : ℝ), bsyIntegrand t = 0
+but is expected to have type
+  ∫ (t : ℝ), bsyIntegrand t = 0
+controls/BSYPlant.lean:23:39: error: Type mismatch
+  rfl
+has type
+  ?m.11 = ?m.11
+but is expected to have type
+  toS z = (1 + z)⁻¹
+controls/BSYPlant.lean:29:2: error: Type mismatch
+  log_norm_zeta_ge hRH ht h1 h2
+has type
+  Real.log ‖riemannZeta (1 / 2 + ↑t * I)‖ - (σ - 1 / 2) * B t ≤ Real.log ‖riemannZeta (↑σ + ↑t * I)‖
+but is expected to have type
+  Real.log ‖riemannZeta (1 / 2 + ↑t * I)‖ + (σ - 1 / 2) * B t ≤ Real.log ‖riemannZeta (↑σ + ↑t * I)‖

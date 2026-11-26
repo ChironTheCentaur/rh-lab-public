@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. To cite a single theorem, also give its Lean name and the commit hash."
+title: "rh-lab: machine-checked results around the Riemann hypothesis"
+type: software
+authors:
+  - given-names: "Sky"
+    alias: "ChironTheCentaur"
+version: "0.1.0"
+license: Apache-2.0
+date-released: "2026-11-26"
+repository-code: "https://github.com/ChironTheCentaur/rh-lab-public"
+keywords:
+  - Riemann hypothesis
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - analytic number theory
+abstract: >-
+  Lean 4 / Mathlib proofs of classical results of analytic number theory around the Riemann hypothesis,
+  each checked by the Lean kernel with only the standard axioms. Unconditional: RH iff Lambda <= 0 and
+  Newman's conjecture Lambda >= 0 for the de Bruijn-Newman constant, Littlewood's 1914 oscillation theorem
+  for pi(x) - Li(x) and theta(x) - x with his rate, Mills' theorem. Conditional on RH: S(T), zero gaps,
+  squarefree error term, Nyman-Beurling exponent, Volchkov, Weil and Connes positivity. Builds on Mathlib,
+  zeta-23-lean, PrimeNumberTheoremAnd, LeanCert and Sidon. Written with AI assistance (Claude, by
+  Anthropic); see README.

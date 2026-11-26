@@ -1,0 +1,47 @@
+controls/SchoenfeldPlant.lean:7:204: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (x : ℝ), 2657 ≤ x → |↑⌊x⌋₊.primeCounting - ((∫ (t : ℝ) in 2..x, 1 / Real.log t) + c)| ≤ √x / (8 * Real.pi)
+but is expected to have type
+  ∀ (x : ℝ),
+    2657 ≤ x → |↑⌊x⌋₊.primeCounting - ((∫ (t : ℝ) in 2..x, 1 / Real.log t) + c)| ≤ √x * Real.log x / (8 * Real.pi)
+in the application
+  riemannHypothesis_of_schoenfeld c h
+controls/SchoenfeldPlant.lean:9:203: error: Application type mismatch: The argument
+  hRH
+has type
+  RiemannHypothesis
+but is expected to have type
+  ∀ (x : ℝ),
+    2657 ≤ x → |↑⌊x⌋₊.primeCounting - ((∫ (t : ℝ) in 2..x, 1 / Real.log t) + 0)| ≤ √x * Real.log x / (8 * Real.pi)
+in the application
+  riemannHypothesis_of_schoenfeld 0 hRH
+controls/SchoenfeldPlant.lean:11:144: error: Type mismatch
+  riemannHypothesis_iff_exists_primeCounting_bound
+has type
+  RiemannHypothesis ↔
+    ∃ K, ∀ (x : ℝ), 2 ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ K * (√x * Real.log x)
+but is expected to have type
+  RiemannHypothesis ↔ ∃ K, ∀ (x : ℝ), 2 ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ K * √x
+controls/SchoenfeldPlant.lean:13:159: error: Type mismatch
+  riemannHypothesis_iff_exists_primeCounting_bound
+has type
+  RiemannHypothesis ↔
+    ∃ K, ∀ (x : ℝ), 2 ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ K * (√x * Real.log x)
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (K x : ℝ), 2 ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ K * (√x * Real.log x)
+controls/SchoenfeldPlant.lean:15:83: error: Application type mismatch: The argument
+  hx
+has type
+  1 ≤ x
+but is expected to have type
+  3 ≤ x
+in the application
+  one_le_sqrt_mul_log hx
+controls/SchoenfeldPlant.lean:17:276: error: Type mismatch
+  riemannHypothesis_of_primeCounting_bound c K x₀ h
+has type
+  RiemannHypothesis
+but is expected to have type
+  ∀ (x : ℝ), x₀ ≤ x → |↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t| ≤ K * (√x * Real.log x)

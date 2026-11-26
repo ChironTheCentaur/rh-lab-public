@@ -1,0 +1,19 @@
+name = "SpeiserLM"
+version = "0.1.0"
+defaultTargets = ["SpeiserLM"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+# Anthropic's zeta23 library (More than two thirds of zeta zeros are simple and on the critical
+# line), upstream e1a4e6508154ea59f030480661590a9fe3018011 as ported to Mathlib v4.35.0 in
+# problems/zeta23_v435 (lean-batch PASS 8d7975e6, #292). Its Mathlib pin (56a00585, tag v4.35.0)
+# is the one this package inherits. Until 2026-11-05 this required upstream e1a4e650 directly
+# (Mathlib 51e6992e, v4.33.0-rc2).
+[[require]]
+name = "Zeta23"
+path = "../zeta23_v435/zeta23"
+
+[[lean_lib]]
+name = "SpeiserLM"

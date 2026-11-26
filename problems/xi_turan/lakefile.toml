@@ -1,0 +1,23 @@
+name = "XiTuran"
+version = "0.1.0"
+defaultTargets = ["XiTuran"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# PNT+ first, so its Mathlib (v4.35.0) is the one resolved; the same pins as problems/xi_taylor.
+# PNT+ also pins LeanCert (alerad/leancert d3e7f686), whose checked rational intervals are used here.
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+# γ(n) = 64·4ⁿ·n!/(2n)!·∫Φu²ⁿ (`XiTaylor.xiGamma_eq_moment`); brings DeBruijnNewman and JensenPolya.
+[[require]]
+name = "XiTaylor"
+path = "../xi_taylor"
+
+[[lean_lib]]
+name = "XiTuran"

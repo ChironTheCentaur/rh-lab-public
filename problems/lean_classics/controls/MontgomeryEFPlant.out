@@ -1,0 +1,58 @@
+controls/MontgomeryEFPlant.lean:12:31: error: Application type mismatch: The argument
+  hL
+has type
+  a ≤ L
+but is expected to have type
+  a < L
+in the application
+  montgomery_explicit hg ha hs hL
+controls/MontgomeryEFPlant.lean:18:2: error: Type mismatch
+  montgomery_explicit hg ha hs hL t
+has type
+  ‖∑' (ρ : ↑zetaZeroConfig.carrier),
+          ↑(zeroMult ↑ρ) * (cexp (I * (gammaOf ↑ρ - ↑t) * ↑L) * paperFT g (gammaOf ↑ρ - ↑t)) +
+        ∑' (n : ℕ), ↑(Λ n / √↑n) * (g (Real.log ↑n - L) * cexp (-(I * ↑t * ↑(Real.log ↑n))))‖ ≤
+    Ng g * (KG + 2 * Real.exp a * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))
+but is expected to have type
+  ‖∑' (ρ : ↑zetaZeroConfig.carrier),
+          ↑(zeroMult ↑ρ) * (cexp (I * (gammaOf ↑ρ - ↑t) * ↑L) * paperFT g (gammaOf ↑ρ - ↑t)) +
+        ∑' (n : ℕ), ↑(Λ n / √↑n) * (g (Real.log ↑n - L) * cexp (-(I * ↑t * ↑(Real.log ↑n))))‖ ≤
+    Ng g * (2 * Real.exp a * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))
+controls/MontgomeryEFPlant.lean:24:2: error: Type mismatch
+  montgomery_explicit hg ha hs hL t
+has type
+  ‖∑' (ρ : ↑zetaZeroConfig.carrier),
+          ↑(zeroMult ↑ρ) * (cexp (I * (gammaOf ↑ρ - ↑t) * ↑L) * paperFT g (gammaOf ↑ρ - ↑t)) +
+        ∑' (n : ℕ), ↑(Λ n / √↑n) * (g (Real.log ↑n - L) * cexp (-(I * ↑t * ↑(Real.log ↑n))))‖ ≤
+    Ng g * (KG + 2 * Real.exp a * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))
+but is expected to have type
+  ‖∑' (ρ : ↑zetaZeroConfig.carrier),
+          ↑(zeroMult ↑ρ) * (cexp (I * (gammaOf ↑ρ - ↑t) * ↑L) * paperFT g (gammaOf ↑ρ - ↑t)) +
+        ∑' (n : ℕ), ↑(Λ n / √↑n) * (g (Real.log ↑n - L) * cexp (I * ↑t * ↑(Real.log ↑n)))‖ ≤
+    Ng g * (KG + 2 * Real.exp a * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))
+controls/MontgomeryEFPlant.lean:30:2: error: Type mismatch
+  montgomery_explicit hg ha hs hL t
+has type
+  ‖∑' (ρ : ↑zetaZeroConfig.carrier),
+          ↑(zeroMult ↑ρ) * (cexp (I * (gammaOf ↑ρ - ↑t) * ↑L) * paperFT g (gammaOf ↑ρ - ↑t)) +
+        ∑' (n : ℕ), ↑(Λ n / √↑n) * (g (Real.log ↑n - L) * cexp (-(I * ↑t * ↑(Real.log ↑n))))‖ ≤
+    Ng g * (KG + 2 * Real.exp a * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))
+but is expected to have type
+  ‖∑' (ρ : ↑zetaZeroConfig.carrier),
+          ↑(zeroMult ↑ρ) * (cexp (I * (gammaOf ↑ρ - ↑t) * ↑L) * paperFT g (gammaOf ↑ρ - ↑t)) +
+        ∑' (n : ℕ), ↑(Λ n / √↑n) * (g (Real.log ↑n - L) * cexp (-(I * ↑t * ↑(Real.log ↑n))))‖ ≤
+    Ng g * (KG + 2 * Real.exp a * (Real.exp (L / 4) + Real.exp (-(L / 2))) / (1 + t ^ 2))
+controls/MontgomeryEFPlant.lean:37:25: error: Application type mismatch: The argument
+  hg
+has type
+  ContDiff ℝ 2 g
+but is expected to have type
+  RiemannHypothesis
+in the application
+  montgomery_explicit_rh hg
+controls/MontgomeryEFPlant.lean:39:73: error: Type mismatch
+  abs_gammaBracket_sub_log_le r
+has type
+  |EF.gammaBracket r - Real.log (2 + |r|)| ≤ 12
+but is expected to have type
+  |EF.gammaBracket r - Real.log (2 + |r|)| ≤ 1

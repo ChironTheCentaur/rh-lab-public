@@ -1,0 +1,15 @@
+controls/PartialLiWindowPlant.lean:6:153: error: linarith failed to find a contradiction
+a✝ : 2 * π < 3 * π
+⊢ False
+failed
+controls/PartialLiWindowPlant.lean:8:100: error: unsolved goals
+⊢ False
+controls/PartialLiWindowPlant.lean:10:165: error: linarith failed to find a contradiction
+a✝ : 2 * π < 4 * π
+⊢ False
+failed
+controls/PartialLiWindowPlant.lean:12:148: error: unsolved goals
+ρ : ℂ
+h0 : 0 ≤ ρ.re
+h1 : ρ.re ≤ 1
+⊢ False

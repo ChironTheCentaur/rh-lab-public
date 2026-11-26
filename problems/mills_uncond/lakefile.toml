@@ -1,0 +1,15 @@
+name = "mills_uncond"
+version = "0.1.0"
+defaultTargets = ["MillsUncond"]
+
+[leanOptions]
+autoImplicit = false
+
+# TomasOrtega/Sidon (Apache-2.0): unconditional prime in [x - 128 x^(2/3), x]. Its Mathlib is v4.35.0 = 56a00585.
+[[require]]
+name = "Sidon"
+git = "https://github.com/TomasOrtega/Sidon.git"
+rev = "735de6d7c67b81a28b1e07e3f2661dbc17bb89d6"
+
+[[lean_lib]]
+name = "MillsUncond"

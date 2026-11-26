@@ -1,0 +1,23 @@
+name = "XiJensen3"
+version = "0.1.0"
+defaultTargets = ["XiJensen3"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# PNT+ first, so its Mathlib (v4.35.0) is the one resolved; the same pins as problems/xi_taylor
+# and problems/xi_turan.
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+# γ > 0 (`XiTaylor.xiGamma_pos`); brings JensenPolya (`jensenPoly`, `IsHyperbolic`, `xiGamma`).
+[[require]]
+name = "XiTaylor"
+path = "../xi_taylor"
+
+[[lean_lib]]
+name = "XiJensen3"

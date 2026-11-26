@@ -1,0 +1,62 @@
+controls/NymanPlant.lean:11:68: error: unsolved goals
+hRH : RiemannHypothesis
+⊢ False
+controls/NymanPlant.lean:18:26: error: `simp` made no progress
+controls/NymanPlant.lean:24:30: error: Application type mismatch: The argument
+  hs1
+has type
+  s.re ≤ 1
+but is expected to have type
+  s.re < 1
+in the application
+  mellin_nyman c θ hθ hsum hs hs1
+controls/NymanPlant.lean:28:2: error: Type mismatch
+  sum_cN_cpow ν suppν hN hM s
+has type
+  ∑ k, cN ν ?m.55 N k * ↑(θN N k) ^ s = D ν N (1 + ↑?m.55) - D ν N (s + ↑?m.55)
+but is expected to have type
+  ∑ k, cN ν ε N k * ↑(θN N k) ^ s = D ν N (s + ↑ε) - D ν N (1 + ↑ε)
+controls/NymanPlant.lean:33:2: error: Type mismatch
+  hK
+has type
+  ∀ (t ε : ℝ),
+    0 < ε →
+      ε ≤ 1 / 4 →
+        ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ ‖riemannZeta (↑(1 / 2 + ε) + ↑t * I)‖ * rexp (K * ε * Real.log (|t| + 3))
+but is expected to have type
+  ∀ (t ε : ℝ), 0 < ε → ε ≤ 1 / 4 → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ ‖riemannZeta (↑(1 / 2 + ε) + ↑t * I)‖
+controls/NymanPlant.lean:38:2: error: Type mismatch
+  Plancherel.integral_norm_sq_mellin hg hB
+has type
+  ∫ (x : ℝ) in Ioc 0 1, ‖g x‖ ^ 2 = ∫ (ξ : ℝ), ‖∫ (x : ℝ) in Ioc 0 1, g x * ↑x ^ (Plancherel.sLine ξ - 1)‖ ^ 2
+but is expected to have type
+  ∫ (x : ℝ) in Ioc 0 1, ‖g x‖ ^ 2 = ∫ (ξ : ℝ), ‖∫ (x : ℝ) in Ioc 0 1, g x * ↑x ^ (1 / 2 + ↑ξ * I - 1)‖ ^ 2
+controls/NymanPlant.lean:46:2: error: Type mismatch
+  Smooth.smoothed_inv_zeta hRH diffν νpos suppν mass_one hκ hκ1 hε hε4
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (N : ℝ),
+        1 ≤ N →
+          ∀ (τ : ℝ),
+            ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-Smooth.wε ε τ) * ↑(Smooth1 ν κ (↑n / N)) - (riemannZeta (Smooth.wε ε τ))⁻¹‖ ≤
+              C * N ^ (-(ε / 2)) * (1 + |τ|) ^ (1 / 8)
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (N : ℝ),
+        1 ≤ N →
+          ∀ (τ : ℝ),
+            ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-Smooth.wε ε τ) * ↑(Smooth1 ν κ (↑n / N)) - (riemannZeta (Smooth.wε ε τ))⁻¹‖ ≤
+              C * N ^ (-ε) * (1 + |τ|) ^ (1 / 8)
+controls/NymanPlant.lean:54:65: error: unsolved goals
+hRH : RiemannHypothesis
+ν : ℝ → ℝ
+diffν : ContDiff ℝ 1 ν
+νpos : ∀ x > 0, 0 ≤ ν x
+suppν : Function.support ν ⊆ Icc (1 / 2) 2
+mass_one : ∫ (x : ℝ) in Ioi 0, ν x / x = 1
+κ : ℝ
+hκ : 0 < κ
+hκ1 : κ < 1
+⊢ False

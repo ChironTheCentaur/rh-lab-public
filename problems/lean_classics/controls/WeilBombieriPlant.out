@@ -1,0 +1,48 @@
+controls/WeilBombieriPlant.lean:10:2: error: Type mismatch
+  riemannHypothesis_iff_bombieri
+has type
+  RiemannHypothesis ↔ ∀ (g : ℝ → ℂ), ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Set.Ioi 0 → 0 ≤ bombieriSum g
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (g : ℝ → ℂ), ContDiff ℝ ∞ g → HasCompactSupport g → 0 ≤ bombieriSum g
+controls/WeilBombieriPlant.lean:13:25: error: Type mismatch
+  riemannHypothesis_iff_bombieri
+has type
+  RiemannHypothesis ↔ ∀ (g : ℝ → ℂ), ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Set.Ioi 0 → 0 ≤ bombieriSum g
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (g : ℝ → ℂ), ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ Set.Ioi 0 → 0 < bombieriSum g
+controls/WeilBombieriPlant.lean:15:92: error: Type mismatch
+  mellin_eq_paperFT g s
+has type
+  mellin g s = paperFT (toAdd g) (gammaOf s)
+but is expected to have type
+  mellin g s = paperFT (fun u => g (Real.exp u)) (gammaOf s)
+controls/WeilBombieriPlant.lean:17:87: error: Type mismatch
+  mellin_liTest n hs
+has type
+  mellin (liTest n) s = 1 - (1 - 1 / s) ^ n
+but is expected to have type
+  mellin (liTest n) s = 1 - (1 + 1 / s) ^ n
+controls/WeilBombieriPlant.lean:19:78: error: Type mismatch
+  bombieriSum_liTest n
+has type
+  bombieriSum (liTest n) = 2 * ↑(LeanClassics.Li.liCoeff n)
+but is expected to have type
+  bombieriSum (liTest n) = ↑(LeanClassics.Li.liCoeff n)
+controls/WeilBombieriPlant.lean:22:99: error: Type mismatch
+  integral_pow_mul_cexp k hs
+has type
+  ∫ (t : ℝ) in Set.Ioi 0, ↑t ^ k * cexp (-s * ↑t) = ↑k.factorial / s ^ (k + 1)
+but is expected to have type
+  ∫ (t : ℝ) in Set.Ioi 0, ↑t ^ k * cexp (-s * ↑t) = ↑(k + 1).factorial / s ^ (k + 1)
+controls/WeilBombieriPlant.lean:24:69: error: Type mismatch
+  riemannHypothesis_iff_bombieriSum_liTest_nonneg
+has type
+  RiemannHypothesis ↔ ∀ (n : ℕ), 1 ≤ n → 0 ≤ bombieriSum (liTest n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (n : ℕ), 0 < bombieriSum (liTest n)
+controls/WeilBombieriPlant.lean:26:71: error: Type mismatch
+  mellin_liTest n
+has type
+  0 < re ?m.27 → mellin (liTest n) ?m.27 = 1 - (1 - 1 / ?m.27) ^ n
+but is expected to have type
+  mellin (liTest n) s = 1 - (1 - 1 / s) ^ n

@@ -1,0 +1,106 @@
+controls/AlonBoppanaPlant.lean:10:96: error: Type mismatch
+  nilli_bound hq hreg hL
+has type
+  (2 * √↑q - (2 * √↑q - 1) / (↑k + 1)) * ∑ x, nilli L q k x ^ 2 ≤
+    nilli L q k ⬝ᵥ SimpleGraph.adjMatrix ℝ G *ᵥ nilli L q k
+but is expected to have type
+  2 * √↑q * ∑ x, nilli L q k x ^ 2 ≤ nilli L q k ⬝ᵥ SimpleGraph.adjMatrix ℝ G *ᵥ nilli L q k
+controls/AlonBoppanaPlant.lean:13:132: error: Type mismatch
+  nilli_bound hq hreg hL
+has type
+  (2 * √↑q - (2 * √↑q - 1) / (↑k + 1)) * ∑ x, nilli L q k x ^ 2 ≤
+    nilli L q k ⬝ᵥ SimpleGraph.adjMatrix ℝ G *ᵥ nilli L q k
+but is expected to have type
+  (2 * √↑q - (2 * √↑q - 1) / (↑k + 2)) * ∑ x, nilli L q k x ^ 2 ≤
+    nilli L q k ⬝ᵥ SimpleGraph.adjMatrix ℝ G *ᵥ nilli L q k
+controls/AlonBoppanaPlant.lean:16:149: error: Application type mismatch: The argument
+  hL
+has type
+  IsLayering G L k
+but is expected to have type
+  SimpleGraph.IsRegularOfDegree ?m.96 (?m.100 + 1)
+in the application
+  nilli_bound ?m.101 hL
+controls/AlonBoppanaPlant.lean:16:144: error: Application type mismatch: The argument
+  hreg
+has type
+  G.IsRegularOfDegree (q + 1)
+but is expected to have type
+  1 ≤ ?m.100
+in the application
+  nilli_bound hreg
+controls/AlonBoppanaPlant.lean:19:61: error: Type mismatch
+  card_up_le hreg hL hx
+has type
+  #{y | G.Adj x y ∧ L y = L x + 1} ≤ q
+but is expected to have type
+  #{y | G.Adj x y ∧ L y = L x + 1} ≤ q - 1
+controls/AlonBoppanaPlant.lean:22:72: error: Application type mismatch: The argument
+  hi
+has type
+  i ≤ k
+but is expected to have type
+  i < k
+in the application
+  card_level_succ_le hreg hL hi
+controls/AlonBoppanaPlant.lean:25:98: error: Application type mismatch: The argument
+  hθf
+has type
+  θ * f ⬝ᵥ f ≤ f ⬝ᵥ A *ᵥ f
+but is expected to have type
+  f ⬝ᵥ A *ᵥ g = 0
+in the application
+  two_eigenvalues_ge hA hf hg hfg hθf
+controls/AlonBoppanaPlant.lean:28:107: error: Type mismatch
+  two_eigenvalues_ge hA hf hg hfg hAfg hθf hθg
+has type
+  ∃ i j, i ≠ j ∧ θ ≤ hA.eigenvalues i ∧ θ ≤ hA.eigenvalues j
+but is expected to have type
+  ∃ i j l, i ≠ j ∧ j ≠ l ∧ i ≠ l ∧ θ ≤ hA.eigenvalues i ∧ θ ≤ hA.eigenvalues j ∧ θ ≤ hA.eigenvalues l
+controls/AlonBoppanaPlant.lean:31:245: error: Application type mismatch: The argument
+  hfar
+has type
+  Far G u v u' v' (2 * k + 1)
+but is expected to have type
+  Far G u v u' v' (2 * k + 2)
+in the application
+  alon_boppana_nilli hq hreg huv hu'v' hfar
+controls/AlonBoppanaPlant.lean:34:237: error: Application type mismatch: The argument
+  hV
+has type
+  2 * (q + 2) ^ (2 * k + 1) < Fintype.card V
+but is expected to have type
+  2 * (q + 2) ^ (2 * k + 2) < Fintype.card V
+in the application
+  alon_boppana_of_card hq hreg hV
+controls/AlonBoppanaPlant.lean:37:291: error: Type mismatch
+  alon_boppana hq hε
+has type
+  ∃ N,
+    ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (H : SimpleGraph W) [inst_2 : DecidableRel H.Adj],
+      H.IsRegularOfDegree (q + 1) →
+        N ≤ Fintype.card W → ∃ i j, i ≠ j ∧ 2 * √↑q - ε ≤ ⋯.eigenvalues i ∧ 2 * √↑q - ε ≤ ⋯.eigenvalues j
+but is expected to have type
+  ∃ N,
+    ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (H : SimpleGraph W) [inst_2 : DecidableRel H.Adj],
+      H.IsRegularOfDegree (q + 1) →
+        N ≤ Fintype.card W → ∃ i j, i ≠ j ∧ 2 * √↑q + ε ≤ ⋯.eigenvalues i ∧ 2 * √↑q + ε ≤ ⋯.eigenvalues j
+controls/AlonBoppanaPlant.lean:40:291: error: Type mismatch
+  alon_boppana hq
+has type
+  0 < ?m.76 →
+    ∃ N,
+      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (H : SimpleGraph W) [inst_2 : DecidableRel H.Adj],
+        H.IsRegularOfDegree (q + 1) →
+          N ≤ Fintype.card W → ∃ i j, i ≠ j ∧ 2 * √↑q - ?m.76 ≤ ⋯.eigenvalues i ∧ 2 * √↑q - ?m.76 ≤ ⋯.eigenvalues j
+but is expected to have type
+  ∃ N,
+    ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (H : SimpleGraph W) [inst_2 : DecidableRel H.Adj],
+      H.IsRegularOfDegree (q + 1) →
+        N ≤ Fintype.card W → ∃ i j, i ≠ j ∧ 2 * √↑q - ε ≤ ⋯.eigenvalues i ∧ 2 * √↑q - ε ≤ ⋯.eigenvalues j
+controls/AlonBoppanaPlant.lean:42:76: error: Type mismatch
+  edgeLevel_le_iff
+has type
+  ?m.17 ≤ ?m.16 → (edgeLevel ?m.11 ?m.13 ?m.14 ?m.16 ?m.15 ≤ ?m.17 ↔ Near ?m.11 ?m.13 ?m.14 ?m.15 ?m.17)
+but is expected to have type
+  edgeLevel G u v k x ≤ j ↔ Near G u v x j

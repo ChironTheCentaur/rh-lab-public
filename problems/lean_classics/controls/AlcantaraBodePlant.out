@@ -1,0 +1,35 @@
+controls/AlcantaraBodePlant.lean:8:20: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.25 ≤ ?m.25
+but is expected to have type
+  0 < 0
+in the application
+  continuousAt_A hf le_rfl
+controls/AlcantaraBodePlant.lean:12:29: error: Tactic `assumption` failed
+
+f : ℝ → ℂ
+θ : ℝ
+⊢ IntegrableOn f (Ioc 0 1) volume
+controls/AlcantaraBodePlant.lean:14:59: error: Tactic `assumption` failed
+
+f g : ℝ → ℂ
+⊢ IntegrableOn f (Ioc 0 1) volume
+controls/AlcantaraBodePlant.lean:14:75: error: Tactic `assumption` failed
+
+f g : ℝ → ℂ
+⊢ IntegrableOn g (Ioc 0 1) volume
+controls/AlcantaraBodePlant.lean:17:13: error: Application type mismatch: The argument
+  h
+has type
+  f =ᵐ[volume.restrict (Ioc 0 (1 / 2))] g
+but is expected to have type
+  f =ᵐ[volume.restrict (Ioc 0 1)] g
+in the application
+  A_congr_ae h
+controls/AlcantaraBodePlant.lean:22:2: error: Type mismatch
+  ae_eq_zero_of_riemannHypothesis hRH hf hA
+has type
+  f =ᵐ[volume.restrict (Ioc 0 1)] 0
+but is expected to have type
+  ∀ x ∈ Ioc 0 1, f x = 0

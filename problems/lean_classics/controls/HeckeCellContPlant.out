@@ -1,0 +1,32 @@
+controls/HeckeCellContPlant.lean:7:2: error: Type mismatch
+  mellin_term_eqL χ hℓ s hz
+has type
+  Gamma s * (χ.residue ((Ideal.Quotient.mk χ.modulus) z) * χ.emb ↑z ^ l) / ↑(Real.pi * ‖χ.emb ↑z‖ ^ 2) ^ s =
+    6 * Gamma s * ↑Real.pi ^ (-s) * term χ (s - ↑l / 2) z
+but is expected to have type
+  Gamma s * (χ.residue ((Ideal.Quotient.mk χ.modulus) z) * χ.emb ↑z ^ l) / ↑(Real.pi * ‖χ.emb ↑z‖ ^ 2) ^ s =
+    6 * Gamma s * ↑Real.pi ^ (-s) * term χ (s - ↑l) z
+controls/HeckeCellContPlant.lean:10:2: error: Type mismatch
+  two_emb_omega_add_one φ
+has type
+  ∃ σ, (σ = 1 ∨ σ = -1) ∧ 2 * φ ↑omega + 1 = ↑σ * (I * ↑√3)
+but is expected to have type
+  ∃ σ, (σ = 1 ∨ σ = -1) ∧ 2 * φ ↑omega + 1 = ↑σ * (I * ↑√2)
+controls/HeckeCellContPlant.lean:13:2: error: Type mismatch
+  pairL_k w σ l hl
+has type
+  (pairL w σ l hl).k = 1 + ↑l
+but is expected to have type
+  (pairL w σ l hl).k = ↑l
+controls/HeckeCellContPlant.lean:16:2: error: Type mismatch
+  hasSum_thetaL_O χ hσ hσc l hl hx
+has type
+  HasSum
+    (fun z =>
+      χ.residue ((Ideal.Quotient.mk χ.modulus) z) * χ.emb ↑z ^ l * ↑(Real.exp (-(Real.pi * ‖χ.emb ↑z‖ ^ 2) * x)))
+    ((pairL (gridWeight χ) σ l hl).f x)
+but is expected to have type
+  HasSum
+    (fun z =>
+      χ.residue ((Ideal.Quotient.mk χ.modulus) z) * χ.emb ↑z ^ l * ↑(Real.exp (-(Real.pi * ‖χ.emb ↑z‖ ^ 2) * x)))
+    ((pairL (gridWeight χ) (-σ) l hl).f x)

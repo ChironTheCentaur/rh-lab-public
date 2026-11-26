@@ -1,0 +1,51 @@
+controls/QuasiRHPlant.lean:9:23: error: Type mismatch
+  H
+has type
+  3 / 4 < Complex.re ?m.22 → riemannZeta ?m.22 ≠ 0
+but is expected to have type
+  7 / 8 < s✝.re → riemannZeta s✝ ≠ 0
+the following variables have been introduced by the implicit lambda feature
+  s✝ : ℂ
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+controls/QuasiRHPlant.lean:13:2: error: Type mismatch
+  psi_of_oai fun {s} => H
+has type
+  ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (7 / 8 + ε)
+but is expected to have type
+  ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (13 / 16 + ε)
+controls/QuasiRHPlant.lean:16:2: error: Type mismatch
+  psi_of_oai
+has type
+  OAIQuasiRH → ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (7 / 8 + ε)
+but is expected to have type
+  ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (7 / 8 + ε)
+controls/QuasiRHPlant.lean:18:51: error: Type mismatch
+  zeroAbscissa_le_seven_eighths fun {s} => H
+has type
+  zeroAbscissa ≤ 7 / 8
+but is expected to have type
+  zeroAbscissa ≤ 7 / 9
+controls/QuasiRHPlant.lean:22:2: error: Type mismatch
+  mertens_of_oai fun {s} => H
+has type
+  ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n => ↑n ^ (7 / 8 + ε)
+but is expected to have type
+  ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n => ↑n ^ (7 / 8 - 1 + ε)
+controls/QuasiRHPlant.lean:26:2: error: Type mismatch
+  psi_of_liu H
+has type
+  ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (bLiu + ε)
+but is expected to have type
+  ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (874957019420098946 / 10 ^ 18 + ε)
+controls/QuasiRHPlant.lean:31:2: error: Type mismatch
+  primeCounting_of_oai fun {s} => H
+has type
+  ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ (7 / 8 + ε)
+but is expected to have type
+  ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 0..x, 1 / Real.log t) =O[atTop] fun x => x ^ (7 / 8 + ε)
+controls/QuasiRHPlant.lean:34:24: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

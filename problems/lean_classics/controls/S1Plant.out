@@ -1,0 +1,83 @@
+controls/S1Plant.lean:10:39: error: Type mismatch
+  littlewood_S1.right
+has type
+  (fun T =>
+      ∫ (t : ℝ) in 0..T,
+        ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+              ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+          Real.pi) =O[atTop]
+    Real.log
+but is expected to have type
+  (fun T =>
+      ∫ (t : ℝ) in 0..T,
+        ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+              ∫ (σ : ℝ) in 1..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+          Real.pi) =O[atTop]
+    Real.log
+controls/S1Plant.lean:15:39: error: Type mismatch
+  littlewood_S1.right
+has type
+  (fun T =>
+      ∫ (t : ℝ) in 0..T,
+        ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+              ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+          Real.pi) =O[atTop]
+    Real.log
+but is expected to have type
+  (fun T =>
+      ∫ (t : ℝ) in 0..T,
+        ((∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+              ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+          Real.pi) =O[atTop]
+    Real.log
+controls/S1Plant.lean:20:39: error: Type mismatch
+  littlewood_S1.right
+has type
+  (fun T =>
+      ∫ (t : ℝ) in 0..T,
+        ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+              ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+          Real.pi) =O[atTop]
+    Real.log
+but is expected to have type
+  (fun T =>
+      ∫ (t : ℝ) in 0..T,
+        ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) +
+              ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+          Real.pi) =O[atTop]
+    Real.log
+controls/S1Plant.lean:22:80: error: Type mismatch
+  S1_isBigO
+has type
+  (fun T => ∫ (t : ℝ) in 0..T, S t) =O[atTop] Real.log
+but is expected to have type
+  (fun T => ∫ (t : ℝ) in 0..T, S t) =O[atTop] fun x => 1
+controls/S1Plant.lean:24:72: error: Type mismatch
+  S1_bound
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → |∫ (t : ℝ) in 0..T, S t| ≤ C * Real.log T
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → |∫ (t : ℝ) in 0..T, S t| ≤ C
+controls/S1Plant.lean:26:53: error: Type mismatch
+  intervalIntegrable_S
+has type
+  0 ≤ ?m.8 → IntervalIntegrable S volume 0 ?m.8
+but is expected to have type
+  IntervalIntegrable S volume 0 T
+controls/S1Plant.lean:29:62: error: Type mismatch
+  S_sub_S_eq h1 h12 hg1 hg2
+has type
+  S T₂ - S T₁ = ↑(Ncount T₁ T₂) - ∫ (t : ℝ) in T₁..T₂, mu t
+but is expected to have type
+  S T₂ - S T₁ = ↑(Ncount T₁ T₂) + ∫ (t : ℝ) in T₁..T₂, mu t
+controls/S1Plant.lean:33:92: error: Type mismatch
+  S_eq t
+has type
+  S t =
+    ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+          ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im /
+      Real.pi
+but is expected to have type
+  S t =
+    ((I * ∫ (u : ℝ) in 0..t, deriv riemannZeta (2 + ↑u * I) / riemannZeta (2 + ↑u * I)) -
+        ∫ (σ : ℝ) in 1 / 2..2, deriv riemannZeta (↑σ + ↑t * I) / riemannZeta (↑σ + ↑t * I)).im

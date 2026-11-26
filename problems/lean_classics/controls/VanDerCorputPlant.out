@@ -1,0 +1,36 @@
+controls/VanDerCorputPlant.lean:12:2: error: Type mismatch
+  kusmin_landau f f' m N k lam hlam hlam' hf hmono hk
+has type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ Real.cot (Real.pi * lam / 2)
+but is expected to have type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ Real.cot (Real.pi * lam / 2) / 2
+controls/VanDerCorputPlant.lean:18:45: error(lean.unknownIdentifier): Unknown identifier `hmono`
+controls/VanDerCorputPlant.lean:25:31: error: Application type mismatch: The argument
+  hlam
+has type
+  0 ≤ lam
+but is expected to have type
+  0 < lam
+in the application
+  kusmin_landau f f' m N k lam hlam
+controls/VanDerCorputPlant.lean:32:51: error: Application type mismatch: The argument
+  hk
+has type
+  ∀ t ∈ Set.Icc (↑m) (↑m + ↑N - 1), f' t ≤ ↑k + 1 - lam
+but is expected to have type
+  ∀ t ∈ Set.Icc (↑m) (↑m + ↑N - 1), ↑k + lam ≤ f' t ∧ f' t ≤ ↑k + 1 - lam
+in the application
+  kusmin_landau f f' m N k lam hlam hlam' hf hmono hk
+controls/VanDerCorputPlant.lean:39:2: error: Type mismatch
+  kusmin_landau_inv f f' m N k lam hlam hlam' hf hmono hk
+has type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ 1 / lam
+but is expected to have type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ 1 / (4 * lam)
+controls/VanDerCorputPlant.lean:44:49: error(lean.unknownIdentifier): Unknown identifier `hmono`
+controls/VanDerCorputPlant.lean:47:2: error: Type mismatch
+  sum_e_half_le N
+has type
+  ‖∑ n ∈ range N, e (↑n / 2)‖ ≤ 1
+but is expected to have type
+  ‖∑ n ∈ range N, e (↑n / 2)‖ ≤ 1 / 2

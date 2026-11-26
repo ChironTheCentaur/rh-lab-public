@@ -1,0 +1,38 @@
+controls/XiMonotoneFullPlant.lean:8:2: error: Type mismatch
+  strictMonoOn_norm_xi_one t
+has type
+  StrictMonoOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Ici 1)
+but is expected to have type
+  StrictMonoOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Ici (9 / 10))
+controls/XiMonotoneFullPlant.lean:11:2: error: Type mismatch
+  strictAntiOn_norm_xi_zero t
+has type
+  StrictAntiOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Iic 0)
+but is expected to have type
+  StrictAntiOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Iic (1 / 10))
+controls/XiMonotoneFullPlant.lean:15:2: error: Type mismatch
+  riemannHypothesis_iff_strictAntiOn_norm_xi
+has type
+  RiemannHypothesis ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Iio (1 / 2))
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (t : ℝ), StrictMonoOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Iio (1 / 2))
+controls/XiMonotoneFullPlant.lean:19:27: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (ρ : ℂ), Zeta23.IsNontrivialZero ρ → σ₀ ≤ ρ.re
+but is expected to have type
+  ∀ (ρ : ℂ), Zeta23.IsNontrivialZero ρ → ρ.re ≤ σ₀
+in the application
+  strictMonoOn_norm_xi_Ici h
+controls/XiMonotoneFullPlant.lean:22:2: error: Type mismatch
+  norm_xi_reflect σ t
+has type
+  ‖ξ (↑σ + ↑t * I)‖ = ‖ξ (↑(1 - σ) + ↑t * I)‖
+but is expected to have type
+  ‖ξ (↑σ + ↑t * I)‖ = ‖ξ (↑(-σ) + ↑t * I)‖
+controls/XiMonotoneFullPlant.lean:26:2: error: Type mismatch
+  riemannHypothesis_iff_strictAntiOn_norm_xi_Iic
+has type
+  RiemannHypothesis ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Iic (1 / 2))
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖ξ (↑σ + ↑t * I)‖) (Set.Iic (1 / 4))

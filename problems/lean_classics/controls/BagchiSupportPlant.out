@@ -1,0 +1,44 @@
+controls/BagchiSupportPlant.lean:7:85: error: unsolved goals
+h : EulerDense 0
+⊢ False
+controls/BagchiSupportPlant.lean:9:85: error: unsolved goals
+h : EulerDense (1 / 4)
+⊢ False
+controls/BagchiSupportPlant.lean:11:131: error: unsolved goals
+K : Set ℂ
+hK : IsCompact K
+hKσ : ∀ s ∈ K, 1 / 2 ≤ s.re
+⊢ False
+controls/BagchiSupportPlant.lean:13:117: error: unsolved goals
+θ : ℂ
+hθ : ‖θ‖ = 1
+⊢ False
+controls/BagchiSupportPlant.lean:15:87: error: Type mismatch
+  card_filter_le N P
+has type
+  {q | ↑q ≤ P}.card ≤ P + 1
+but is expected to have type
+  {q | ↑q ≤ P}.card ≤ P
+controls/BagchiSupportPlant.lean:17:643: error: Type mismatch
+  key_pointwise hNk K x s hsK h1 h2 h3 h4 h5 hM1 hη
+has type
+  ‖(DT N K x) ⟨s, hsK⟩ - riemannZeta s‖ ≤ 5 * e
+but is expected to have type
+  ‖(DT N K x) ⟨s, hsK⟩ - riemannZeta s‖ ≤ 4 * e
+controls/BagchiSupportPlant.lean:19:247: error: unsolved goals
+N L : ℕ
+S : Finset (↥(primesLe N) → ℤ)
+hS : ∀ m ∈ S, ∀ (q : ↥(primesLe N)), 0 ≤ m q
+hL : ∀ m ∈ S, L + 1 ≤ nOf m
+⊢ False
+controls/BagchiSupportPlant.lean:21:370: error: unsolved goals
+N : ℕ
+A : ↥(primesLe N) → Prop
+inst✝ : DecidablePred A
+c : ℕ
+hc : (Finset.filter A Finset.univ).card ≤ c
+s : ℂ
+hs : 0 ≤ s.re
+x : UnitAddTorus ↥(primesLe N)
+k : ℕ
+⊢ False

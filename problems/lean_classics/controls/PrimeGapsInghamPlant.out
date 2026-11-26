@@ -1,0 +1,35 @@
+controls/PrimeGapsInghamPlant.lean:7:202: error: Application type mismatch: The argument
+  hθ
+has type
+  2 / 3 ≤ θ
+but is expected to have type
+  2 / 3 < θ
+in the application
+  exists_prime_between_of_zeroFreeRight_density hb hb1 hθ
+controls/PrimeGapsInghamPlant.lean:9:198: error: Application type mismatch: The argument
+  hb1
+has type
+  b ≤ 1
+but is expected to have type
+  b < 1
+in the application
+  @exists_prime_between_of_zeroFreeRight_density b hb hb1
+controls/PrimeGapsInghamPlant.lean:11:153: error: Type mismatch
+  exists_prime_between_of_zeroFreeRight_density hb hb1 hθ
+has type
+  ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + x ^ θ
+but is expected to have type
+  ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + x ^ θ / 2
+controls/PrimeGapsInghamPlant.lean:13:109: error: Application type mismatch: The argument
+  le_refl κ
+has type
+  κ ≤ κ
+but is expected to have type
+  κ < κ
+in the application
+  ev_le hD (le_refl κ)
+controls/PrimeGapsInghamPlant.lean:15:174: error: unsolved goals
+b : ℝ
+hb : ZeroFreeRight b
+hb1 : b < 1
+⊢ False

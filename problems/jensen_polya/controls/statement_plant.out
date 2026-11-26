@@ -1,0 +1,25 @@
+sha256 1ff951de464733f8dd211e49813f2bd530557a474445ff477de1bb2abbea3590  JensenPolya/Basic.lean
+sha256 614298b1f3b96ab7c6f76b7feb41150ea086c7c8bf8db0cd3a7ba6f106751ac2  JensenPolya/Controls.lean
+sha256 0b55831f3990e0f5eb31568ac1e1148fef182aec337d3b75ca65b8f53155098e  JensenPolya/Laguerre.lean
+sha256 b6de29053919a59ace554bce4e81c72f45031d79b35a7d1c66c884984f6af178  JensenPolya/Limit.lean
+sha256 e3312e5bad54ad4fe140d6375c88ace08a740a8badfbeb007dcfc9a283e3b75f  JensenPolya/Xi.lean
+sha256 3be825f1f7f2bf401a738cfba48480dbf63a667376ba80c85fdd6cf34f58632d  JensenPolya/XiConverse.lean
+sha256 b594054c198b0d6712dbbda8c97df61402f232156bce926ad97212b74a615afc  JensenPolya/XiPositivity.lean
+sha256 7566a6f5bcf3c70e6c3122d499c3dd0c1817a4075631655782aabacb657438e4  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['allNonzeroPastN', 'allZerosOnLine', 'converseWithoutRH', 'onePlusXSqHyperbolic', 'realRootedHyperbolic', 'shiftWithoutNonzero', 'signWithoutRH', 'wrongNormalization', 'wrongTuran', 'xiZeroFree', 'zerosPositive']; red=['allNonzeroPastN', 'allZerosOnLine', 'converseWithoutRH', 'onePlusXSqHyperbolic', 'realRootedHyperbolic', 'shiftWithoutNonzero', 'signWithoutRH', 'wrongNormalization', 'wrongTuran', 'xiZeroFree', 'zerosPositive']; error lines=[16, 21, 27, 31, 36, 36, 41, 45, 50, 54, 60, 64]; stray=[]
+controls/StatementPlant.lean:16:2: error: Type mismatch
+controls/StatementPlant.lean:21:55: error: unsolved goals
+controls/StatementPlant.lean:27:2: error: Type mismatch
+controls/StatementPlant.lean:31:27: error: Application type mismatch: The argument
+controls/StatementPlant.lean:36:54: error: Tactic `assumption` failed
+controls/StatementPlant.lean:36:70: error: Tactic `assumption` failed
+controls/StatementPlant.lean:41:41: error: Tactic `assumption` failed
+controls/StatementPlant.lean:45:44: error: Tactic `assumption` failed
+controls/StatementPlant.lean:50:41: error: Tactic `assumption` failed
+controls/StatementPlant.lean:54:41: error: Tactic `assumption` failed
+controls/StatementPlant.lean:60:2: error: Type mismatch
+controls/StatementPlant.lean:64:2: error: Type mismatch
+STATEMENT PLANT: RED AS PLANTED (11 of 11)
+sha256 11c013a27dd81b203758e9e6949c11ebc4ae5b298283f470e9c9259064722738  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

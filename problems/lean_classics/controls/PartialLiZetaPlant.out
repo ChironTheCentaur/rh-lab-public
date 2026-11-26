@@ -1,0 +1,38 @@
+controls/PartialLiZetaPlant.lean:7:217: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hN : ∀ (t : ℝ), Real.exp 1 ≤ t → |zcount t - 2 * Mf t| ≤ 2 * Ef t
+⊢ False
+controls/PartialLiZetaPlant.lean:9:185: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hN : ∀ (t : ℝ), Real.exp 1 ≤ t → |zcount t - 2 * Mf t| ≤ 2 * Ef t
+⊢ False
+controls/PartialLiZetaPlant.lean:11:396: error: linarith failed to find a contradiction
+case h1
+nstar : ℕ
+Y T : ℝ
+hY : Real.exp 1 ≤ Y
+hYn : ↑nstar * Y / (Y ^ 2 - 1 / 4) ≤ Real.pi
+hT : 2 * Real.pi ≤ T
+hN : ∀ (t : ℝ), Real.exp 1 ≤ t → |zcount t - 2 * Mf t| ≤ 2 * Ef t
+hcrit : Real.exp (↑nstar / (2 * T ^ 2)) / 4 * S4two T < 4 / Real.pi ^ 2 * (Y ^ 2 / (1 + Y ^ 2)) * S2two Y
+n : ℕ
+hn1 : 1 ≤ n
+hn : n ≤ nstar
+ρ : StripZero
+x✝ : |(↑ρ).im| ≤ T
+a✝ : (↑ρ).re < 1 / 2
+⊢ False
+failed
+controls/PartialLiZetaPlant.lean:13:320: error: linarith failed to find a contradiction
+n : ℕ
+Y T : ℝ
+hY : Real.exp 1 ≤ Y
+hYn : ↑n * Y / (Y ^ 2 - 1 / 4) ≤ Real.pi
+hT : 2 * Real.pi ≤ T
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ T → (↑ρ).re = 1 / 2
+hN : ∀ (t : ℝ), Real.exp 1 ≤ t → |zcount t - 2 * Mf t| ≤ 2 * Ef t
+a✝ : 2 * liCoeff n < ↑n ^ 2 * (4 / Real.pi ^ 2 * (Y ^ 2 / (1 + Y ^ 2)) * S2two Y)
+⊢ False
+failed
+controls/PartialLiZetaPlant.lean:15:251: error: unsolved goals
+⊢ False

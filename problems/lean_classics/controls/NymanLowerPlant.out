@@ -1,0 +1,154 @@
+controls/NymanLowerPlant.lean:8:320: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+but is expected to have type
+  0 < -ε
+in the application
+  nymanWeighted_lower hH hb₀ hb₁ hρ hρ0 hρ1 hbσ hσ1 hε
+controls/NymanLowerPlant.lean:11:320: error: Application type mismatch: The argument
+  hε
+has type
+  0 ≤ ε
+but is expected to have type
+  0 < ε
+in the application
+  nymanWeighted_lower hH hb₀ hb₁ hρ hρ0 hρ1 hbσ hσ1 hε
+controls/NymanLowerPlant.lean:14:312: error: Application type mismatch: The argument
+  hbσ
+has type
+  b ≤ σ
+but is expected to have type
+  b < σ
+in the application
+  nymanWeighted_lower hH hb₀ hb₁ hρ hρ0 hρ1 hbσ
+controls/NymanLowerPlant.lean:17:270: error: Type mismatch
+  nymanWeighted_lower hH hb₀ hb₁ hρ hρ0 hρ1 hbσ hσ1 hε
+has type
+  ∃ κ,
+    0 < κ ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (c : Fin M → ℂ),
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+              κ * ↑M ^ (-(2 * (σ - ρ.re) + ε)) ≤
+                ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+but is expected to have type
+  ∃ κ,
+    0 < κ ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+              κ * ↑M ^ (-(2 * (σ - ρ.re) + ε)) ≤
+                ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+controls/NymanLowerPlant.lean:20:266: error: Type mismatch
+  nymanWeighted_lower hH hb₀ hb₁ hρ hρ0 hρ1 hbσ hσ1 hε
+has type
+  ∃ κ,
+    0 < κ ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (c : Fin M → ℂ),
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+              κ * ↑M ^ (-(2 * (σ - ρ.re) + ε)) ≤
+                ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+but is expected to have type
+  ∃ κ,
+    0 < κ ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (c : Fin M → ℂ),
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+              κ * ↑M ^ (-(2 * (σ - ρ.re) + ε)) ≤
+                ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ)
+controls/NymanLowerPlant.lean:23:270: error: Type mismatch
+  nymanWeighted_lower hH hb₀ hb₁ hρ hρ0 hρ1 hbσ hσ1 hε
+has type
+  ∃ κ,
+    0 < κ ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (c : Fin M → ℂ),
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+              κ * ↑M ^ (-(2 * (σ - ρ.re) + ε)) ≤
+                ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+but is expected to have type
+  ∃ κ,
+    0 < κ ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (c : Fin M → ℂ),
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 1 →
+              κ * ↑M ^ (-(2 * (σ - ρ.re) + ε)) ≤
+                ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+controls/NymanLowerPlant.lean:26:569: error: Application type mismatch: The argument
+  hη
+has type
+  0 ≤ η
+but is expected to have type
+  0 < η
+in the application
+  nymanWeighted_exponent_exact hH hb₀ hb₁ hsup hbσ hσ1 hη
+controls/NymanLowerPlant.lean:29:512: error: Type mismatch
+  nymanWeighted_exponent_of_RH hRH hσ hσ1 hη
+has type
+  ∃ κ,
+    0 < κ ∧
+      ∃ C,
+        0 ≤ C ∧
+          ∀ (M : ℕ),
+            1 ≤ M →
+              (∃ c,
+                  ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+                    ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                      C * ↑M ^ (-(2 * σ - 1 - η))) ∧
+                ∀ (c : Fin M → ℂ),
+                  ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+                    κ * ↑M ^ (-(2 * σ - 1 + η)) ≤
+                      ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+but is expected to have type
+  ∃ κ,
+    0 < κ ∧
+      ∃ C,
+        0 ≤ C ∧
+          ∀ (M : ℕ),
+            1 ≤ M →
+              (∃ c,
+                  ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+                    ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                      C * ↑M ^ (-(2 * σ - 1 - η))) ∧
+                ∀ (c : Fin M → ℂ),
+                  ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 →
+                    κ * ↑M ^ (-(2 * σ - 1 - η)) ≤
+                      ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1)
+controls/NymanLowerPlant.lean:32:323: error: Type mismatch
+  riemannHypothesis_iff_nyman_rate
+has type
+  RiemannHypothesis ↔
+    ∀ (σ : ℝ),
+      1 / 2 < σ →
+        σ < 1 →
+          ∀ (η : ℝ),
+            0 < η →
+              ∃ C,
+                ∀ (M : ℕ),
+                  1 ≤ M →
+                    ∃ c,
+                      ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+                        ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                          C * ↑M ^ (-(2 * σ - 1) + η)
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (σ : ℝ),
+      1 / 2 < σ →
+        σ < 1 →
+          ∀ (η : ℝ),
+            0 < η →
+              ∃ C,
+                ∀ (M : ℕ),
+                  1 ≤ M →
+                    ∃ c,
+                      ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+                        ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                          C * ↑M ^ (-(2 * σ - 1) - η)

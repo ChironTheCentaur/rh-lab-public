@@ -1,0 +1,58 @@
+controls/MertensExplicitKPlant.lean:7:35: error: linarith failed to find a contradiction
+s : ℂ
+h0 : 1 / 2 ≤ s.re
+ht : 4 ≤ |s.im|
+this : ‖riemannZeta s‖ ≤ 5 * |s.im|
+a✝ : 4 * |s.im| < ‖riemannZeta s‖
+⊢ False
+failed
+controls/MertensExplicitKPlant.lean:10:30: error: linarith failed to find a contradiction
+this : Z (5 / 4) ≤ 13 / 2
+a✝ : 6 < Z (5 / 4)
+⊢ False
+failed
+controls/MertensExplicitKPlant.lean:12:90: error: Tactic `assumption` failed
+
+s : ℂ
+ht : 4 ≤ |s.im|
+⊢ 1 / 2 ≤ s.re
+controls/MertensExplicitKPlant.lean:15:24: error: Application type mismatch: The argument
+  h3
+has type
+  s.re ≤ 3
+but is expected to have type
+  s.re ≤ 2
+in the application
+  norm_zeta_le_strip h0 h3
+controls/MertensExplicitKPlant.lean:21:2: error: Type mismatch
+  inv_bound_explicit hH hb₀ hb₁ hδ0 hδ ht hr0 hr
+has type
+  ‖riemannZeta (↑(2 - r) + ↑t * I)‖⁻¹ ≤
+    3 *
+      Real.exp
+        (4 * Real.log (45 / 2) + (4 * Real.log (45 / 2)) ^ (1 - thetaB b δ) * (6 * Real.log (30 * t) / δ) ^ thetaB b δ)
+but is expected to have type
+  ‖riemannZeta (↑(2 - r) + ↑t * I)‖⁻¹ ≤
+    3 *
+      Real.exp
+        (4 * Real.log (44 / 2) + (4 * Real.log (44 / 2)) ^ (1 - thetaB b δ) * (6 * Real.log (30 * t) / δ) ^ thetaB b δ)
+controls/MertensExplicitKPlant.lean:27:2: error: Type mismatch
+  inv_bound_explicit hH hb₀ hb₁ hδ0 hδ ht hr0 hr
+has type
+  ‖riemannZeta (↑(2 - r) + ↑t * I)‖⁻¹ ≤
+    3 *
+      Real.exp
+        (4 * Real.log (45 / 2) + (4 * Real.log (45 / 2)) ^ (1 - thetaB b δ) * (6 * Real.log (30 * t) / δ) ^ thetaB b δ)
+but is expected to have type
+  ‖riemannZeta (↑(2 - r) + ↑t * I)‖⁻¹ ≤
+    3 *
+      Real.exp
+        (4 * Real.log (45 / 2) + (4 * Real.log (45 / 2)) ^ (1 - thetaB b δ) * (6 * Real.log (29 * t) / δ) ^ thetaB b δ)
+controls/MertensExplicitKPlant.lean:33:46: error: Application type mismatch: The argument
+  hr
+has type
+  r ≤ 2 - b - δ
+but is expected to have type
+  r ≤ 2 - b - 2 * δ
+in the application
+  inv_bound_explicit hH hb₀ hb₁ hδ0 hδ ht hr0 hr

@@ -1,0 +1,201 @@
+controls/BagchiConversePlant.lean:8:89: error: unsolved goals
+h : ZeroFreeRight (1 / 4)
+⊢ False
+controls/BagchiConversePlant.lean:10:59: error: Type mismatch
+  stronglyRecurrent_half_iff_RH
+has type
+  StronglyRecurrent (1 / 2) ↔ RiemannHypothesis
+but is expected to have type
+  StronglyRecurrent (1 / 4) ↔ RiemannHypothesis
+controls/BagchiConversePlant.lean:12:409: error: unsolved goals
+M : ℕ
+hM : 3 ≤ M
+β C : ℝ
+hβ : β < 3 / 4
+hC : 0 ≤ C
+hθ : ∀ (x : ℝ), ↑M ≤ x → |Chebyshev.theta x - x| ≤ C * x ^ β
+z w : ℂ
+hzw : z.re < 3 / 4 ∧ 1 < w.re ∧ z.im < -1 ∧ 1 < w.im
+U : Set ℂ
+hU : IsOpen U
+hrect : [[z.re, w.re]] ×ℂ [[z.im, w.im]] ⊆ U
+h : ℂ → ℂ
+hh : DifferentiableOn ℂ h U
+⊢ False
+controls/BagchiConversePlant.lean:14:90: error: Application type mismatch: The argument
+  hc
+has type
+  ‖c‖ ≤ 2
+but is expected to have type
+  ‖c‖ ≤ 1
+in the application
+  exists_unimod_pair hc
+controls/BagchiConversePlant.lean:16:317: error: Type mismatch
+  norm_round_le hΘ hA hpair f G hG hab
+has type
+  ‖∑ n ∈ Finset.Ico (2 * a) (2 * b), (Θ n - A n) * f n‖ ≤ 2 * (G (2 * a) - G (2 * b))
+but is expected to have type
+  ‖∑ n ∈ Finset.Ico (2 * a) (2 * b), (Θ n - A n) * f n‖ ≤ G (2 * a) - G (2 * b)
+controls/BagchiConversePlant.lean:18:169: error: unsolved goals
+s : ℂ
+hs : s.re = 0
+x y : ℝ
+hx : 0 < x
+hxy : x ≤ y
+⊢ 0 < 0
+controls/BagchiConversePlant.lean:20:124: error: Application type mismatch: The argument
+  convex_univ
+has type
+  Convex ?m.30 univ
+but is expected to have type
+  Convex ℝ {y | y ≠ 0}
+in the application
+  @exists_holo_log {y | y ≠ 0} isOpen_ne convex_univ
+controls/BagchiConversePlant.lean:22:37: error: could not synthesize default value for parameter 'h₂' using tactics
+controls/BagchiConversePlant.lean:22:37: error: Tactic `rfl` failed: The left-hand side
+  [ZeroFreeRight b, LeanClassics.Abscissa.zeroAbscissa ≤ b,
+      ∀ (s : ℂ), b < s.re → LeanClassics.Lagarias.ξ s ≠ 0 → 0 < (logDeriv LeanClassics.Lagarias.ξ s).re,
+      ∀ (t : ℝ), StrictMonoOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Ioi b),
+      ∃ g, DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = (riemannZeta s)⁻¹,
+      ∀ (σ : ℝ), b < σ → 0 < σ → σ < 1 → LeanClassics.Salem.SalemCondition σ,
+      ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(ArithmeticFunction.moebius k)) =O[Filter.atTop] fun n => ↑n ^ (b + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n)) =O[Filter.atTop] fun N => ↑N ^ (b + ε),
+      ∀ ε > 0, (fun n => ↑(LeanClassics.Redheffer.redheffer n).det) =O[Filter.atTop] fun n => ↑n ^ (b + ε),
+      ∃ g,
+        DifferentiableOn ℂ g {s | b < s.re} ∧
+          ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹,
+      ∀ (σ : ℝ),
+        b < σ →
+          ∃ L,
+            Filter.Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n ^ σ) Filter.atTop
+              (nhds L),
+      ∀ (σ : ℝ),
+        b < σ →
+          ∃ L,
+            Filter.Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n ^ σ) Filter.atTop
+              (nhds L),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n) =O[Filter.atTop] fun N =>
+            ↑N ^ (b - 1 + ε),
+      ∀ ε > 0, LeanClassics.Riesz.riesz =O[Filter.atTop] fun x => x ^ (b / 2 + ε),
+      ∀ ε > 0, LeanClassics.BaezDuarte.c =O[Filter.atTop] fun k => ↑k ^ (b / 2 - 1 + ε),
+      ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[Filter.atTop] fun x => x ^ (b / 2 - 1 / 2 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) =O[Filter.atTop] fun N =>
+            ↑N ^ (b - 1 + ε),
+      ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[Filter.atTop] fun x => x ^ (b + ε),
+      ∀ ε > 0, (fun x => Chebyshev.theta x - x) =O[Filter.atTop] fun x => x ^ (b + ε),
+      ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[Filter.atTop] fun x => x ^ (b + ε),
+      ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[Filter.atTop] fun x => x ^ (b + 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N =>
+              ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+                LeanClassics.MertensFirstRH.E) =O[Filter.atTop]
+            fun N => ↑N ^ (b - 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun x =>
+              LeanClassics.MertensSecondRH.P x - Real.log (Real.log x) -
+                LeanClassics.MertensSecondRH.B) =O[Filter.atTop]
+            fun x => x ^ (b - 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun x =>
+              Real.log (LeanClassics.MertensThirdRH.Q x) - Real.log (Real.log x) -
+                Real.eulerMascheroniConstant) =O[Filter.atTop]
+            fun x => x ^ (b - 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun x =>
+              LeanClassics.MertensThirdRH.Q x / (Real.exp Real.eulerMascheroniConstant * Real.log x) -
+                1) =O[Filter.atTop]
+            fun x => x ^ (b - 1 + ε),
+      ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[Filter.atTop] fun N => ↑N ^ (2 * b - 2 + ε),
+      ∀ ε > 0, (fun N => LeanClassics.Farey.D N) =O[Filter.atTop] fun N => ↑N ^ (b + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N => LeanClassics.Amoroso.height (LeanClassics.Amoroso.F N)) =O[Filter.atTop] fun N => ↑N ^ (b + ε),
+      1 / 2 ≤ b ∧ StronglyRecurrent b, 1 / 2 ≤ b ∧ EulerDense b][31 - 1]?
+is not definitionally equal to the right-hand side
+  some ?m.9
+
+b : ℝ
+⊢ [ZeroFreeRight b, LeanClassics.Abscissa.zeroAbscissa ≤ b,
+        ∀ (s : ℂ), b < s.re → LeanClassics.Lagarias.ξ s ≠ 0 → 0 < (logDeriv LeanClassics.Lagarias.ξ s).re,
+        ∀ (t : ℝ), StrictMonoOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Ioi b),
+        ∃ g, DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = (riemannZeta s)⁻¹,
+        ∀ (σ : ℝ), b < σ → 0 < σ → σ < 1 → LeanClassics.Salem.SalemCondition σ,
+        ∀ ε > 0,
+          (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(ArithmeticFunction.moebius k)) =O[Filter.atTop] fun n => ↑n ^ (b + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n)) =O[Filter.atTop] fun N => ↑N ^ (b + ε),
+        ∀ ε > 0, (fun n => ↑(LeanClassics.Redheffer.redheffer n).det) =O[Filter.atTop] fun n => ↑n ^ (b + ε),
+        ∃ g,
+          DifferentiableOn ℂ g {s | b < s.re} ∧
+            ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹,
+        ∀ (σ : ℝ),
+          b < σ →
+            ∃ L,
+              Filter.Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n ^ σ) Filter.atTop
+                (nhds L),
+        ∀ (σ : ℝ),
+          b < σ →
+            ∃ L,
+              Filter.Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n ^ σ) Filter.atTop
+                (nhds L),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n) =O[Filter.atTop] fun N =>
+              ↑N ^ (b - 1 + ε),
+        ∀ ε > 0, LeanClassics.Riesz.riesz =O[Filter.atTop] fun x => x ^ (b / 2 + ε),
+        ∀ ε > 0, LeanClassics.BaezDuarte.c =O[Filter.atTop] fun k => ↑k ^ (b / 2 - 1 + ε),
+        ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[Filter.atTop] fun x => x ^ (b / 2 - 1 / 2 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) =O[Filter.atTop] fun N =>
+              ↑N ^ (b - 1 + ε),
+        ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[Filter.atTop] fun x => x ^ (b + ε),
+        ∀ ε > 0, (fun x => Chebyshev.theta x - x) =O[Filter.atTop] fun x => x ^ (b + ε),
+        ∀ ε > 0,
+          (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[Filter.atTop] fun x => x ^ (b + ε),
+        ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[Filter.atTop] fun x => x ^ (b + 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N =>
+                ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+                  LeanClassics.MertensFirstRH.E) =O[Filter.atTop]
+              fun N => ↑N ^ (b - 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun x =>
+                LeanClassics.MertensSecondRH.P x - Real.log (Real.log x) -
+                  LeanClassics.MertensSecondRH.B) =O[Filter.atTop]
+              fun x => x ^ (b - 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun x =>
+                Real.log (LeanClassics.MertensThirdRH.Q x) - Real.log (Real.log x) -
+                  Real.eulerMascheroniConstant) =O[Filter.atTop]
+              fun x => x ^ (b - 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun x =>
+                LeanClassics.MertensThirdRH.Q x / (Real.exp Real.eulerMascheroniConstant * Real.log x) -
+                  1) =O[Filter.atTop]
+              fun x => x ^ (b - 1 + ε),
+        ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[Filter.atTop] fun N => ↑N ^ (2 * b - 2 + ε),
+        ∀ ε > 0, (fun N => LeanClassics.Farey.D N) =O[Filter.atTop] fun N => ↑N ^ (b + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N => LeanClassics.Amoroso.height (LeanClassics.Amoroso.F N)) =O[Filter.atTop] fun N => ↑N ^ (b + ε),
+        1 / 2 ≤ b ∧ StronglyRecurrent b, 1 / 2 ≤ b ∧ EulerDense b][31 - 1]? =
+    some ?m.9
+controls/BagchiConversePlant.lean:22:26: error: unsolved goals
+b : ℝ
+⊢ True

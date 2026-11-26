@@ -1,0 +1,52 @@
+controls/HeckeBridgePlant.lean:7:216: error: Type mismatch
+  hasSum_LFunction_int χ hs
+has type
+  HasSum
+    (fun z =>
+      (if z = 0 then 0 else elementCoeff χ (coordinateElement z.1 z.2) * ↑(z.1 ^ 2 - z.1 * z.2 + z.2 ^ 2) ^ (-s)) / 6)
+    (LFunction χ s)
+but is expected to have type
+  HasSum
+    (fun z =>
+      (if z = 0 then 0 else elementCoeff χ (coordinateElement z.1 z.2) * ↑(z.1 ^ 2 - z.1 * z.2 + z.2 ^ 2) ^ (-s)) / 3)
+    (LFunction χ s)
+controls/HeckeBridgePlant.lean:9:216: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+controls/HeckeBridgePlant.lean:11:220: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+controls/HeckeBridgePlant.lean:13:243: error: Application type mismatch: The argument
+  hs
+has type
+  1 / 2 < s.re
+but is expected to have type
+  1 < s.re
+in the application
+  hasSum_LFunction_int χ hs
+controls/HeckeBridgePlant.lean:16:176: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+controls/HeckeBridgePlant.lean:18:85: error: Type mismatch
+  differentiableAt_LFunction χ h0
+has type
+  s ≠ 1 → DifferentiableAt ℂ (LFunction χ) s
+but is expected to have type
+  DifferentiableAt ℂ (LFunction χ) s
+controls/HeckeBridgePlant.lean:21:373: error: Type mismatch
+  continuation_ne_zero_of_oai H χ φ hG hD hs
+has type
+  s ≠ 1 → G s ≠ 0
+but is expected to have type
+  G s ≠ 0
+controls/HeckeBridgePlant.lean:23:210: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

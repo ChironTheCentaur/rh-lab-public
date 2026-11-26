@@ -1,0 +1,83 @@
+controls/VolGreenPlant.lean:21:2: error: Type mismatch
+  green_rect hψ hDψ hD2c hx hy hf hborder Z hZ hZsub
+has type
+  ∫ (x : ℝ) in x₀..x₁,
+      ∫ (y : ℝ) in y₀..y₁, Real.log ‖f (↑x + ↑y * I)‖ * (((D2ψ (↑x + ↑y * I)) 1) 1 + ((D2ψ (↑x + ↑y * I)) I) I) =
+    2 * Real.pi * ∑ ρ ∈ Z, ↑(analyticOrderNatAt f ρ) * ψ ρ +
+      flux (fun s => Real.log ‖f s‖) (fun s => (logDeriv f s).re) (fun s => -(logDeriv f s).im) ψ (fun s => (Dψ s) 1)
+        (fun s => (Dψ s) I) x₀ x₁ y₀ y₁
+but is expected to have type
+  ∫ (x : ℝ) in x₀..x₁,
+      ∫ (y : ℝ) in y₀..y₁, Real.log ‖f (↑x + ↑y * I)‖ * (((D2ψ (↑x + ↑y * I)) 1) 1 + ((D2ψ (↑x + ↑y * I)) I) I) =
+    Real.pi * ∑ ρ ∈ Z, ↑(analyticOrderNatAt f ρ) * ψ ρ +
+      flux (fun s => Real.log ‖f s‖) (fun s => (logDeriv f s).re) (fun s => -(logDeriv f s).im) ψ (fun s => (Dψ s) 1)
+        (fun s => (Dψ s) I) x₀ x₁ y₀ y₁
+controls/VolGreenPlant.lean:34:2: error: Type mismatch
+  green_rect hψ hDψ hD2c hx hy hf hborder Z hZ hZsub
+has type
+  ∫ (x : ℝ) in x₀..x₁,
+      ∫ (y : ℝ) in y₀..y₁, Real.log ‖f (↑x + ↑y * I)‖ * (((D2ψ (↑x + ↑y * I)) 1) 1 + ((D2ψ (↑x + ↑y * I)) I) I) =
+    2 * Real.pi * ∑ ρ ∈ Z, ↑(analyticOrderNatAt f ρ) * ψ ρ +
+      flux (fun s => Real.log ‖f s‖) (fun s => (logDeriv f s).re) (fun s => -(logDeriv f s).im) ψ (fun s => (Dψ s) 1)
+        (fun s => (Dψ s) I) x₀ x₁ y₀ y₁
+but is expected to have type
+  ∫ (x : ℝ) in x₀..x₁,
+      ∫ (y : ℝ) in y₀..y₁, Real.log ‖f (↑x + ↑y * I)‖ * (((D2ψ (↑x + ↑y * I)) 1) 1 + ((D2ψ (↑x + ↑y * I)) I) I) =
+    2 * Real.pi * ∑ ρ ∈ Z, ↑(analyticOrderNatAt f ρ) * ψ ρ -
+      flux (fun s => Real.log ‖f s‖) (fun s => (logDeriv f s).re) (fun s => -(logDeriv f s).im) ψ (fun s => (Dψ s) 1)
+        (fun s => (Dψ s) I) x₀ x₁ y₀ y₁
+controls/VolGreenPlant.lean:46:46: error: unsolved goals
+f g : ℂ → ℂ
+ψ : ℂ → ℝ
+Dψ : ℂ → ℂ →L[ℝ] ℝ
+D2ψ : ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℝ
+x₀ x₁ y₀ y₁ : ℝ
+hψ : ∀ (s : ℂ), HasFDerivAt ψ (Dψ s) s
+hDψ : ∀ (s : ℂ), HasFDerivAt Dψ (D2ψ s) s
+hD2c : Continuous D2ψ
+hx : x₀ ≤ x₁
+hy : y₀ ≤ y₁
+hf : AnalyticOnNhd ℂ f ((↑x₀ + ↑y₀ * I).Rectangle (↑x₁ + ↑y₁ * I))
+Z : Finset ℂ
+hZ : ∀ s ∈ (↑x₀ + ↑y₀ * I).Rectangle (↑x₁ + ↑y₁ * I), f s = 0 ↔ s ∈ Z
+hZsub : ↑Z ⊆ (↑x₀ + ↑y₀ * I).Rectangle (↑x₁ + ↑y₁ * I)
+x✝¹ : ℂ
+x✝ : x✝¹ ∈ RectangleBorder (↑x₀ + ↑y₀ * I) (↑x₁ + ↑y₁ * I)
+⊢ ¬f x✝¹ = 0
+controls/VolGreenPlant.lean:57:2: error: Type mismatch
+  flux_re_analytic hx hy hf hg hborder Z hZ hZsub
+has type
+  flux (fun s => Real.log ‖f s‖) (fun s => (logDeriv f s).re) (fun s => -(logDeriv f s).im) (fun s => (g s).re)
+      (fun s => (deriv g s).re) (fun s => -(deriv g s).im) x₀ x₁ y₀ y₁ =
+    -(2 * Real.pi * ∑ ρ ∈ Z, ↑(analyticOrderNatAt f ρ) * (g ρ).re)
+but is expected to have type
+  flux (fun s => Real.log ‖f s‖) (fun s => (logDeriv f s).re) (fun s => -(logDeriv f s).im) (fun s => (g s).re)
+      (fun s => (deriv g s).re) (fun s => -(deriv g s).im) x₀ x₁ y₀ y₁ =
+    2 * Real.pi * ∑ ρ ∈ Z, ↑(analyticOrderNatAt f ρ) * (g ρ).re
+controls/VolGreenPlant.lean:61:2: error: Type mismatch
+  exists_hermite Z a b
+has type
+  ∃ P, ∀ ρ ∈ Z, eval ρ P = a ρ ∧ eval ρ (derivative P) = b ρ
+but is expected to have type
+  ∃ P, ∀ ρ ∈ Z, eval ρ P = a ρ ∧ eval ρ P = b ρ
+controls/VolGreenPlant.lean:64:30: error: Application type mismatch: The argument
+  hr1
+has type
+  r ≤ 2
+but is expected to have type
+  r ≤ 1
+in the application
+  abs_log_le_rpow_neg_one hr0 hr1
+controls/VolGreenPlant.lean:68:45: error: unsolved goals
+f g : ℂ → ℂ
+ψ : ℂ → ℝ
+Dψ : ℂ → ℂ →L[ℝ] ℝ
+D2ψ : ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℝ
+x₀ x₁ y₀ y₁ : ℝ
+R : Set ℂ
+hRc : IsCompact R
+hf : AnalyticOnNhd ℂ f R
+x✝² : ℂ
+x✝¹ : x✝² ∈ R
+x✝ : f x✝² = 0
+⊢ ¬analyticOrderAt f x✝² = ⊤

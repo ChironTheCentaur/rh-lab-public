@@ -1,0 +1,36 @@
+controls/VolchkovPlant.lean:8:2: error: Type mismatch
+  volchkovIntegral_of_riemannHypothesis hRH
+has type
+  volchkovIntegral = π * (3 - eulerMascheroniConstant) / 32
+but is expected to have type
+  volchkovIntegral = π * (3 + eulerMascheroniConstant) / 32
+controls/VolchkovPlant.lean:10:69: error: Type mismatch
+  rfl
+has type
+  ?m.64 = ?m.64
+but is expected to have type
+  volK t = (1 - 12 * t ^ 2) / (1 + 4 * t ^ 2) ^ 2
+controls/VolchkovPlant.lean:15:2: error: Type mismatch
+  (integral_volK_log_norm_R hRH hc).right
+has type
+  ∫ (t : ℝ), volK t * Real.log ‖riemannZeta₁ (↑c + ↑t * I)‖ = π / 16 * (deriv (logDeriv riemannZeta₁) ↑(c + 1 / 2)).re
+but is expected to have type
+  ∫ (t : ℝ), volK t * Real.log ‖riemannZeta₁ (↑c + ↑t * I)‖ = π / 8 * (deriv (logDeriv riemannZeta₁) ↑(c + 1 / 2)).re
+controls/VolchkovPlant.lean:19:2: error: Type mismatch
+  integral_volK_log_norm hx hd
+has type
+  ∫ (t : ℝ), volK t * Real.log ‖↑x + ↑t * I‖ = -π / (4 * (2 * |x| + 1) ^ 2)
+but is expected to have type
+  ∫ (t : ℝ), volK t * Real.log ‖↑x + ↑t * I‖ = π / (4 * (2 * |x| + 1) ^ 2)
+controls/VolchkovPlant.lean:22:2: error: Type mismatch
+  volchkovIntegral_of_riemannHypothesis
+has type
+  RiemannHypothesis → volchkovIntegral = π * (3 - eulerMascheroniConstant) / 32
+but is expected to have type
+  volchkovIntegral = π * (3 - eulerMascheroniConstant) / 32
+controls/VolchkovPlant.lean:25:57: error: Type mismatch
+  rfl
+has type
+  ?m.46 = ?m.46
+but is expected to have type
+  volchkovIntegral = ∫ (t : ℝ) (σ : ℝ) in Set.Ioi 0, volK t * Real.log ‖riemannZeta (↑σ + ↑t * I)‖

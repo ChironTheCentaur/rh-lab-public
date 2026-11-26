@@ -1,0 +1,38 @@
+controls/SquarefreeHalfPlanePlant.lean:9:2: error: Type mismatch
+  card_squarefree_sub_le_of_oai fun {s} => H
+has type
+  ∀ (ε : ℝ),
+    0 < ε → ∃ C, ∀ (N : ℕ), 1 ≤ N → |↑(#(filter Squarefree (Ioc 0 N))) - 6 * ↑N / π ^ 2| ≤ C * ↑N ^ (8 / 17 + ε)
+but is expected to have type
+  ∀ (ε : ℝ),
+    0 < ε → ∃ C, ∀ (N : ℕ), 1 ≤ N → |↑(#(filter Squarefree (Ioc 0 N))) - 6 * ↑N / π ^ 2| ≤ C * ↑N ^ (7 / 17 + ε)
+controls/SquarefreeHalfPlanePlant.lean:14:49: error: Application type mismatch: The argument
+  hb₁
+has type
+  b ≤ 1
+but is expected to have type
+  b < 1
+in the application
+  card_squarefree_sub_le_of_zeroFreeRight hH hb₀ hb₁
+controls/SquarefreeHalfPlanePlant.lean:19:2: error: Type mismatch
+  card_squarefree_sub_le_of_mert hC ha0 ha1 hM N hN
+has type
+  |↑(#(filter Squarefree (Ioc 0 N))) - 6 * ↑N / π ^ 2| ≤ (1 + 24 * C) * ↑N ^ (1 / (3 - a))
+but is expected to have type
+  |↑(#(filter Squarefree (Ioc 0 N))) - 6 * ↑N / π ^ 2| ≤ (1 + 23 * C) * ↑N ^ (1 / (3 - a))
+controls/SquarefreeHalfPlanePlant.lean:24:46: error: Tactic `assumption` failed
+
+b : ℝ
+hb₀ : 1 / 2 ≤ b
+hb₁ : b < 1
+⊢ ZeroFreeRight b
+controls/SquarefreeHalfPlanePlant.lean:26:44: error: unsolved goals
+⊢ False
+controls/SquarefreeHalfPlanePlant.lean:31:44: error: Application type mismatch: The argument
+  hM
+has type
+  ∀ (n : ℕ), |mert n| ≤ C * ↑n ^ (a / 2)
+but is expected to have type
+  ∀ (n : ℕ), |mert n| ≤ C * ↑n ^ a
+in the application
+  card_squarefree_sub_le_of_mert hC ha0 ha1 hM

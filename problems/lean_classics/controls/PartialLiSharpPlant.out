@@ -1,0 +1,18 @@
+controls/PartialLiSharpPlant.lean:7:224: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hN : ∀ (t : ℝ), Real.exp 1 ≤ t → |zcount t - 2 * Mf t| ≤ 2 * Ef t
+⊢ False
+controls/PartialLiSharpPlant.lean:9:293: error: unsolved goals
+⊢ False
+controls/PartialLiSharpPlant.lean:11:34: error: unsolved goals
+⊢ False
+controls/PartialLiSharpPlant.lean:13:77: error: Type mismatch
+  exp_le_split 1 10 ?m.65 ?m.66
+has type
+  Real.exp (↑1 + 10) ≤ 2.7182818286 ^ 1 * (1 / (1 - 10 / ↑10)) ^ 10
+but is expected to have type
+  Real.exp (1 + 10) ≤ 2.7182818286 ^ 1 * (1 / (1 - 10 / 10)) ^ 10
+controls/PartialLiSharpPlant.lean:13:120: error: unsolved goals
+⊢ False
+controls/PartialLiSharpPlant.lean:15:33: error: unsolved goals
+⊢ False

@@ -1,0 +1,122 @@
+controls/UnifyBPlant.lean:10:2: error: Type mismatch
+  LeanClassics.UnifySeries.zeroFreeRight_iff_logDeriv_continuation b
+has type
+  ZeroFreeRight b ↔
+    ∃ g,
+      DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∃ g,
+      DifferentiableOn ℂ g {s | b ≤ s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹
+controls/UnifyBPlant.lean:14:2: error: Type mismatch
+  LeanClassics.UnifySeries.zeroFreeRight_iff_logDeriv_continuation b
+has type
+  ZeroFreeRight b ↔
+    ∃ g,
+      DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∃ g, DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s
+controls/UnifyBPlant.lean:18:2: error: Type mismatch
+  LeanClassics.UnifySeries.zeroFreeRight_iff_moebius_series_converges b
+has type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b < σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(μ n) / ↑n ^ σ) atTop (𝓝 L)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (σ : ℝ), b ≤ σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(μ n) / ↑n ^ σ) atTop (𝓝 L)
+controls/UnifyBPlant.lean:22:2: error: Type mismatch
+  LeanClassics.UnifySeries.zeroFreeRight_iff_liouville_series_converges b
+has type
+  ZeroFreeRight b ↔
+    ∀ (σ : ℝ),
+      b < σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n ^ σ) atTop (𝓝 L)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (σ : ℝ),
+      b ≤ σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n ^ σ) atTop (𝓝 L)
+controls/UnifyBPlant.lean:26:2: error: Type mismatch
+  LeanClassics.UnifySeries.zeroFreeRight_iff_sum_moebius_div_isBigO b
+has type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(μ n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(μ n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1)
+controls/UnifyBPlant.lean:30:2: error: Type mismatch
+  LeanClassics.UnifySeries.zeroFreeRight_iff_sum_moebius_div_isBigO b
+has type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(μ n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(μ n) / ↑n) =O[atTop] fun N => ↑N ^ (b + ε)
+controls/UnifyBPlant.lean:33:2: error: Type mismatch
+  LeanClassics.UnifyRiesz.zeroFreeRight_iff_riesz_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (b / 2 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (b + ε)
+controls/UnifyBPlant.lean:36:2: error: Type mismatch
+  LeanClassics.UnifyRiesz.zeroFreeRight_iff_riesz_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (b / 2 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (b / 2)
+controls/UnifyBPlant.lean:40:2: error: Type mismatch
+  LeanClassics.UnifyRiesz.zeroFreeRight_iff_c_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (b / 2 - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (b / 2 + ε)
+controls/UnifyBPlant.lean:44:2: error: Type mismatch
+  LeanClassics.UnifyHL.zeroFreeRight_iff_hl_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[atTop] fun x => x ^ (b / 2 - 1 / 2 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[atTop] fun x => x ^ (b / 2 + ε)
+controls/UnifyBPlant.lean:48:2: error: Type mismatch
+  LeanClassics.UnifyHL.hl_bound_of_zeroFreeRight h
+has type
+  ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[atTop] fun x => x ^ (b / 2 - 1 / 2 + ε)
+but is expected to have type
+  ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[atTop] fun x => x ^ (b / 2 - 1 / 2)
+controls/UnifyBPlant.lean:51:2: error: Type mismatch
+  LeanClassics.UnifyAll.riemannHypothesis_iff_riesz_bound_of_master
+has type
+  RiemannHypothesis ↔ ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (1 / 4 + ε)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (1 / 2 + ε)
+controls/UnifyBPlant.lean:55:2: error: Type mismatch
+  LeanClassics.UnifyAll.riemannHypothesis_iff_c_bound_of_master
+has type
+  RiemannHypothesis ↔ ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (-3 / 4 + ε)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (-1 / 2 + ε)
+controls/UnifyBPlant.lean:60:53: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (b / 2 - 1 + ε)
+but is expected to have type
+  ?m.63 < 1
+in the application
+  LeanClassics.UnifyRiesz.riesz_bound_of_c_bound ?m.64 hc
+controls/UnifyBPlant.lean:60:49: error: Application type mismatch: The argument
+  hb1
+has type
+  b < 1
+but is expected to have type
+  0 ≤ ?m.63
+in the application
+  LeanClassics.UnifyRiesz.riesz_bound_of_c_bound hb1
+controls/UnifyBPlant.lean:66:2: error: Type mismatch
+  LeanClassics.UnifyLiouvilleDiv.zeroFreeRight_iff_sum_liouville_div_isBigO b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1)
+controls/UnifyBPlant.lean:69:2: error: Type mismatch
+  LeanClassics.UnifyLiouvilleDiv.tendsto_sum_liouville_div
+has type
+  Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) atTop (𝓝 1)

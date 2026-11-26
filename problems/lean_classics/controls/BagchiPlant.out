@@ -1,0 +1,88 @@
+controls/BagchiPlant.lean:9:26: error: Type mismatch
+  riemannHypothesis_iff_bagchi
+has type
+  RiemannHypothesis ↔
+    ∀ (η : ℝ),
+      0 < η →
+        ∃ N a,
+          ∀ (σ : ℝ),
+            1 / 2 < σ →
+              ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * G (k + 2) (↑σ + ↑t * I)‖ₑ ^ 2 ≤
+                ENNReal.ofReal η
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (η : ℝ),
+      0 < η →
+        ∃ N a,
+          ∀ (σ : ℝ),
+            1 / 4 < σ →
+              ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * G (k + 2) (↑σ + ↑t * I)‖ₑ ^ 2 ≤
+                ENNReal.ofReal η
+controls/BagchiPlant.lean:15:2: error: Type mismatch
+  lintegral_line N a hθ hσ
+has type
+  ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * F (θ k) (↑σ + ↑t * I)‖ₑ ^ 2 =
+    ENNReal.ofReal (2 * Real.pi * ∫ (x : ℝ) in Ioc 0 1, ‖gfun N a θ x‖ ^ 2 * x ^ (2 * σ - 1))
+but is expected to have type
+  ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * F (θ k) (↑σ + ↑t * I)‖ₑ ^ 2 =
+    ENNReal.ofReal (4 * Real.pi * ∫ (x : ℝ) in Ioc 0 1, ‖gfun N a θ x‖ ^ 2 * x ^ (2 * σ - 1))
+controls/BagchiPlant.lean:20:2: error: Type mismatch
+  mellin_gfun N a hθ hs hs1
+has type
+  ∫ (x : ℝ) in Ioc 0 1, gfun N a θ x * ↑x ^ (s - 1) = E s - ∑ k ∈ Finset.range N, a k * F (θ k) s
+but is expected to have type
+  ∫ (x : ℝ) in Ioc 0 1, gfun N a θ x * ↑x ^ (s - 1) = E s + ∑ k ∈ Finset.range N, a k * F (θ k) s
+controls/BagchiPlant.lean:25:62: error: Type mismatch
+  integral_fract_div_mul_cpow' hθ hθ1 hs
+has type
+  s ≠ 1 → ∫ (x : ℝ) in Ioc 0 1, ↑(Int.fract (θ / x)) * ↑x ^ (s - 1) = -↑θ / (1 - s) - ↑θ ^ s * riemannZeta s / s
+but is expected to have type
+  ∫ (x : ℝ) in Ioc 0 1, ↑(Int.fract (θ / x)) * ↑x ^ (s - 1) = -↑θ / (1 - s) - ↑θ ^ s * riemannZeta s / s
+controls/BagchiPlant.lean:29:85: error: Type mismatch
+  lintegral_norm_sq_E hσ
+has type
+  ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I)‖ₑ ^ 2 = ENNReal.ofReal (Real.pi / σ)
+but is expected to have type
+  ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I)‖ₑ ^ 2 = ENNReal.ofReal (2 * Real.pi / σ)
+controls/BagchiPlant.lean:34:67: error: Type mismatch
+  lintegral_line_le N a hθ hσ
+has type
+  ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * F (θ k) (↑σ + ↑t * I)‖ₑ ^ 2 ≤
+    ENNReal.ofReal (2 * Real.pi * ∫ (x : ℝ) in Ioc 0 1, ‖gfun N a θ x‖ ^ 2)
+but is expected to have type
+  ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * F (θ k) (↑σ + ↑t * I)‖ₑ ^ 2 ≤
+    ENNReal.ofReal (∫ (x : ℝ) in Ioc 0 1, ‖gfun N a θ x‖ ^ 2)
+controls/BagchiPlant.lean:37:83: error: Type mismatch
+  rfl
+has type
+  ?m.21 = ?m.21
+but is expected to have type
+  G k s = (↑k ^ s - (↑k)⁻¹) * riemannZeta s / s
+controls/BagchiPlant.lean:43:28: error: Type mismatch
+  riemannHypothesis_iff_bagchi_F
+has type
+  RiemannHypothesis ↔
+    ∀ (η : ℝ),
+      0 < η →
+        ∃ N a θ,
+          (∀ (k : ℕ), 0 ≤ θ k ∧ θ k ≤ 1) ∧
+            ∀ (σ : ℝ),
+              1 / 2 < σ →
+                ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * F (θ k) (↑σ + ↑t * I)‖ₑ ^ 2 ≤
+                  ENNReal.ofReal η
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (η : ℝ),
+      0 < η →
+        ∃ N a θ,
+          (∀ (k : ℕ), 0 ≤ θ k ∧ θ k ≤ 2) ∧
+            ∀ (σ : ℝ),
+              1 / 2 < σ →
+                ∫⁻ (t : ℝ), ‖E (↑σ + ↑t * I) - ∑ k ∈ Finset.range N, a k * F (θ k) (↑σ + ↑t * I)‖ₑ ^ 2 ≤
+                  ENNReal.ofReal η
+controls/BagchiPlant.lean:46:67: error: Type mismatch
+  G_eq_F k s
+has type
+  G (k + 2) s = F (θG k) s
+but is expected to have type
+  G (k + 2) s = F (1 / (↑k + 1)) s

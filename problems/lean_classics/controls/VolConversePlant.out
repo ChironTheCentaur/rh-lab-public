@@ -1,0 +1,55 @@
+controls/VolConversePlant.lean:9:40: error: Application type mismatch: The argument
+  h
+has type
+  volchkovIntegral = π * (3 - eulerMascheroniConstant) / 16
+but is expected to have type
+  volchkovIntegral = π * (3 - eulerMascheroniConstant) / 32
+in the application
+  riemannHypothesis_of_volchkovIntegral h
+controls/VolConversePlant.lean:12:40: error: Application type mismatch: The argument
+  h
+has type
+  volchkovIntegral = π * (3 + eulerMascheroniConstant) / 32
+but is expected to have type
+  volchkovIntegral = π * (3 - eulerMascheroniConstant) / 32
+in the application
+  riemannHypothesis_of_volchkovIntegral h
+controls/VolConversePlant.lean:15:40: error: Application type mismatch: The argument
+  h
+has type
+  volchkovIntegral ≤ π * (3 - eulerMascheroniConstant) / 32
+but is expected to have type
+  volchkovIntegral = π * (3 - eulerMascheroniConstant) / 32
+in the application
+  riemannHypothesis_of_volchkovIntegral h
+controls/VolConversePlant.lean:17:43: error: Type mismatch
+  Vc_half
+has type
+  Vc (1 / 2) = 2 * volchkovIntegral
+but is expected to have type
+  Vc (1 / 2) = volchkovIntegral
+controls/VolConversePlant.lean:24:27: error: Application type mismatch: The argument
+  hρc
+has type
+  c ≤ ρ₀.re
+but is expected to have type
+  c < ρ₀.re
+in the application
+  bound_c hc hc1 hgood hρ₀ hρc
+controls/VolConversePlant.lean:31:2: error: Type mismatch
+  bound_c hc hc1 hgood hρ₀ hρc
+has type
+  ∫ (p : ℝ × ℝ), Function.uncurry gV p ∂(volume.restrict (Ioi c)).prod volume ≤ 2 * π * (Kf ρ₀.im + (Ff c ρ₀).re) + Cc c
+but is expected to have type
+  ∫ (p : ℝ × ℝ), Function.uncurry gV p ∂(volume.restrict (Ioi c)).prod volume ≤
+    -(2 * π * (Kf ρ₀.im + (Ff c ρ₀).re)) + Cc c
+controls/VolConversePlant.lean:33:77: error: Type mismatch
+  Cc'_half
+has type
+  Cc' (1 / 2) = π * (3 - eulerMascheroniConstant) / 16
+but is expected to have type
+  Cc' (1 / 2) = π * (3 + eulerMascheroniConstant) / 16
+controls/VolConversePlant.lean:36:38: error: Tactic `assumption` failed
+
+a b : ℝ
+⊢ a < b

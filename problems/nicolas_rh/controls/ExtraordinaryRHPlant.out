@@ -1,0 +1,18 @@
+controls/ExtraordinaryRHPlant.lean:8:2: error: Type mismatch
+  riemannHypothesis_iff_forall_isExtraordinary_iff
+has type
+  RiemannHypothesis ↔ ∀ (N : ℕ), IsExtraordinary N ↔ N = 4
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (N : ℕ), IsExtraordinary N ↔ N = 6
+controls/ExtraordinaryRHPlant.lean:11:2: error: Type mismatch
+  riemannHypothesis_iff_forall_isExtraordinary_iff
+has type
+  RiemannHypothesis ↔ ∀ (N : ℕ), IsExtraordinary N ↔ N = 4
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (N : ℕ), ¬IsExtraordinary N
+controls/ExtraordinaryRHPlant.lean:14:2: error: Type mismatch
+  exists_isExtraordinary_of_not_riemannHypothesis h
+has type
+  ∃ N, 5040 < N ∧ IsExtraordinary N
+but is expected to have type
+  ∃ N ≤ 5040, IsExtraordinary N

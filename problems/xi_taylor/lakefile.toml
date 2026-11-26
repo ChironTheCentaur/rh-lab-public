@@ -1,0 +1,28 @@
+name = "XiTaylor"
+version = "0.1.0"
+defaultTargets = ["XiTaylor"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# PNT+ first, so its Mathlib (v4.35.0) is the one resolved; the same pins as problems/jensen_polya
+# and problems/laguerre_polya.
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+# Riemann's Φ and the de Bruijn–Newman family H_t (H_0 = ξ((1+iz)/2)/8), reused, not redefined.
+[[require]]
+name = "DeBruijnNewman"
+path = "../debruijn_newman"
+
+# GORZ's γ(n) (`JensenPolya.xiGamma`) and the Jensen polynomials.
+[[require]]
+name = "JensenPolya"
+path = "../jensen_polya"
+
+[[lean_lib]]
+name = "XiTaylor"

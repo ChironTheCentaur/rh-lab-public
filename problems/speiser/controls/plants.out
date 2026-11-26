@@ -1,0 +1,39 @@
+sha256 e7da27ee950edf76e2c1332cbca36a56b4f1ad3b65e66e15ee8c06fda49d9458  Speiser/Assemble.lean
+sha256 66d31cd39d2a27a33df29d5982c8d9bb4c9bd350218ab60d34770a5082527827  Speiser/Check.lean
+sha256 4ca6a8de73b690116beb4dbd5d5afd35c22211c0498d4733f1a9ac254902ffda  Speiser/Data.lean
+sha256 4062454c215d5d51000a2b8df7a371df7f150e6b8caabab2070cac54056b62ef  Speiser/DataExt.lean
+sha256 02a5ab808c37977b6fb118d452971543800f004065b2cb67d54d60ce9a807fa6  Speiser/Exprs.lean
+sha256 5e3a1a338c1a5bb51377ee03d66c6e6c3631fbb741a617d522513a218ac5bc4d  Speiser/ExtExpr.lean
+sha256 3b68ddc64a73700763409d3bfd9e1fda0b384f6279a0f132e9c14adb1325d01d  Speiser/Exterior.lean
+sha256 7ac3381fc269de8ce6243d9b4ca4b333d272789936438aac88c63f408c28f9f0  Speiser/GBounds.lean
+sha256 633f640c917c3fe933ac1bb31146f3cf4f82be83a7164b2d0c12be2b4a262e9c  Speiser/Line.lean
+sha256 c2c821e7280a63d3b450b7506f7c4215638182931c9b4571f1a205a8eda2f69d  Speiser/Main.lean
+sha256 0bd6241a3da98b8eb12e45a3839d379c86fc467c4ec467dcdc5cce9cad349356  Speiser/PerZero.lean
+sha256 7cc3d3f492a844a6a9ae17d802319e68f738ab2dfc15125e1944cfd3182376b1  Speiser/Sums.lean
+sha256 575b8b709e2679da466357f9833950abb555a63c439e527662eb90a407c81b39  controls/CertPlant.lean
+sha256 e3dd43b53c5efbf1c4ff46e86b85b44351a296c57deab468c725c0f002f39c36  controls/LinePlant.lean
+sha256 afb2914e1b3392fd5ee40fdf81233ae2530c20d551e2594cdfb8c154b85bd32e  controls/LinePlantTrue.lean
+sha256 a69286a285f8a88df74dd9426ad5faf0a2dae648153b9d444afadb440728058c  controls/StatementPlant.lean
+sha256 1e4d8613ecbf8f6c9a25c130162c6cc6f397ad95ef8976ca5e98fc112f56cd73  controls/StatementPlantTrue.lean
+controls/CertPlant.lean: lean rc=1 (want non-zero); planted=['plant_ext', 'plant_perzero', 'plant_region_im', 'plant_region_re', 'plant_window']; red=['plant_ext', 'plant_perzero', 'plant_region_im', 'plant_region_re', 'plant_window']; stray=[]
+  controls/CertPlant.lean:13:2: error: Tactic `decide` failed for proposition
+  controls/CertPlant.lean:18:2: error: Tactic `decide` failed for proposition
+  controls/CertPlant.lean:23:2: error: Tactic `decide` failed for proposition
+  controls/CertPlant.lean:28:2: error: Tactic `decide` failed for proposition
+  controls/CertPlant.lean:31:117: error: unsolved goals
+controls/CertPlant.lean: RED AS PLANTED (5 of 5)
+controls/StatementPlant.lean: lean rc=1 (want non-zero); planted=['no_height', 'tighter_point', 'widened_strip']; red=['no_height', 'tighter_point', 'widened_strip']; stray=[]
+  controls/StatementPlant.lean:13:59: error: Application type mismatch: The argument
+  controls/StatementPlant.lean:17:2: error: Type mismatch
+  controls/StatementPlant.lean:22:85: error: Application type mismatch: The argument
+controls/StatementPlant.lean: RED AS PLANTED (3 of 3)
+controls/LinePlant.lean: lean rc=1 (want non-zero); planted=['lower_height', 'off_line', 'wrong_sign']; red=['lower_height', 'off_line', 'wrong_sign']; stray=[]
+  controls/LinePlant.lean:13:47: error: Application type mismatch: The argument
+  controls/LinePlant.lean:18:2: error: Type mismatch
+  controls/LinePlant.lean:22:12: error: Application type mismatch: The argument
+controls/LinePlant.lean: RED AS PLANTED (3 of 3)
+controls/StatementPlantTrue.lean: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED
+controls/LinePlantTrue.lean: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED
+PLANTS: ALL AS REQUIRED

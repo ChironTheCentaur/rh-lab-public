@@ -1,0 +1,21 @@
+controls/BagchiLimitPlant.lean:7:248: error: Application type mismatch: The argument
+  hK1
+has type
+  ∀ s ∈ K, s.re < 1
+but is expected to have type
+  ?m.49 ⊆ {s | 1 / 2 < s.re ∧ s.re < 1}
+in the application
+  @limit_zeta ?m.49 ?m.50 hK1
+controls/BagchiLimitPlant.lean:9:235: error(lean.invalidField): Invalid field `imp`: The environment does not contain `Function.imp`, so it is not possible to project the field `imp` from an expression
+  limit_zeta hKs hΦ
+of type
+  (∃ M, ∀ (g : C(↑K, ℂ)), ‖Φ g‖ ≤ M) →
+    ∃ L,
+      Tendsto (fun N => ∫ (x : UnitAddTorus ↥(primesLe N)), Φ (DT N K x) ∂haarTorus (primesLe N)) atTop (𝓝 L) ∧
+        Tendsto (fun T => (↑T)⁻¹ * ∫ (τ : ℝ) in 0..T, Φ (zshift ⋯ τ)) atTop (𝓝 L)
+controls/BagchiLimitPlant.lean:11:255: error: Type mismatch
+  (Exists.choose_spec (limit_zeta hKs hΦ hb)).right
+has type
+  Tendsto (fun T => (↑T)⁻¹ * ∫ (τ : ℝ) in 0..T, Φ (zshift ⋯ τ)) atTop (𝓝 ⋯.choose)
+but is expected to have type
+  Tendsto (fun T => (↑T)⁻¹ * ∫ (τ : ℝ) in 0..T, Φ (zshift ⋯ τ)) atTop (𝓝 (Φ 0))

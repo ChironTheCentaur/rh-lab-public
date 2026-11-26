@@ -1,0 +1,56 @@
+controls/BacklundPlant.lean:8:66: error: Type mismatch
+  lindelof_iff_backlundCount
+has type
+  LindelofHyp ↔ BacklundCount
+but is expected to have type
+  LindelofHyp ↔ ∀ (σ : ℝ), 1 / 2 < σ → (fun T => ↑(Nsigma σ T (T + 1))) =O[atTop] Real.log
+controls/BacklundPlant.lean:11:66: error: Type mismatch
+  lindelof_iff_backlundCount
+has type
+  LindelofHyp ↔ BacklundCount
+but is expected to have type
+  LindelofHyp ↔ ∀ (σ : ℝ), 1 / 2 ≤ σ → (fun T => ↑(Nsigma σ T (T + 1))) =o[atTop] Real.log
+controls/BacklundPlant.lean:15:2: error: Type mismatch
+  backlundCount_of_lindelof h
+has type
+  BacklundCount
+but is expected to have type
+  ∀ (σ : ℝ), 1 / 2 < σ → (fun T => ↑(Nsigma σ T (T + 1))) =o[atTop] fun x => 1
+controls/BacklundPlant.lean:18:41: error: Type mismatch
+  lindelof_of_backlundCount h
+has type
+  LindelofHyp
+but is expected to have type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C
+controls/BacklundPlant.lean:24:2: error: Type mismatch
+  count_le_log hδ hδ' ht hM hMb F hF
+has type
+  2 * δ / 9 * ∑ ρ ∈ F, ↑(Zeta23.zeroMult ρ) ≤ Real.log M + Real.log 6
+but is expected to have type
+  4 * δ / 9 * ∑ ρ ∈ F, ↑(Zeta23.zeroMult ρ) ≤ Real.log M + Real.log 6
+controls/BacklundPlant.lean:27:2: error: Type mismatch
+  Nsigma_add hbc
+has type
+  c ≤ ?m.11 → Nsigma ?m.8 b ?m.11 = Nsigma ?m.8 b c + Nsigma ?m.8 c ?m.11
+but is expected to have type
+  Nsigma σ a c = Nsigma σ a b + Nsigma σ b c
+controls/BacklundPlant.lean:35:2: error: Type mismatch
+  factor_zeros hrR hf hfin
+has type
+  ∃ S g,
+    (∀ u ∈ S, u ∈ Metric.closedBall c r ∧ f u = 0) ∧
+      AnalyticOnNhd ℂ g (Metric.ball c R) ∧
+        (∀ z ∈ Metric.closedBall c r, g z ≠ 0) ∧
+          ∀ z ∈ Metric.ball c R, f z = (∏ u ∈ S, (z - u) ^ (analyticOrderAt f u).toNat) * g z
+but is expected to have type
+  ∃ S g,
+    (∀ u ∈ S, u ∈ Metric.closedBall c r ∧ f u = 0) ∧
+      AnalyticOnNhd ℂ g (Metric.ball c R) ∧
+        (∀ z ∈ Metric.closedBall c R, g z ≠ 0) ∧
+          ∀ z ∈ Metric.ball c R, f z = (∏ u ∈ S, (z - u) ^ (analyticOrderAt f u).toNat) * g z
+controls/BacklundPlant.lean:40:2: error: Type mismatch
+  zeta_line_bound_of_count hB hδ0 hδ hε
+has type
+  ∃ T, 6 ≤ T ∧ ∀ (t : ℝ), T ≤ t → ‖riemannZeta (↑(1 / 2 + 2 * δ) + ↑t * I)‖ ≤ 2 * t ^ ε
+but is expected to have type
+  ∃ T, 6 ≤ T ∧ ∀ (t : ℝ), T ≤ t → ‖riemannZeta (↑(1 / 2 + δ) + ↑t * I)‖ ≤ 2 * t ^ ε

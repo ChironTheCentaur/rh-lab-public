@@ -1,0 +1,35 @@
+controls/UnifyLiuPlant.lean:7:48: error: Type mismatch
+  rfl
+has type
+  ?m.6 = ?m.6
+but is expected to have type
+  (masterRows b).length = 29
+controls/UnifyLiuPlant.lean:9:71: error: Application type mismatch: The argument
+  (masterRows b).tail
+has type
+  List Prop
+but is expected to have type
+  List ℝ
+in the application
+  b :: (masterRows b).tail
+controls/UnifyLiuPlant.lean:11:69: error: Type mismatch
+  master_rows_of_liu H
+has type
+  ∀ p ∈ masterRows bLiu, p
+but is expected to have type
+  ∀ p ∈ masterRows (bLiu - 1 / 100), p
+controls/UnifyLiuPlant.lean:15:2: error: Type mismatch
+  prime_gap_of_liu H
+has type
+  ∃ C, ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + C * (x ^ bLiu * Real.log x ^ 2)
+but is expected to have type
+  ∃ C, ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + C * x ^ bLiu
+controls/UnifyLiuPlant.lean:17:83: error: Tactic `assumption` failed
+
+⊢ ZeroFreeRight bLiu
+controls/UnifyLiuPlant.lean:27:9: warning: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

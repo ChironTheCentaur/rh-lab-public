@@ -1,0 +1,18 @@
+controls/PartialLiQRHPlant.lean:7:198: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hQ : ∀ (ρ : StripZero), (↑ρ).re ≤ 7 / 8
+⊢ False
+controls/PartialLiQRHPlant.lean:9:63: error: unsolved goals
+⊢ False
+controls/PartialLiQRHPlant.lean:11:41: error: unsolved goals
+⊢ False
+controls/PartialLiQRHPlant.lean:13:134: error: Application type mismatch: The argument
+  hQ
+has type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 15 / 16
+but is expected to have type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 7 / 8
+in the application
+  abs_two_re_sub_one_le_of_seven_eighths hQ
+controls/PartialLiQRHPlant.lean:15:325: error: unsolved goals
+⊢ False

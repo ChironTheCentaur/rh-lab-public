@@ -1,0 +1,64 @@
+controls/PiLiOmegaPlant.lean:7:205: error: Application type mismatch: The argument
+  hθ0
+has type
+  1 / 2 ≤ θ
+but is expected to have type
+  1 / 2 < θ
+in the application
+  riemannZeta_ne_zero_of_upper hθ0
+controls/PiLiOmegaPlant.lean:9:191: error: Application type mismatch: The argument
+  hθ
+has type
+  θ < ρ.re
+but is expected to have type
+  1 / 2 < ρ.re
+in the application
+  @primeCounting_sub_Li_omega_plus_of_zero ρ hρ hθ
+controls/PiLiOmegaPlant.lean:11:213: error: Application type mismatch: The argument
+  hθ
+has type
+  θ ≤ ρ.re
+but is expected to have type
+  θ < ρ.re
+in the application
+  primeCounting_sub_Li_omega_minus_of_zero hρ hθ0 hθ
+controls/PiLiOmegaPlant.lean:13:59: error: Type mismatch
+  primeCounting_lt_Li_frequently
+has type
+  ∃ᶠ (n : ℕ) in atTop, ↑n.primeCounting < Li ↑n
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n < ↑n.primeCounting
+controls/PiLiOmegaPlant.lean:15:167: error: Application type mismatch: The argument
+  h
+has type
+  ∀ δ > 0, ∃ C N₀, ∀ (n : ℕ), N₀ ≤ n → ↑n.primeCounting - Li ↑n ≤ C * ↑n ^ (b + δ)
+but is expected to have type
+  1 / 2 ≤ b
+in the application
+  zeroFreeRight_of_upper b h
+controls/PiLiOmegaPlant.lean:17:190: error: unsolved goals
+θ c : ℝ
+N₀ : ℕ
+hθ0 : 0 ≤ θ
+hθ : θ < 1
+h : ∀ (n : ℕ), N₀ ≤ n → 0 ≤ c * ↑n ^ θ + 0 * (Pi n - S n)
+s : ℂ
+hs : θ < s.re
+⊢ False
+controls/PiLiOmegaPlant.lean:19:207: error: Application type mismatch: The argument
+  hs
+has type
+  θ ≤ s.re
+but is expected to have type
+  θ < s.re
+in the application
+  riemannZeta_ne_zero_of_lower hθ0 hθ h hs
+controls/PiLiOmegaPlant.lean:21:128: error: Type mismatch
+  (primeCounting_sub_Li_omega_pm_of_not_RH h).2
+has type
+  1 / 2 < ⋯.1 ∧
+    ∀ (c : ℝ),
+      (∃ᶠ (n : ℕ) in atTop, c * ↑n ^ ⋯.1 < ↑n.primeCounting - Li ↑n) ∧
+        ∃ᶠ (n : ℕ) in atTop, ↑n.primeCounting - Li ↑n < -(c * ↑n ^ ⋯.1)
+but is expected to have type
+  ∀ (c : ℝ), ∃ᶠ (n : ℕ) in atTop, c * ↑n ^ (1 / 2) < ↑n.primeCounting - Li ↑n

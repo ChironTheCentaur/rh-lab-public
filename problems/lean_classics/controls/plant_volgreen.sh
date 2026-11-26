@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Planted control: controls/VolGreenPlant.lean must fail with errors at exactly lines { 21 34 46 57 61 64 68 } (a set
+# comparison, not a count), and nowhere else (the retyped true statements after them must be accepted).
+set -u
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.elan/bin:$PATH"
+lake env lean controls/VolGreenPlant.lean > controls/VolGreenPlant.out 2>&1
+rc=$?
+got=$(grep -oE '^controls/VolGreenPlant.lean:[0-9]+:[0-9]+: error' controls/VolGreenPlant.out | cut -d: -f2 | sort -n | uniq | tr '\n' ' ')
+want="21 34 46 57 61 64 68 "
+echo "rc=$rc error-lines={ $got} want={ $want}"
+if [ "$rc" -ne 0 ] && [ "$got" = "$want" ]; then
+  echo "RED AS PLANTED"; exit 0
+else
+  echo "CONTROL BROKEN"; exit 1
+fi

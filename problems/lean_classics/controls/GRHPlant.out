@@ -1,0 +1,28 @@
+controls/GRHPlant.lean:7:74: error: Type mismatch
+  riemannHypothesis_of_grhDirichlet h
+has type
+  RiemannHypothesis
+but is expected to have type
+  ∀ (s : ℂ), riemannZeta s = 0 → s.re = 1 / 2
+controls/GRHPlant.lean:10:112: error: Application type mismatch: The argument
+  hs
+has type
+  1 / 4 < s.re
+but is expected to have type
+  1 / 2 < s.re
+in the application
+  LFunction_ne_zero_of_grhDirichlet h χ hs
+controls/GRHPlant.lean:13:44: error: Type mismatch
+  LFunction_ne_zero_of_grhDirichlet h χ hs
+has type
+  ¬(χ = 1 ∧ s = 1) → DirichletCharacter.LFunction χ s ≠ 0
+but is expected to have type
+  DirichletCharacter.LFunction χ s ≠ 0
+controls/GRHPlant.lean:16:59: error: Application type mismatch: The argument
+  ha
+has type
+  ‖a‖ ≤ 2
+but is expected to have type
+  ‖a‖ ≤ 1
+in the application
+  @one_sub_mul_cpow_ne_zero a ha

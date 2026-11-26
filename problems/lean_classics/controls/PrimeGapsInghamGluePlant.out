@@ -1,0 +1,23 @@
+controls/PrimeGapsInghamGluePlant.lean:7:170: error: Application type mismatch: The argument
+  hθ
+has type
+  2 / 3 ≤ θ
+but is expected to have type
+  2 / 3 < θ
+in the application
+  prime_two_thirds_of_liu H hθ
+controls/PrimeGapsInghamGluePlant.lean:9:128: error: Type mismatch
+  hθ
+has type
+  2 / 3 < θ
+but is expected to have type
+  7 / 8 < s✝.re → riemannZeta s✝ ≠ 0
+the following variables have been introduced by the implicit lambda feature
+  s✝ : ℂ
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+controls/PrimeGapsInghamGluePlant.lean:11:134: error: Type mismatch
+  prime_two_thirds_of_riemannHypothesis hRH hθ
+has type
+  ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + x ^ θ
+but is expected to have type
+  ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + x ^ θ / 2

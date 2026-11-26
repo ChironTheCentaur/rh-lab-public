@@ -1,0 +1,72 @@
+controls/CarlsonPowerPlant.lean:11:2: error: Type mismatch
+  Nsigma_box_le_power hκ hκ4 hσ hσ1 hT
+has type
+  ↑(Nsigma σ T (2 * T)) ≤ Kpow κ * T ^ (1 - κ ^ 2)
+but is expected to have type
+  ↑(Nsigma σ T (2 * T)) ≤ 3 / κ ^ 2 * ((4 / κ + 600) * divC κ ^ 2 + 1585) * T ^ (1 - κ ^ 2)
+controls/CarlsonPowerPlant.lean:16:2: error: Type mismatch
+  Nsigma_box_le_power hκ hκ4 hσ hσ1 hT
+has type
+  ↑(Nsigma σ T (2 * T)) ≤ Kpow κ * T ^ (1 - κ ^ 2)
+but is expected to have type
+  ↑(Nsigma σ T (2 * T)) ≤ Kpow κ * T ^ (1 - 2 * κ ^ 2)
+controls/CarlsonPowerPlant.lean:21:36: error: Application type mismatch: The argument
+  hT
+has type
+  2 ^ (1 / κ) ≤ T
+but is expected to have type
+  4 ^ (1 / κ) ≤ T
+in the application
+  Nsigma_box_le_power hκ hκ4 hσ hσ1 hT
+controls/CarlsonPowerPlant.lean:26:29: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 + 2 * κ ≤ σ
+but is expected to have type
+  1 / 2 + 4 * κ ≤ σ
+in the application
+  Nsigma_box_le_power hκ hκ4 hσ
+controls/CarlsonPowerPlant.lean:31:25: error: Application type mismatch: The argument
+  hκ4
+has type
+  κ ≤ 1 / 2
+but is expected to have type
+  κ ≤ 1 / 4
+in the application
+  Nsigma_box_le_power hκ hκ4
+controls/CarlsonPowerPlant.lean:35:2: error: Type mismatch
+  Nsigma_isBigO_power hσ
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (1 - (σ - 1 / 2) ^ 2 / 16)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (1 - (σ - 1 / 2) ^ 2 / 8)
+controls/CarlsonPowerPlant.lean:39:2: error: Type mismatch
+  tsum_gMaj_le hθ hθ1 hX
+has type
+  ∑' (k : ℕ), gMaj ?m.45 θ (k + X) ≤ ?m.45 ^ 2 * ↑X ^ (-θ) / θ
+but is expected to have type
+  ∑' (k : ℕ), gMaj C θ (k + X) ≤ C ^ 2 * ↑X ^ (-θ)
+controls/CarlsonPowerPlant.lean:43:2: error: Type mismatch
+  rpow_neg_step hθ hθ1 hx
+has type
+  θ * (x + 1) ^ (-θ - 1) ≤ x ^ (-θ) - (x + 1) ^ (-θ)
+but is expected to have type
+  2 * θ * (x + 1) ^ (-θ - 1) ≤ x ^ (-θ) - (x + 1) ^ (-θ)
+controls/CarlsonPowerPlant.lean:47:2: error: Type mismatch
+  sigma_zero_le_divC hε n hn
+has type
+  ↑((ArithmeticFunction.sigma 0) n) ≤ divC ε * ↑n ^ ε
+but is expected to have type
+  ↑((ArithmeticFunction.sigma 0) n) ≤ divC ε * ↑n ^ (ε / 2)
+controls/CarlsonPowerPlant.lean:57:2: error: Type mismatch
+  fN_window_le_of hθ hθ2 hC hX hT14 hTX hσθ hσ11
+has type
+  ∫ (u : ℝ) in T - 7..2 * T + 7, ‖LeanClassics.DensityHyp.fN X (↑σ' + ↑u * I)‖ ^ 2 ≤
+    2 * ((T + 14) * ∑' (k : ℕ), gMaj C θ (k + X)) +
+        (52 * C ^ 2 * ((3 * ↑X) ^ (1 - θ) / (1 - θ)) * 2 + 9 * π * ↑X ^ 2) * T ^ (1 - θ) +
+      6 * ↑X ^ 2 * (26 + 121 * (π / 2))
+but is expected to have type
+  ∫ (u : ℝ) in T - 7..2 * T + 7, ‖LeanClassics.DensityHyp.fN X (↑σ' + ↑u * I)‖ ^ 2 ≤
+    2 * ((T + 14) * ∑' (k : ℕ), gMaj C θ (k + X)) +
+        (52 * C ^ 2 * ((3 * ↑X) ^ (1 - θ) / (1 - θ)) + 9 * π * ↑X ^ 2) * T ^ (1 - θ) +
+      6 * ↑X ^ 2 * (26 + 121 * (π / 2))

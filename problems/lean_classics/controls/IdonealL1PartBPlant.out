@@ -1,0 +1,36 @@
+controls/IdonealL1PartBPlant.lean:12:64: error: Type mismatch
+  re_logDeriv_completedLSym_ofReal hq hχ1 hodd ht
+has type
+  (logDeriv (completedLSym χ) ↑t).re =
+    Real.log ↑q / 2 - Real.log Real.pi / 2 + digamma ((t + 1) / 2) / 2 +
+      (logDeriv (DirichletCharacter.LFunction χ) ↑t).re
+but is expected to have type
+  (logDeriv (completedLSym χ) ↑t).re =
+    Real.log ↑q / 2 - Real.log Real.pi / 2 + digamma (t / 2) / 2 + (logDeriv (DirichletCharacter.LFunction χ) ↑t).re
+controls/IdonealL1PartBPlant.lean:16:2: error: Type mismatch
+  re_logDeriv_completedLSym_ofReal hq hχ1 hodd ht
+has type
+  (logDeriv (completedLSym χ) ↑t).re =
+    Real.log ↑q / 2 - Real.log Real.pi / 2 + digamma ((t + 1) / 2) / 2 +
+      (logDeriv (DirichletCharacter.LFunction χ) ↑t).re
+but is expected to have type
+  (logDeriv (completedLSym χ) ↑t).re =
+    Real.log ↑q / 2 + Real.log Real.pi / 2 + digamma ((t + 1) / 2) / 2 +
+      (logDeriv (DirichletCharacter.LFunction χ) ↑t).re
+controls/IdonealL1PartBPlant.lean:20:2: error: Type mismatch
+  re_logDeriv_completedLSym_ofReal hq hχ1 hodd ht
+has type
+  (logDeriv (completedLSym χ) ↑t).re =
+    Real.log ↑q / 2 - Real.log Real.pi / 2 + digamma ((t + 1) / 2) / 2 +
+      (logDeriv (DirichletCharacter.LFunction χ) ↑t).re
+but is expected to have type
+  (logDeriv (completedLSym χ) ↑t).re =
+    Real.log ↑q - Real.log Real.pi / 2 + digamma ((t + 1) / 2) / 2 + (logDeriv (DirichletCharacter.LFunction χ) ↑t).re
+controls/IdonealL1PartBPlant.lean:23:54: error: Application type mismatch: The argument
+  heven
+has type
+  χ.Even
+but is expected to have type
+  χ.Odd
+in the application
+  hadamardReChi_of_tsum hq hprim heven

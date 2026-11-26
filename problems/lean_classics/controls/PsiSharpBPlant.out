@@ -1,0 +1,38 @@
+controls/PsiSharpBPlant.lean:9:34: error: Application type mismatch: The argument
+  hb
+has type
+  ZeroFreeRight b
+but is expected to have type
+  ZeroFreeRight (b - 1 / 8)
+in the application
+  psi_sub_isBigO_of_zeroFreeRight hb
+controls/PsiSharpBPlant.lean:13:2: error: Type mismatch
+  psi_sub_isBigO_of_zeroFreeRight hb
+has type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b * Real.log x ^ 2
+but is expected to have type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b * Real.log x
+controls/PsiSharpBPlant.lean:17:2: error: Type mismatch
+  psi_sub_isBigO_of_zeroFreeRight
+has type
+  ZeroFreeRight ?m.41 → (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ ?m.41 * Real.log x ^ 2
+but is expected to have type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b * Real.log x ^ 2
+controls/PsiSharpBPlant.lean:21:2: error: Type mismatch
+  psi_sharp_of_oai fun {s} => H
+has type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (7 / 8) * Real.log x ^ 2
+but is expected to have type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (13 / 16) * Real.log x ^ 2
+controls/PsiSharpBPlant.lean:25:2: error: Type mismatch
+  psi_sharp_explicit_b hb
+has type
+  b ≤ 1 → ∃ Cψ, ∀ (x : ℝ), 16 ≤ x → |Chebyshev.psi x - x| ≤ Cψ * (x ^ b * Real.log x ^ 2)
+but is expected to have type
+  ∃ Cψ, ∀ (x : ℝ), 16 ≤ x → |Chebyshev.psi x - x| ≤ Cψ * (x ^ b * Real.log x ^ 2)
+controls/PsiSharpBPlant.lean:29:2: error: Type mismatch
+  abs_im_gammaOf_le hb ρ
+has type
+  |(Zeta23.gammaOf ↑ρ).im| ≤ b - 1 / 2
+but is expected to have type
+  |(Zeta23.gammaOf ↑ρ).im| ≤ b - 3 / 4

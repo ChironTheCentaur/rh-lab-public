@@ -1,0 +1,88 @@
+controls/NymanRatePlant.lean:9:263: error: Type mismatch
+  nymanWeighted_rate hH hb₀ hb₁ hbσ hσ1
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(σ - b))
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(2 * (σ - b)))
+controls/NymanRatePlant.lean:12:287: error: Application type mismatch: The argument
+  hbσ
+has type
+  b ≤ σ
+but is expected to have type
+  b < σ
+in the application
+  nymanWeighted_rate hH hb₀ hb₁ hbσ
+controls/NymanRatePlant.lean:15:253: error: Type mismatch
+  nymanWeighted_rate hH hb₀ hb₁ hbσ hσ1
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(σ - b))
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ) ≤
+                C * ↑M ^ (-(σ - b))
+controls/NymanRatePlant.lean:18:257: error: Type mismatch
+  nymanWeighted_rate hH hb₀ hb₁ hbσ hσ1
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(σ - b))
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 1 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(σ - b))
+controls/NymanRatePlant.lean:21:135: error: Type mismatch
+  smoothed_mobius_one_b hH hb₀ hb₁ diffν νpos suppν mass_one hκ hκ1
+has type
+  ∃ C, 0 ≤ C ∧ ∀ (N : ℝ), 1 ≤ N → ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-1) * ↑(Smooth1 ν κ (↑n / N))‖ ≤ C * N ^ (-((1 - b) / 2))
+but is expected to have type
+  ∃ C, 0 ≤ C ∧ ∀ (N : ℝ), 1 ≤ N → ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-1) * ↑(Smooth1 ν κ (↑n / N))‖ ≤ C * N ^ (-(1 - b))
+controls/NymanRatePlant.lean:23:335: error: Tactic `assumption` failed
+
+σ : ℝ
+hbσ : bLiu < σ
+hσ1 : σ < 1
+⊢ LiuHalfPlane
+controls/NymanRatePlant.lean:26:271: error: Application type mismatch: The argument
+  hε1
+has type
+  ε ≤ 2 - b
+but is expected to have type
+  ε ≤ 1 - b
+in the application
+  smoothed_G_b hH hb₀ hb₁ diffν νpos suppν mass_one hκ hκ1 hε hε1

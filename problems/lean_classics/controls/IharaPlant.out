@@ -1,0 +1,90 @@
+controls/IharaPlant.lean:11:47: error: Type mismatch
+  IharaQuadratic.ihara_quad_iff hq hlam
+has type
+  (∀ (u : ℂ), 1 - ↑lam * u + ↑q * u ^ 2 = 0 → 1 / q < ‖u‖ → ‖u‖ < 1 → ‖u‖ = 1 / √q) ↔ |lam| ≠ q + 1 → |lam| ≤ 2 * √q
+but is expected to have type
+  (∀ (u : ℂ), 1 - ↑lam * u + ↑q * u ^ 2 = 0 → 1 / q < ‖u‖ → ‖u‖ < 1 → ‖u‖ = 1 / √q) ↔ |lam| ≠ q + 1 → |lam| ≤ √q
+controls/IharaPlant.lean:15:51: error: Type mismatch
+  IharaQuadratic.ihara_quad_iff hq
+has type
+  |?m.98| ≤ q + 1 →
+    ((∀ (u : ℂ), 1 - ↑?m.98 * u + ↑q * u ^ 2 = 0 → 1 / q < ‖u‖ → ‖u‖ < 1 → ‖u‖ = 1 / √q) ↔
+      |?m.98| ≠ q + 1 → |?m.98| ≤ 2 * √q)
+but is expected to have type
+  (∀ (u : ℂ), 1 - ↑lam * u + ↑q * u ^ 2 = 0 → 1 / q < ‖u‖ → ‖u‖ < 1 → ‖u‖ = 1 / √q) ↔ |lam| ≠ q + 1 → |lam| ≤ 2 * √q
+controls/IharaPlant.lean:18:30: error: Application type mismatch: The argument
+  hreg
+has type
+  G.IsRegularOfDegree q
+but is expected to have type
+  G.IsRegularOfDegree (q + 1)
+in the application
+  ihara_rh_iff_ramanujan G hq hreg
+controls/IharaPlant.lean:21:2: error: Type mismatch
+  ihara_rh_iff_ramanujan G ?m.25
+has type
+  G.IsRegularOfDegree (?m.24 + 1) → (IharaRH G ?m.24 ↔ IsRamanujan G ?m.24)
+but is expected to have type
+  IharaRH G q ↔ IsRamanujan G q
+controls/IharaPlant.lean:21:27: error: Application type mismatch: The argument
+  hreg
+has type
+  G.IsRegularOfDegree (q + 1)
+but is expected to have type
+  1 ≤ ?m.24
+in the application
+  ihara_rh_iff_ramanujan G hreg
+controls/IharaPlant.lean:24:90: error: Type mismatch
+  bass G hVE u
+has type
+  (1 - u • hashimoto G).det =
+    (1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) * (1 - u • SimpleGraph.adjMatrix ℂ G + u ^ 2 • (degMat G - 1)).det
+but is expected to have type
+  (1 - u • hashimoto G).det =
+    (1 - u ^ 2) ^ #G.edgeFinset * (1 - u • SimpleGraph.adjMatrix ℂ G + u ^ 2 • (degMat G - 1)).det
+controls/IharaPlant.lean:27:103: error: Type mismatch
+  bass G hVE u
+has type
+  (1 - u • hashimoto G).det =
+    (1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) * (1 - u • SimpleGraph.adjMatrix ℂ G + u ^ 2 • (degMat G - 1)).det
+but is expected to have type
+  (1 - u • hashimoto G).det =
+    (1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) * (1 - u • SimpleGraph.adjMatrix ℂ G + u ^ 2 • degMat G).det
+controls/IharaPlant.lean:30:82: error: Type mismatch
+  bass_mul G u
+has type
+  1 - u ^ 2 ≠ 0 →
+    (1 - u • hashimoto G).det * (1 - u ^ 2) ^ Fintype.card V =
+      (1 + u • rev G).det * (1 - u • SimpleGraph.adjMatrix ℂ G + u ^ 2 • (degMat G - 1)).det
+but is expected to have type
+  (1 - u • hashimoto G).det * (1 - u ^ 2) ^ Fintype.card V =
+    (1 + u • rev G).det * (1 - u • SimpleGraph.adjMatrix ℂ G + u ^ 2 • (degMat G - 1)).det
+controls/IharaPlant.lean:32:71: error: Type mismatch
+  det_one_add_smul_rev G u
+has type
+  (1 + u • rev G).det = (1 - u ^ 2) ^ #G.edgeFinset
+but is expected to have type
+  (1 + u • rev G).det = (1 + u ^ 2) ^ #G.edgeFinset
+controls/IharaPlant.lean:34:68: error: Type mismatch
+  trace_hashimoto_pow G m
+has type
+  (hashimoto G ^ (m + 1)).trace = ↑(cycleCount G (m + 1))
+but is expected to have type
+  (hashimoto G ^ m).trace = ↑(cycleCount G (m + 1))
+controls/IharaPlant.lean:37:76: error: Application type mismatch: The argument
+  hu
+has type
+  ‖u‖ * R ≤ 1
+but is expected to have type
+  ‖u‖ * R < 1
+in the application
+  iharaZeta_mul_det G hR hu
+controls/IharaPlant.lean:39:59: error: Tactic `decide` proved that the proposition
+  cycleCount ⊤ 3 = 7
+is false
+controls/IharaPlant.lean:42:64: error: Type mismatch
+  trace_pow_eq_sum_roots M k
+has type
+  (M ^ k).trace = (Multiset.map (fun x => x ^ k) M.charpoly.roots).sum
+but is expected to have type
+  (M ^ k).trace = (Multiset.map (fun x => x ^ (k + 1)) M.charpoly.roots).sum

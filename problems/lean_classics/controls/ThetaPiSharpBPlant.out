@@ -1,0 +1,33 @@
+controls/ThetaPiSharpBPlant.lean:9:47: error: Application type mismatch: The argument
+  hb
+has type
+  ZeroFreeRight b
+but is expected to have type
+  ZeroFreeRight (b - 1 / 8)
+in the application
+  primeCounting_sub_Li_isBigO_of_zeroFreeRight hb
+controls/ThetaPiSharpBPlant.lean:14:2: error: Type mismatch
+  primeCounting_sub_Li_isBigO_of_zeroFreeRight hb
+has type
+  (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ b * Real.log x
+but is expected to have type
+  (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ b
+controls/ThetaPiSharpBPlant.lean:19:2: error: Type mismatch
+  primeCounting_sharp_of_oai fun {s} => H
+has type
+  (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ (7 / 8) * Real.log x
+but is expected to have type
+  (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ (13 / 16) * Real.log x
+controls/ThetaPiSharpBPlant.lean:23:2: error: Type mismatch
+  theta_sharp_global_b hb
+has type
+  b ≤ 1 → ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ C * (t ^ b * Real.log t ^ 2)
+but is expected to have type
+  ∃ C, 0 ≤ C ∧ ∀ (t : ℝ), 2 ≤ t → |Chebyshev.theta t - t| ≤ C * (t ^ b * Real.log t ^ 2)
+controls/ThetaPiSharpBPlant.lean:27:2: error: Type mismatch
+  primeCounting_sub_Li_isBigO_of_zeroFreeRight
+has type
+  ZeroFreeRight ?m.39 →
+    (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ ?m.39 * Real.log x
+but is expected to have type
+  (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ b * Real.log x

@@ -1,0 +1,75 @@
+controls/SBMGenPlant.lean:13:32: error: unsolved goals
+a : ℝ
+ha : 0 < a
+⊢ False
+controls/SBMGenPlant.lean:18:2: error: Type mismatch
+  zeroFreeRight_iff_sbm ha hb hb1
+has type
+  a + b ≠ 1 →
+    (ZeroFreeRight b ↔
+      a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+        Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1) / (↑a - ↑b + 1)‖)
+but is expected to have type
+  ZeroFreeRight b ↔
+    a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1) / (↑a - ↑b + 1)‖
+controls/SBMGenPlant.lean:23:2: error: Type mismatch
+  zeroFreeRight_iff_sbm ha hb hb1 hab
+has type
+  ZeroFreeRight b ↔
+    a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1) / (↑a - ↑b + 1)‖
+but is expected to have type
+  ZeroFreeRight b ↔
+    a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1) / (↑a + ↑b + 1)‖
+controls/SBMGenPlant.lean:29:2: error: Type mismatch
+  zeroFreeRight_iff_sbm_mul ha hb hb1
+has type
+  ZeroFreeRight b ↔
+    a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I) * (↑b - 1 + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1)‖
+but is expected to have type
+  ZeroFreeRight b ↔
+    a / (2 * Real.pi) * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I) * (↑b - 1 + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1)‖
+controls/SBMGenPlant.lean:34:33: error: Application type mismatch: The argument
+  hα
+has type
+  α ≤ 1 / 2
+but is expected to have type
+  α < 1 / 2
+in the application
+  zeroFreeRight_iff_sbm_four hα0 hα
+controls/SBMGenPlant.lean:40:2: error: Type mismatch
+  zeroFreeRight_iff_sbm_mul ha hb hb1
+has type
+  ZeroFreeRight b ↔
+    a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I) * (↑b - 1 + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b) * (↑a + ↑b - 1)‖
+but is expected to have type
+  ZeroFreeRight b ↔
+    a / Real.pi * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I) * (↑b - 1 + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta (↑a + ↑b)‖
+controls/SBMGenPlant.lean:43:2: error: Type mismatch
+  riemannHypothesis_iff_zeroFreeRight_half
+has type
+  RiemannHypothesis ↔ ZeroFreeRight (1 / 2)
+but is expected to have type
+  RiemannHypothesis ↔ ZeroFreeRight (3 / 4)
+controls/SBMGenPlant.lean:48:38: error: Application type mismatch: The argument
+  hb
+has type
+  1 / 2 ≤ b
+but is expected to have type
+  ZeroFreeRight ?m.104
+in the application
+  integral_R_line hb
+controls/SBMGenPlant.lean:53:2: error: Type mismatch
+  LeanClassics.SBMGen.lt_integral_R_line hb hc hz hρ
+has type
+  2 * Real.pi * Real.log ‖riemannZeta₁ ↑(b + c / 2)‖ <
+    ∫ (t : ℝ), Real.log ‖riemannZeta₁ (↑b + ↑(c * t) * I)‖ / (1 / 4 + t ^ 2)
+but is expected to have type
+  ∫ (t : ℝ), Real.log ‖riemannZeta₁ (↑b + ↑(c * t) * I)‖ / (1 / 4 + t ^ 2) <
+    2 * Real.pi * Real.log ‖riemannZeta₁ ↑(b + c / 2)‖

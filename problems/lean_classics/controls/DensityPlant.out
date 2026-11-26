@@ -1,0 +1,63 @@
+controls/DensityPlant.lean:8:14: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 ≤ σ
+but is expected to have type
+  1 / 2 < σ
+in the application
+  bohr_landau hσ
+controls/DensityPlant.lean:11:2: error: Type mismatch
+  bohr_landau hσ
+has type
+  ∃ C, ∀ (T : ℝ), 3 ≤ T → ↑(Nsigma σ 0 T) ≤ C * T
+but is expected to have type
+  ∃ C, ∀ (T : ℝ), 3 ≤ T → ↑(Nsigma σ 0 T) ≤ C
+controls/DensityPlant.lean:13:65: error: Type mismatch
+  nsigma_reflect σ T₁ T₂
+has type
+  NsigmaLeft σ T₁ T₂ = Nsigma σ T₁ T₂
+but is expected to have type
+  Nsigma σ T₁ T₂ = Nsigma (1 - σ) T₁ T₂
+controls/DensityPlant.lean:17:29: error: Application type mismatch: The argument
+  hε
+has type
+  0 ≤ ε
+but is expected to have type
+  0 < ε
+in the application
+  almost_all_zeros_near_line hε
+controls/DensityPlant.lean:21:27: error: Application type mismatch: The argument
+  h₁
+has type
+  1 / 2 ≤ σ₁
+but is expected to have type
+  1 / 2 < σ₁
+in the application
+  integral_norm_sq_zeta_le h₁
+controls/DensityPlant.lean:25:2: error: Type mismatch
+  integral_norm_sq_tail_le hσ hN hab
+has type
+  ∫ (t : ℝ) in a..b, ‖tailFn N σ t‖ ^ 2 ≤ π / 2 * N ^ (-(2 * σ))
+but is expected to have type
+  ∫ (t : ℝ) in a..b, ‖tailFn N σ t‖ ^ 2 ≤ π / 4 * N ^ (-(2 * σ))
+controls/DensityPlant.lean:29:2: error: Type mismatch
+  log_sep h
+has type
+  1 / (↑r + 2) ≤ |-Real.log (↑r + 1) - -Real.log (↑s + 1)|
+but is expected to have type
+  1 / (↑r + 1) ≤ |-Real.log (↑r + 1) - -Real.log (↑s + 1)|
+controls/DensityPlant.lean:36:2: error: Type mismatch
+  count_le hδ hδ' ht F hF
+has type
+  2 * δ / 9 * ∑ ρ ∈ F, ↑(zeroMult ρ) ≤
+    circleAverage (fun z => ‖riemannZeta z‖ ^ 2 / 2) (2 + ↑t * I) (3 / 2 - δ / 3) + Real.log 6
+but is expected to have type
+  2 * δ / 9 * ∑ ρ ∈ F, ↑(zeroMult ρ) ≤
+    circleAverage (fun z => ‖riemannZeta z‖ ^ 2 / 2) (2 + ↑t * I) (3 / 2 - δ / 3) + Real.log 2
+controls/DensityPlant.lean:43:2: error: Type mismatch
+  integral_norm_sq_sum_le x hinj hδ hsep
+has type
+  ∫ (t : ℝ) in ?m.151..?m.152, ‖∑ r, x r * cexp (↑(freq r) * ↑t * I)‖ ^ 2 ≤
+    (?m.152 - ?m.151) * ∑ r, ‖x r‖ ^ 2 + 26 * ∑ r, ‖x r‖ ^ 2 / δ r
+but is expected to have type
+  ∫ (t : ℝ) in a..b, ‖∑ r, x r * cexp (↑(freq r) * ↑t * I)‖ ^ 2 ≤ (b - a) * ∑ r, ‖x r‖ ^ 2 + 13 * ∑ r, ‖x r‖ ^ 2 / δ r

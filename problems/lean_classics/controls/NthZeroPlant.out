@@ -1,0 +1,100 @@
+controls/NthZeroPlant.lean:10:53: error: Type mismatch
+  nth_zero_asymptotic
+has type
+  Tendsto
+    (fun n =>
+      sInf
+            {T |
+              n ≤
+                ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                  (analyticOrderAt riemannZeta ρ).toNat} *
+          Real.log ↑n /
+        (2 * Real.pi * ↑n))
+    atTop (𝓝 1)
+but is expected to have type
+  Tendsto
+    (fun n =>
+      sInf
+            {T |
+              n ≤
+                ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                  (analyticOrderAt riemannZeta ρ).toNat} *
+          Real.log ↑n /
+        (Real.pi * ↑n))
+    atTop (𝓝 1)
+controls/NthZeroPlant.lean:15:57: error: Type mismatch
+  nth_zero_asymptotic
+has type
+  Tendsto
+    (fun n =>
+      sInf
+            {T |
+              n ≤
+                ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                  (analyticOrderAt riemannZeta ρ).toNat} *
+          Real.log ↑n /
+        (2 * Real.pi * ↑n))
+    atTop (𝓝 1)
+but is expected to have type
+  Tendsto
+    (fun n =>
+      sInf
+            {T |
+              n ≤
+                ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                  (analyticOrderAt riemannZeta ρ).toNat} *
+          Real.log ↑n /
+        (2 * Real.pi * ↑n))
+    atTop (𝓝 2)
+controls/NthZeroPlant.lean:20:49: error: Type mismatch
+  nth_zero_isEquivalent
+has type
+  (fun n =>
+      sInf
+        {T |
+          n ≤
+            ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+              (analyticOrderAt riemannZeta ρ).toNat}) ~[atTop]
+    fun n => 2 * Real.pi * ↑n / Real.log ↑n
+but is expected to have type
+  (fun n =>
+      sInf
+        {T |
+          n ≤
+            ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+              (analyticOrderAt riemannZeta ρ).toNat}) ~[atTop]
+    fun n => 2 * Real.pi * ↑n
+controls/NthZeroPlant.lean:25:62: error: Type mismatch
+  nth_zero_isEquivalent
+has type
+  (fun n =>
+      sInf
+        {T |
+          n ≤
+            ∑ᶠ (ρ : ℂ),
+              finsum fun (h : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}) =>
+                (analyticOrderAt riemannZeta ρ).toNat}) ~[atTop]
+    fun n => 2 * Real.pi * ↑n / Real.log ↑n
+but is expected to have type
+  (fun n =>
+      sInf
+        {T |
+          n ≤
+            ∑ᶠ (ρ : ℂ),
+              finsum fun (h : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im < T}) =>
+                (analyticOrderAt riemannZeta ρ).toNat}) ~[atTop]
+    fun n => 2 * Real.pi * ↑n / Real.log ↑n
+controls/NthZeroPlant.lean:27:48: error: Application type mismatch: The argument
+  hT
+has type
+  0 < T
+but is expected to have type
+  1 < T
+in the application
+  h_pos hT
+controls/NthZeroPlant.lean:29:60: error: Type mismatch
+  tendsto_F_div_h
+has type
+  Tendsto (fun T => F T / h T) atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun T => F T / h T) atTop (𝓝 (1 / 2))

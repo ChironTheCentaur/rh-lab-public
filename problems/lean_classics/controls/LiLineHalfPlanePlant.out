@@ -1,0 +1,60 @@
+controls/LiLineHalfPlanePlant.lean:7:52: error: Type mismatch
+  rfl
+has type
+  ?m.6 = ?m.6
+but is expected to have type
+  (masterRowsPlus b).length = 31
+controls/LiLineHalfPlanePlant.lean:9:117: error: Application type mismatch: The argument
+  ha
+has type
+  bLiu < a
+but is expected to have type
+  a < bLiu
+in the application
+  liCoeffLine_nonneg_of_liu H ha
+controls/LiLineHalfPlanePlant.lean:11:73: error: Type mismatch
+  master_rows_plus_of_liu H
+has type
+  ∀ p ∈ masterRowsPlus bLiu, p
+but is expected to have type
+  ∀ p ∈ masterRowsPlus (bLiu - 1 / 100), p
+controls/LiLineHalfPlanePlant.lean:13:92: error: Tactic `assumption` failed
+
+⊢ ZeroFreeRight bLiu
+controls/LiLineHalfPlanePlant.lean:15:125: error: Type mismatch
+  master_tfae_plus b
+has type
+  (masterRowsPlus b).TFAE
+but is expected to have type
+  (LeanClassics.UnifyLiu.masterRows b ++ [liLineRow b, 1 / 2 ≤ b ∧ ∀ (a : ℝ), 0 < a → sbmEq b a]).TFAE
+controls/LiLineHalfPlanePlant.lean:17:73: error: unsolved goals
+H : OAIQuasiRH
+⊢ False
+controls/LiLineHalfPlanePlant.lean:19:91: error: Type mismatch
+  liCoeffLine_nonneg_of_oai (fun {s} => H) ?m.25 n
+has type
+  0 ≤ liCoeffLine (7 / 8) ?m.24 n
+but is expected to have type
+  0 ≤ liCoeffLine (3 / 4) a n
+controls/LiLineHalfPlanePlant.lean:19:119: error: Application type mismatch: The argument
+  ha
+has type
+  a < 3 / 4
+but is expected to have type
+  ?m.24 < 7 / 8
+in the application
+  liCoeffLine_nonneg_of_oai (fun {s} => H) ha
+controls/LiLineHalfPlanePlant.lean:21:148: error: Application type mismatch: The argument
+  ha
+has type
+  a < 1 - bLiu
+but is expected to have type
+  1 - bLiu < a
+in the application
+  liCoeffLine_reflect_nonneg_of_liu H ha
+controls/LiLineHalfPlanePlant.lean:31:9: warning: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

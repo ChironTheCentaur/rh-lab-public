@@ -1,0 +1,83 @@
+controls/IdonealL1Plant.lean:15:53: error: Type mismatch
+  log_L_one_ge χ hχ1 hχ2 hH hg hg1 hzf hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (2 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+controls/IdonealL1Plant.lean:20:53: error: Type mismatch
+  log_L_one_ge χ hχ1 hχ2 hH hg hg1 hzf hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+        (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+controls/IdonealL1Plant.lean:25:53: error: Type mismatch
+  log_L_one_ge χ hχ1 hχ2 hH hg hg1 hzf hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / g) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+controls/IdonealL1Plant.lean:30:53: error: Type mismatch
+  log_L_one_ge χ hχ1 hχ2 hH hg hg1 hzf hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re - digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+controls/IdonealL1Plant.lean:35:53: error: Type mismatch
+  log_L_one_ge χ hχ1 hχ2 hH hg hg1 hzf hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * g)) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) +
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * g) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+controls/IdonealL1Plant.lean:41:53: error: Type mismatch
+  log_L_one_ge_of_oai (fun {q} [NeZero q] => H) χ hχ1 hχ2 hH hδ
+has type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * (1 / 8))) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * (1 / 8)) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  Real.log ((riemannZeta ↑(2 * (1 + δ))).re / (riemannZeta ↑(1 + δ)).re) -
+          (δ + δ ^ 2 / (2 * (1 / 4))) * (-(logDeriv riemannZeta ↑(1 + δ)).re + digamma (1 + δ / 2) / 2) -
+        Real.eulerMascheroniConstant * δ / 2 -
+      δ ^ 2 * Real.log (↑q / Real.pi) / (4 * (1 / 4)) ≤
+    Real.log ‖DirichletCharacter.LFunction χ 1‖

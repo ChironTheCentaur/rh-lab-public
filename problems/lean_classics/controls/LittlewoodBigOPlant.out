@@ -1,0 +1,36 @@
+controls/LittlewoodBigOPlant.lean:7:107: error: Type mismatch
+  riemannHypothesis_of_psi_isBigO_rate h
+has type
+  RiemannHypothesis
+but is expected to have type
+  ¬RiemannHypothesis
+controls/LittlewoodBigOPlant.lean:9:83: error: Type mismatch
+  not_psi_isBigO_rate_of_not_RH
+has type
+  ¬RiemannHypothesis → ¬(fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * lll x
+but is expected to have type
+  ¬(fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * lll x
+controls/LittlewoodBigOPlant.lean:11:134: error: Application type mismatch: The argument
+  h
+has type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x
+but is expected to have type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * lll x
+in the application
+  riemannHypothesis_of_psi_isBigO_rate h
+controls/LittlewoodBigOPlant.lean:13:182: error: Application type mismatch: The argument
+  le_refl 0
+has type
+  0 ≤ 0
+but is expected to have type
+  0 < 0
+in the application
+  not_isBigO_rate_of_frequently hc (le_refl 0)
+controls/LittlewoodBigOPlant.lean:15:145: error: Application type mismatch: The argument
+  h
+has type
+  (fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * lll x
+but is expected to have type
+  (fun x => Chebyshev.theta x - x) =O[atTop] fun x => √x * lll x
+in the application
+  riemannHypothesis_of_theta_isBigO_rate h

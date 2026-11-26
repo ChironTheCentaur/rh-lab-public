@@ -1,0 +1,26 @@
+name = "RestsOnGRH"
+version = "0.1.0"
+defaultTargets = ["RestsOnGRH"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+# Our RH ⇒ X theorems (problems/lean_classics, which inherits Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+# through problems/zeta23_v435).
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+# Levent Alpöge's GRH proof (lsernau/grh-lean, compact edition), pinned. Same Mathlib commit as above.
+# It supplies the root-namespace theorem `riemannHypothesis : RiemannHypothesis` (Mathlib's RiemannHypothesis)
+# and the Dirichlet-L statements in its `Statements` module.
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+[[lean_lib]]
+name = "RestsOnGRH"

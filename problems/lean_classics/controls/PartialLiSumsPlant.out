@@ -1,0 +1,61 @@
+controls/PartialLiSumsPlant.lean:7:300: error: linarith failed to find a contradiction
+ι : Type u_1
+m h : ι → ℝ
+hfin : ∀ (t : ℝ), {i | h i ≤ t}.Finite
+hm : ∀ (i : ι), 0 ≤ m i
+T : ℝ
+hT : 1 ≤ T
+hN : ∀ (t : ℝ), T ≤ t → Nf m h hfin t - Nf m h hfin T ≤ 2 * (Mf t - Mf T + Ef t + Ef T)
+a✝ : T < 2 * π
+⊢ False
+failed
+controls/PartialLiSumsPlant.lean:9:273: error: linarith failed to find a contradiction
+ι : Type u_1
+m h : ι → ℝ
+hfin : ∀ (t : ℝ), {i | h i ≤ t}.Finite
+hm : ∀ (i : ι), 0 ≤ m i
+T : ℝ
+hT : 2 * π ≤ T
+hN : ∀ (t : ℝ), T ≤ t → Nf m h hfin t - Nf m h hfin T ≤ 2 * (Mf t - Mf T + Ef t + Ef T)
+a✝ : S4two T / 2 < ∑' (i : ι), if T < h i then m i * (h i ^ 4)⁻¹ else 0
+⊢ False
+failed
+controls/PartialLiSumsPlant.lean:11:233: error: linarith failed to find a contradiction
+ι : Type u_1
+s : Finset ι
+m h : ι → ℝ
+Y R : ℝ
+hY : 0 < Y
+hYR : Y ≤ R
+hs : ∀ i ∈ s, Y < h i ∧ h i ≤ R
+hC : ∀ t ∈ Icc Y R, 2 * (Mf t - Mf Y - Ef t - Ef Y) ≤ cnt s m h t
+a✝ : ∑ i ∈ s, m i * (h i ^ 2)⁻¹ < S2two Y
+⊢ False
+failed
+controls/PartialLiSumsPlant.lean:13:362: error: Application type mismatch: The argument
+  hN
+has type
+  ∀ (t : ℝ), Y ≤ t → Nf m h hfin t - Nf m h hfin Y ≤ 2 * (Mf t - Mf Y + Ef t + Ef Y)
+but is expected to have type
+  ∀ (t : ℝ), Y ≤ t → 2 * (Mf t - Mf Y - Ef t - Ef Y) ≤ Nf m h hfin t - Nf m h hfin Y
+in the application
+  tsum_inv_sq_ge m h hfin hm hY hN
+controls/PartialLiSumsPlant.lean:15:434: error: linarith failed to find a contradiction
+ι : Type u_1
+s : Finset ι
+m h : ι → ℝ
+G g U P : ℝ → ℝ
+a b : ℝ
+hab : a ≤ b
+hs : ∀ i ∈ s, a < h i ∧ h i ≤ b
+hG : ∀ t ∈ Icc a b, HasDerivAt G (g t) t
+hg : ContinuousOn g (Icc a b)
+hGb : 0 ≤ G b
+hU : ContinuousOn U (Icc a b)
+hP : ∀ t ∈ Icc a b, HasDerivAt P (g t * U t) t
+hC : ∀ t ∈ Icc a b, cnt s m h t ≤ U t
+t : ℝ
+ht : t ∈ Icc a b
+a✝ : 0 < g t
+⊢ False
+failed

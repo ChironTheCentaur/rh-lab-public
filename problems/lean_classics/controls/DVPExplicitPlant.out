@@ -1,0 +1,68 @@
+controls/DVPExplicitPlant.lean:8:69: error: Application type mismatch: The argument
+  hσ
+has type
+  1 - 1 / (100 * Real.log (|s.im| + 2)) ≤ s.re
+but is expected to have type
+  1 - 1 / (150 * Real.log (|s.im| + 2)) ≤ s.re
+in the application
+  riemannZeta_ne_zero_of_explicit_region s hγ hσ
+controls/DVPExplicitPlant.lean:11:66: error: Application type mismatch: The argument
+  hγ
+has type
+  1 / 2 ≤ |s.im|
+but is expected to have type
+  1 ≤ |s.im|
+in the application
+  riemannZeta_ne_zero_of_explicit_region s hγ
+controls/DVPExplicitPlant.lean:14:69: error: Application type mismatch: The argument
+  hσ
+has type
+  1 - 1 / (150 * Real.log (|s.im| + 1)) ≤ s.re
+but is expected to have type
+  1 - 1 / (150 * Real.log (|s.im| + 2)) ≤ s.re
+in the application
+  riemannZeta_ne_zero_of_explicit_region s hγ hσ
+controls/DVPExplicitPlant.lean:17:75: error: Application type mismatch: The argument
+  hσ
+has type
+  1 - 1 / (30 * Real.log |s.im|) ≤ s.re
+but is expected to have type
+  1 - 1 / (40 * Real.log |s.im|) ≤ s.re
+in the application
+  riemannZeta_ne_zero_of_explicit_region_large s hγ hσ
+controls/DVPExplicitPlant.lean:20:72: error: Application type mismatch: The argument
+  hγ
+has type
+  Real.exp 15 ≤ |s.im|
+but is expected to have type
+  Real.exp 16 ≤ |s.im|
+in the application
+  riemannZeta_ne_zero_of_explicit_region_large s hγ
+controls/DVPExplicitPlant.lean:25:46: error: Type mismatch
+  four_div_le ρ₀ hρ₀ hγ hσ1 hσ2
+has type
+  4 / (σ - ρ₀.re) ≤ 3 / (σ - 1) + 2 * Real.log (|ρ₀.im| + 6) + Real.log (2 * |ρ₀.im| + 6) / 2 + 19 / 4
+but is expected to have type
+  4 / (σ - ρ₀.re) ≤ 3 / (σ - 1) + 2 * Real.log (|ρ₀.im| + 6) + Real.log (2 * |ρ₀.im| + 6) / 2 + 4
+controls/DVPExplicitPlant.lean:30:77: error: Application type mismatch: The argument
+  hσ2
+has type
+  σ ≤ 1 + 1 / 10
+but is expected to have type
+  σ ≤ 1 + 1 / 20
+in the application
+  four_div_le ρ₀ hρ₀ hγ hσ1 hσ2
+controls/DVPExplicitPlant.lean:33:67: error: Type mismatch
+  re_logDeriv_Gammaℝ_le hs
+has type
+  (logDeriv Gammaℝ s).re ≤ Real.log (‖s‖ + 4) / 2 - 1 / 2
+but is expected to have type
+  (logDeriv Gammaℝ s).re ≤ Real.log (‖s‖ + 4) / 2 - 1
+controls/DVPExplicitPlant.lean:36:93: error: Application type mismatch: The argument
+  hs
+has type
+  0 < s.re
+but is expected to have type
+  1 ≤ s.re
+in the application
+  re_logDeriv_Gammaℝ_le hs

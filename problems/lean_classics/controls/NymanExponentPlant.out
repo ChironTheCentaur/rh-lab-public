@@ -1,0 +1,116 @@
+controls/NymanExponentPlant.lean:9:263: error: Type mismatch
+  nymanWeighted_rate_sharp hH hb₀ hb₁ hbσ hσ1 hη
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(2 * (σ - b) - η))
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(2 * (σ - b)))
+controls/NymanExponentPlant.lean:12:311: error: Application type mismatch: The argument
+  hη
+has type
+  0 ≤ η
+but is expected to have type
+  0 < η
+in the application
+  nymanWeighted_rate_sharp hH hb₀ hb₁ hbσ hσ1 hη
+controls/NymanExponentPlant.lean:15:303: error: Application type mismatch: The argument
+  hbσ
+has type
+  b ≤ σ
+but is expected to have type
+  b < σ
+in the application
+  nymanWeighted_rate_sharp hH hb₀ hb₁ hbσ
+controls/NymanExponentPlant.lean:18:263: error: Type mismatch
+  nymanWeighted_rate_sharp hH hb₀ hb₁ hbσ hσ1 hη
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(2 * (σ - b) - η))
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ) ≤
+                C * ↑M ^ (-(2 * (σ - b) - η))
+controls/NymanExponentPlant.lean:21:267: error: Type mismatch
+  nymanWeighted_rate_sharp hH hb₀ hb₁ hbσ hσ1 hη
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 0 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(2 * (σ - b) - η))
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∃ c,
+            ∑ k, c k * ↑(1 / (↑↑k + 1)) = 1 ∧
+              ∫ (x : ℝ) in Ioc 0 1, ‖1 - ∑ k, c k * ↑(Int.fract (1 / (↑↑k + 1) / x))‖ ^ 2 * x ^ (2 * σ - 1) ≤
+                C * ↑M ^ (-(2 * (σ - b) - η))
+controls/NymanExponentPlant.lean:24:205: error: Type mismatch
+  smoothed_G_eta hH hb₀ hb₁ diffν νpos suppν mass_one hκ hκ1 hη hηε hηb hε1
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (N : ℝ),
+        1 ≤ N →
+          ∀ (τ : ℝ),
+            ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-wB b ε τ) * ↑(Smooth1 ν κ (↑n / N)) - LeanClassics.MertensRH.G (wB b ε τ)‖ ≤
+              C * N ^ (-(ε - η)) * (1 + |τ|) ^ (1 / 8)
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (N : ℝ),
+        1 ≤ N →
+          ∀ (τ : ℝ),
+            ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-wB b ε τ) * ↑(Smooth1 ν κ (↑n / N)) - LeanClassics.MertensRH.G (wB b ε τ)‖ ≤
+              C * N ^ (-ε) * (1 + |τ|) ^ (1 / 8)
+controls/NymanExponentPlant.lean:27:273: error: Application type mismatch: The argument
+  hηε
+has type
+  η ≤ ε
+but is expected to have type
+  η < ε
+in the application
+  smoothed_G_eta hH hb₀ hb₁ diffν νpos suppν mass_one hκ hκ1 hη hηε
+controls/NymanExponentPlant.lean:30:135: error: Type mismatch
+  smoothed_mobius_one_eta hH hb₀ hb₁ diffν νpos suppν mass_one hκ hκ1 hη hηb
+has type
+  ∃ C, 0 ≤ C ∧ ∀ (N : ℝ), 1 ≤ N → ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-1) * ↑(Smooth1 ν κ (↑n / N))‖ ≤ C * N ^ (-(1 - b - η))
+but is expected to have type
+  ∃ C, 0 ≤ C ∧ ∀ (N : ℝ), 1 ≤ N → ‖∑' (n : ℕ), ↑(μ n) * ↑n ^ (-1) * ↑(Smooth1 ν κ (↑n / N))‖ ≤ C * N ^ (-(1 - b))
+controls/NymanExponentPlant.lean:33:306: error: Tactic `assumption` failed
+
+σ : ℝ
+hbσ : bLiu < σ
+hσ1 : σ < 1
+η : ℝ
+hη : 0 < η
+⊢ LiuHalfPlane

@@ -1,0 +1,54 @@
+controls/AmorosoPlant.lean:9:2: error: Type mismatch
+  riemannHypothesis_iff_amoroso
+has type
+  RiemannHypothesis ↔ ∀ (ε : ℝ), 0 < ε → (fun N => height (F N)) =O[atTop] fun N => ↑N ^ (1 / 2 + ε)
+but is expected to have type
+  RiemannHypothesis ↔ (fun N => height (F N)) =O[atTop] fun N => ↑N ^ (1 / 2)
+controls/AmorosoPlant.lean:11:46: error: Type mismatch
+  abs_M_le_four_mul_height N
+has type
+  |M N| ≤ 4 * height (F N)
+but is expected to have type
+  |M N| ≤ 2 * height (F N)
+controls/AmorosoPlant.lean:14:60: error: Type mismatch
+  abs_M_le_four_mul_height N
+has type
+  |M N| ≤ 4 * height (F N)
+but is expected to have type
+  |M N| ≤ 4 * ((2 * π)⁻¹ * ∫ (θ : ℝ) in -π..π, log ‖Polynomial.eval (Complex.exp (↑θ * Complex.I)) (F N)‖)
+controls/AmorosoPlant.lean:17:83: error: Type mismatch
+  (integrals_circle N).right
+has type
+  ∫ (θ : ℝ) in 0..2 * π, log ‖Polynomial.eval (Complex.exp (↑θ * Complex.I)) (F N)‖ * cos θ = -(M N * π)
+but is expected to have type
+  ∫ (θ : ℝ) in 0..2 * π, log ‖Polynomial.eval (Complex.exp (↑θ * Complex.I)) (F N)‖ * cos θ = M N * π
+controls/AmorosoPlant.lean:20:79: error: Application type mismatch: The argument
+  ha
+has type
+  1 / 2 ≤ a
+but is expected to have type
+  1 / 2 < a
+in the application
+  height_F_le hC ha
+controls/AmorosoPlant.lean:23:56: error: Type mismatch
+  log_norm_eval_F hz N
+has type
+  log ‖Polynomial.eval z (F N)‖ = ∑ d ∈ Finset.Icc 1 N, M (N / d) * log ‖z ^ d - 1‖
+but is expected to have type
+  log ‖Polynomial.eval z (F N)‖ = ∑ d ∈ Finset.Icc 1 N, M N * log ‖z ^ d - 1‖
+controls/AmorosoPlant.lean:26:78: error: Application type mismatch: The argument
+  hz
+has type
+  ‖z‖ = 1
+but is expected to have type
+  ‖?m.41‖ ≠ 1
+in the application
+  log_norm_eval_F hz
+controls/AmorosoPlant.lean:29:81: error: Application type mismatch: The argument
+  hR
+has type
+  0 < R
+but is expected to have type
+  1 ≤ R
+in the application
+  norm_eval_F_le_of_one_le N hw hR

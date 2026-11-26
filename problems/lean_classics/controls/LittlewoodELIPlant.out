@@ -1,0 +1,54 @@
+controls/LittlewoodELIPlant.lean:7:141: error: Tactic `assumption` failed
+
+hRH : RiemannHypothesis
+⊢ ELI2
+controls/LittlewoodELIPlant.lean:9:111: error: Type mismatch
+  not_psi_isBigO_rate_of_ELI2 hE
+has type
+  ¬(fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * lll x
+but is expected to have type
+  ¬(fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * Real.log (Real.log x)
+controls/LittlewoodELIPlant.lean:11:342: error: Application type mismatch: The argument
+  hs
+has type
+  ∀ (ℓ : ι → ℤ), ℓ ≠ 0 → (∀ (i : ι), |ℓ i| ≤ 1) → μ ≤ |lam g ℓ|
+but is expected to have type
+  LeanClassics.TrigWeight.Sep ?m.100 μ
+in the application
+  @sum_le_of_forall_ge ?m.97 ?m.98 ?m.99 ?m.100 ?m.101 μ hμ hs
+controls/LittlewoodELIPlant.lean:13:310: error: Application type mismatch: The argument
+  hE
+has type
+  ∃ C,
+    0 < C ∧
+      ∃ᶠ (T : ℝ) in atTop,
+        ∀ (G : Finset ℝ),
+          (∀ g ∈ G, IsOrd T g) →
+            ∀ (ℓ : ↥G → ℤ),
+              ℓ ≠ 0 → (∃ k, |ℓ k| ≤ 2 ∧ ∀ (i : ↥G), i ≠ k → |ℓ i| ≤ 1) → C * Real.exp (-Real.exp T) ≤ |∑ i, ↑(ℓ i) * ↑i|
+but is expected to have type
+  ELI2
+in the application
+  not_psi_isBigO_rate_of_ELI2 hE
+controls/LittlewoodELIPlant.lean:15:44: error: Type mismatch
+  not_psi_isBigO_rate_of_ELI2 hE
+has type
+  ¬(fun x => Chebyshev.psi x - x) =O[atTop] fun x => √x * lll x
+but is expected to have type
+  ¬RiemannHypothesis
+controls/LittlewoodELIPlant.lean:17:190: error: Application type mismatch: The argument
+  hE
+has type
+  ELI2
+but is expected to have type
+  RiemannHypothesis
+in the application
+  not_primeCounting_isBigO_rate_of_ELI2 hE
+controls/LittlewoodELIPlant.lean:19:41: error: Application type mismatch: The argument
+  hE
+has type
+  ELI2
+but is expected to have type
+  ELI
+in the application
+  eli2_of_eli hE

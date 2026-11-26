@@ -1,0 +1,42 @@
+controls/MontgomerySpikePlant.lean:7:74: error: Application type mismatch: The argument
+  hT
+has type
+  0 ≤ T
+but is expected to have type
+  1 ≤ T
+in the application
+  one_le_log_two_add hT
+controls/MontgomerySpikePlant.lean:10:90: error: Type mismatch
+  integral_paperFT_mk hg hsupp
+has type
+  ∫ (r : ℝ), Zeta23.paperFT (LeanClassics.MontgomeryEF.mk g ?m.39 ?m.40) ↑r = 2 * ↑Real.pi * g (-?m.39)
+but is expected to have type
+  ∫ (r : ℝ), Zeta23.paperFT (LeanClassics.MontgomeryEF.mk g L t) ↑r = 2 * ↑Real.pi * g L
+controls/MontgomerySpikePlant.lean:15:86: error: Tactic `assumption` failed
+
+g : ℝ → ℂ
+a L M T : ℝ
+hg : ContDiff ℝ 2 g
+ha : 0 ≤ a
+hsupp : ∀ (v : ℝ), g v ≠ 0 → |v| ≤ a
+hM : ∀ (v : ℝ), ‖g v‖ ≤ M
+hT : 1 ≤ T
+⊢ RiemannHypothesis
+controls/MontgomerySpikePlant.lean:19:37: error: Type mismatch
+  abs_integral_gammaBracket_sq_sub_le hT
+has type
+  |(∫ (t : ℝ) in 0..T, Zeta23.EF.gammaBracket t ^ 2) - T * Real.log (2 + T) ^ 2| ≤ 198 * T * Real.log (2 + T)
+but is expected to have type
+  |(∫ (t : ℝ) in 0..T, Zeta23.EF.gammaBracket t ^ 2) - T * Real.log (2 + T) ^ 2| ≤ 98 * T * Real.log (2 + T)
+controls/MontgomerySpikePlant.lean:24:28: error: Type mismatch
+  tendsto_spike hRH hg ha hsupp
+has type
+  Tendsto (fun T => (∫ (t : ℝ) in 0..T, ‖Zr g ?m.92 t‖ ^ 2) / (T * Real.log (2 + T) ^ 2)) atTop (𝓝 (‖g (-?m.92)‖ ^ 2))
+but is expected to have type
+  Tendsto (fun T => (∫ (t : ℝ) in 0..T, ‖Zr g L t‖ ^ 2) / (T * Real.log (2 + T))) atTop (𝓝 (‖g (-L)‖ ^ 2))
+controls/MontgomerySpikePlant.lean:29:32: error: Type mismatch
+  tendsto_spike hRH hg ha hsupp
+has type
+  Tendsto (fun T => (∫ (t : ℝ) in 0..T, ‖Zr g ?m.121 t‖ ^ 2) / (T * Real.log (2 + T) ^ 2)) atTop (𝓝 (‖g (-?m.121)‖ ^ 2))
+but is expected to have type
+  Tendsto (fun T => (∫ (t : ℝ) in 0..T, ‖Zr g L t‖ ^ 2) / (T * Real.log (2 + T) ^ 2)) atTop (𝓝 (2 * ‖g (-L)‖ ^ 2))

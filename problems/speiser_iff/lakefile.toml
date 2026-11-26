@@ -1,0 +1,33 @@
+name = "SpeiserIff"
+version = "0.1.0"
+defaultTargets = ["SpeiserIff"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# One environment for both halves on Mathlib 56a00585 (tag v4.35.0): problems/speiser (PNT+ 127b50e3, whose
+# manifest pins this Mathlib) and problems/speiser_lm, whose zeta23 is the v4.35.0 port in problems/zeta23_v435.
+# Until 2026-11-05 this was Mathlib 0df444a3 (v4.33.1, PNT+ 3853b4ba) with zeta23 rebuilt from 51e6992e.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# zeta23 (the v4.35.0 port) patched by setup_zeta23.sh (run it first): its verbatim copies of PNT+'s Sobolev, Fourier and ZetaConj
+# are replaced by imports of the originals, which otherwise clash with PNT+ (191 shared names).
+[[require]]
+name = "Zeta23"
+path = "vendor/zeta23/zeta23"
+
+[[require]]
+name = "Speiser"
+path = "../speiser"
+
+[[require]]
+name = "SpeiserLM"
+path = "../speiser_lm"
+
+[[lean_lib]]
+name = "SpeiserIff"

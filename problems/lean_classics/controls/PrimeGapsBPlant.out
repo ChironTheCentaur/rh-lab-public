@@ -1,0 +1,29 @@
+controls/PrimeGapsBPlant.lean:9:2: error: Type mismatch
+  exists_prime_between_of_zeroFreeRight hb hb1
+has type
+  ∃ C, ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + C * (x ^ b * log x ^ 2)
+but is expected to have type
+  ∃ C, ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + C * x ^ b
+controls/PrimeGapsBPlant.lean:14:2: error: Type mismatch
+  exists_prime_between_of_zeroFreeRight hb
+has type
+  b < 1 → ∃ C, ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + C * (x ^ b * log x ^ 2)
+but is expected to have type
+  ∃ C, ∀ᶠ (x : ℝ) in atTop, ∃ p, Nat.Prime p ∧ x < ↑p ∧ ↑p ≤ x + C * (x ^ b * log x ^ 2)
+controls/PrimeGapsBPlant.lean:18:2: error: Type mismatch
+  theta_sub_isBigO_of_zeroFreeRight hb
+has type
+  (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ b * log x ^ 2
+but is expected to have type
+  (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ b
+controls/PrimeGapsBPlant.lean:27:46: error: Application type mismatch: The argument
+  hCbig
+has type
+  |C₀| < C
+but is expected to have type
+  (1 + K) * |C₀| < C
+in the application
+  exists_prime_of_theta_bound hK hθ hpos hdbl hCbig
+controls/PrimeGapsBPlant.lean:32:44: error: unsolved goals
+hb : ZeroFreeRight 1
+⊢ False

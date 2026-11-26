@@ -1,0 +1,43 @@
+controls/LogZetaRHPlant.lean:8:93: error: Type mismatch
+  log_norm_zeta_half_le hRH
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ C * (Real.log T / Real.log (Real.log T) ^ 2)
+controls/LogZetaRHPlant.lean:11:89: error: Type mismatch
+  log_norm_zeta_half_le
+has type
+  RiemannHypothesis →
+    ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ C * (Real.log T / Real.log (Real.log T))
+controls/LogZetaRHPlant.lean:14:91: error: Type mismatch
+  log_norm_zeta_half_le hRH
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → |Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖| ≤ C * (Real.log T / Real.log (Real.log T))
+controls/LogZetaRHPlant.lean:21:2: error: Type mismatch
+  log_norm_le_explicit hRH hM hx hℓ hT h0
+has type
+  Real.log ‖riemannZeta (pt T (1 / 2))‖ ≤ 1 + (13 * M + 124) * (x * Real.log x + (Real.log (T + 3) + 5) / Real.log x)
+but is expected to have type
+  Real.log ‖riemannZeta (pt T (1 / 2))‖ ≤ 1 + (13 * M + 123) * (x * Real.log x + (Real.log (T + 3) + 5) / Real.log x)
+controls/LogZetaRHPlant.lean:24:66: error: Type mismatch
+  neg_re_logDeriv_le hRH hT hσ hσ4
+has type
+  -(logDeriv riemannZeta (pt T σ)).re ≤ Real.log (T + 3) + 6
+but is expected to have type
+  -(logDeriv riemannZeta (pt T σ)).re ≤ Real.log (T + 3) + 5
+controls/LogZetaRHPlant.lean:26:57: error: Type mismatch
+  log_norm_two_le T
+has type
+  Real.log ‖riemannZeta (pt T 2)‖ ≤ 1
+but is expected to have type
+  Real.log ‖riemannZeta (pt T 2)‖ ≤ 0
+controls/LogZetaRHPlant.lean:30:2: error: Type mismatch
+  norm_zeta_half_le_exp hRH
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ Real.exp (C * (Real.log T / Real.log (Real.log T)))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ Real.exp (C * (Real.log T / Real.log (Real.log T) ^ 2))

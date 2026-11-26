@@ -1,0 +1,64 @@
+controls/MontgomeryMeanPlant.lean:7:73: error: Type mismatch
+  peetre γ t
+has type
+  1 / (1 + (γ - t) ^ 2) ≤ 2 * (1 + t ^ 2) / (1 + γ ^ 2)
+but is expected to have type
+  1 / (1 + (γ - t) ^ 2) ≤ (1 + t ^ 2) / (1 + γ ^ 2)
+controls/MontgomeryMeanPlant.lean:10:59: error: Type mismatch
+  sq_diff_le h hε
+has type
+  |‖Z‖ ^ 2 - ‖P‖ ^ 2| ≤ ε * ‖P‖ ^ 2 + (1 + 1 / ε) * e ^ 2
+but is expected to have type
+  |‖Z‖ ^ 2 - ‖P‖ ^ 2| ≤ ε * ‖P‖ ^ 2 + 1 / ε * e ^ 2
+controls/MontgomeryMeanPlant.lean:14:79: error: Type mismatch
+  integral_E_sq_le hN hL hT
+has type
+  ∫ (t : ℝ) in 0..T, (N * (KG + 2 * Real.exp ?m.189 * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))) ^ 2 ≤
+    2 * N ^ 2 * KG ^ 2 * T + 64 * N ^ 2 * Real.exp (2 * ?m.189) * Real.exp L
+but is expected to have type
+  ∫ (t : ℝ) in 0..T, (N * (KG + 2 * Real.exp a * (Real.exp (L / 2) + Real.exp (-(L / 2))) / (1 + t ^ 2))) ^ 2 ≤
+    2 * N ^ 2 * KG ^ 2 * T + 32 * N ^ 2 * Real.exp (2 * a) * Real.exp L
+controls/MontgomeryMeanPlant.lean:24:19: error: Tactic `assumption` failed
+
+⊢ RiemannHypothesis
+controls/MontgomeryMeanPlant.lean:33:2: error: Type mismatch
+  zero_sum_mean_sq hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ {g : ℝ → ℂ} {a L M T ε : ℝ},
+        ContDiff ℝ 2 g →
+          0 ≤ a →
+            (∀ (v : ℝ), g v ≠ 0 → |v| ≤ a) →
+              (∀ (v : ℝ), ‖g v‖ ≤ M) →
+                a < L →
+                  0 ≤ T →
+                    0 < ε →
+                      |(∫ (t : ℝ) in 0..T, ‖Zr g L t‖ ^ 2) -
+                            T * ((L * ∫ (v : ℝ), ‖g v‖ ^ 2) + ∫ (v : ℝ), v * ‖g v‖ ^ 2)| ≤
+                        (1 + ε) *
+                              (T *
+                                  (Ng (WL (fun v => ↑(‖g v‖ ^ 2)) L) * (K + 2 * Real.exp a * Real.exp (-(L / 2))) +
+                                    M ^ 2 * Real.exp (-(L - a)) * ((L + a) * (2 * Real.exp ((L + a) / 2) * (L + a)))) +
+                                52 * M ^ 2 * (L + a) ^ 2 * Real.exp (L + a)) +
+                            ε * T * ((L * ∫ (v : ℝ), ‖g v‖ ^ 2) + ∫ (v : ℝ), v * ‖g v‖ ^ 2) +
+                          (1 + 1 / ε) * (2 * Ng g ^ 2 * KG ^ 2 * T + 64 * Ng g ^ 2 * Real.exp (2 * a) * Real.exp L)
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ {g : ℝ → ℂ} {a L M T ε : ℝ},
+        ContDiff ℝ 2 g →
+          0 ≤ a →
+            (∀ (v : ℝ), g v ≠ 0 → |v| ≤ a) →
+              (∀ (v : ℝ), ‖g v‖ ≤ M) →
+                a < L →
+                  0 ≤ T →
+                    0 < ε →
+                      |(∫ (t : ℝ) in 0..T, ‖Zr g L t‖ ^ 2) -
+                            T * ((L * ∫ (v : ℝ), ‖g v‖ ^ 2) + ∫ (v : ℝ), v * ‖g v‖ ^ 2)| ≤
+                        (1 + ε) *
+                            (T *
+                                (Ng (WL (fun v => ↑(‖g v‖ ^ 2)) L) * (K + 2 * Real.exp a * Real.exp (-(L / 2))) +
+                                  M ^ 2 * Real.exp (-(L - a)) * ((L + a) * (2 * Real.exp ((L + a) / 2) * (L + a)))) +
+                              52 * M ^ 2 * (L + a) ^ 2 * Real.exp (L + a)) +
+                          (1 + 1 / ε) * (2 * Ng g ^ 2 * KG ^ 2 * T + 64 * Ng g ^ 2 * Real.exp (2 * a) * Real.exp L)

@@ -1,0 +1,21 @@
+name = "JensenPolya"
+version = "0.1.0"
+defaultTargets = ["JensenPolya"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.mathlibStandardSet = true
+linter.style.header = false
+linter.style.longLine = false
+
+# Pinned to the PrimeNumberTheoremAnd (PNT+) commit the files were written against; Mathlib comes
+# from PNT+'s own manifest (v4.35.0).
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+[[lean_lib]]
+name = "JensenPolya"

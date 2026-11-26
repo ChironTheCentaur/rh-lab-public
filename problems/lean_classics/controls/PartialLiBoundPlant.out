@@ -1,0 +1,49 @@
+controls/PartialLiBoundPlant.lean:7:220: error: linarith failed to find a contradiction
+case h1
+ρ : ℂ
+hre0 : 0 < ρ.re
+hre1 : ρ.re < 1
+n : ℕ
+Y T : ℝ
+hY : 1 ≤ Y
+hYn : ↑n * Y / (Y ^ 2 - 1 / 4) ≤ Real.pi
+hT : 0 < T
+x✝ : |ρ.im| ≤ T
+a✝ : ρ.re < 1 / 2
+⊢ False
+failed
+controls/PartialLiBoundPlant.lean:9:236: error: linarith failed to find a contradiction
+ρ : ℂ
+hre0 : 0 ≤ ρ.re
+hre1 : ρ.re ≤ 1
+n : ℕ
+Y : ℝ
+hY : 1 ≤ Y
+hγ : Y < |ρ.im|
+a✝ : Real.pi < ↑n * Y / (Y ^ 2 - 1 / 4)
+⊢ False
+failed
+controls/PartialLiBoundPlant.lean:11:180: error: linarith failed to find a contradiction
+ρ : ℂ
+hre0 : 0 ≤ ρ.re
+hre1 : ρ.re ≤ 1
+T : ℝ
+hT : 0 < T
+hγ : T < |ρ.im|
+n : ℕ
+a✝ : ↑n ^ 2 / (4 * ρ.im ^ 4) < ‖1 - 1 / ρ‖ ^ n + (‖1 - 1 / ρ‖ ^ n)⁻¹ - 2
+⊢ False
+failed
+controls/PartialLiBoundPlant.lean:13:63: error: linarith failed to find a contradiction
+x : ℝ
+a✝ : x ^ 2 < Real.exp x + Real.exp (-x) - 2
+⊢ False
+failed
+controls/PartialLiBoundPlant.lean:15:111: error: linarith failed to find a contradiction
+case h2
+ρ : ℂ
+h : ρ.re = 3 / 4
+n : ℕ
+a✝ : 1 / 2 < ρ.re
+⊢ False
+failed

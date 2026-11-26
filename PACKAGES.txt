@@ -1,0 +1,11 @@
+problems/connes_cvs
+problems/dbn_converse
+problems/jensen_polya
+problems/lean_classics
+problems/mills_uncond
+problems/nicolas_rh
+problems/rests_on_grh
+problems/speiser_iff
+problems/xi_jensen3
+problems/xi_jensen_large
+problems/xi_turan

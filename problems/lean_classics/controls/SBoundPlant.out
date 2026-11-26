@@ -1,0 +1,68 @@
+controls/SBoundPlant.lean:8:60: error: Type mismatch
+  S_bound hRH
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → riemannZeta (1 / 2 + ↑T * I) ≠ 0 → |S T| ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → riemannZeta (1 / 2 + ↑T * I) ≠ 0 → |S T| ≤ C * (Real.log T / Real.log (Real.log T) ^ 2)
+controls/SBoundPlant.lean:11:56: error: Type mismatch
+  S_bound
+has type
+  RiemannHypothesis →
+    ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → riemannZeta (1 / 2 + ↑T * I) ≠ 0 → |S T| ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → riemannZeta (1 / 2 + ↑T * I) ≠ 0 → |S T| ≤ C * (Real.log T / Real.log (Real.log T))
+controls/SBoundPlant.lean:14:56: error: Type mismatch
+  S_bound hRH
+has type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → riemannZeta (1 / 2 + ↑T * I) ≠ 0 → |S T| ≤ C * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  ∃ C T₀, ∀ (T : ℝ), T₀ ≤ T → |S T| ≤ C * (Real.log T / Real.log (Real.log T))
+controls/SBoundPlant.lean:18:50: error: Type mismatch
+  zero_gap hRH
+has type
+  ∃ A T₀,
+    0 < A ∧
+      ∀ (T : ℝ), T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log T)
+but is expected to have type
+  ∃ A T₀,
+    0 < A ∧
+      ∀ (T : ℝ),
+        T₀ ≤ T → ∃ ρ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ T < ρ.im ∧ ρ.im ≤ T + A / Real.log (Real.log T) ^ 2
+controls/SBoundPlant.lean:23:93: error: Application type mismatch: The argument
+  hδ
+has type
+  4 ≤ (s.re - 1 / 2) * Real.log x
+but is expected to have type
+  8 ≤ (s.re - 1 / 2) * Real.log x
+in the application
+  absorb hRH hs hs1 hx hδ
+controls/SBoundPlant.lean:29:53: error: Type mismatch
+  abs_integral_segment_le hRH hT hδ0 hδ1 h0
+has type
+  |∫ (σ : ℝ) in 1 / 2..1 / 2 + δ, (logDeriv riemannZeta (pt T σ)).im| ≤
+    δ * (‖logDeriv riemannZeta (pt T (1 / 2 + δ))‖ + 2 + 2 * (Real.log (T + 3) + 5)) +
+      Real.pi * δ * Pv (pt T (1 / 2 + δ))
+but is expected to have type
+  |∫ (σ : ℝ) in 1 / 2..1 / 2 + δ, (logDeriv riemannZeta (pt T σ)).im| ≤
+    δ * (‖logDeriv riemannZeta (pt T (1 / 2 + δ))‖ + 2 + 2 * (Real.log (T + 3) + 5)) +
+      Real.pi / 2 * δ * Pv (pt T (1 / 2 + δ))
+controls/SBoundPlant.lean:36:2: error: Type mismatch
+  abs_integral_le_explicit hRH hM hx hℓ hT h0
+has type
+  |∫ (σ : ℝ) in 1 / 2..2, (logDeriv riemannZeta (↑σ + ↑T * I)).im| ≤
+    (13 * M + 124) * (x * Real.log x + (Real.log (T + 3) + 5) / Real.log x)
+but is expected to have type
+  |∫ (σ : ℝ) in 1 / 2..2, (logDeriv riemannZeta (↑σ + ↑T * I)).im| ≤
+    (13 * M + 123) * (x * Real.log x + (Real.log (T + 3) + 5) / Real.log x)
+controls/SBoundPlant.lean:39:65: error: Type mismatch
+  integral_exp_le hℓ h1
+has type
+  ∫ (σ : ℝ) in σ₁..2, Real.exp (-(ℓ * (σ - 1 / 2))) ≤ 1 / ℓ
+but is expected to have type
+  ∫ (σ : ℝ) in σ₁..2, Real.exp (-(ℓ * (σ - 1 / 2))) ≤ 1 / (2 * ℓ)
+controls/SBoundPlant.lean:42:2: error: Type mismatch
+  abs_vertical_le T
+has type
+  |(I * ∫ (t : ℝ) in 0..T, logDeriv riemannZeta (2 + ↑t * I)).im| ≤ Real.pi / 2
+but is expected to have type
+  |(I * ∫ (t : ℝ) in 0..T, logDeriv riemannZeta (2 + ↑t * I)).im| ≤ Real.pi / 4

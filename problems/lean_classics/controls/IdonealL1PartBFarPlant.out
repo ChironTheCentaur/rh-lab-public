@@ -1,0 +1,26 @@
+controls/IdonealL1PartBFarPlant.lean:11:63: error: Type mismatch
+  norm_logDeriv_completedLSym_le_far hq hχ1 hodd
+has type
+  ∃ C, 0 < C ∧ ∀ (w : ℂ), 3 / 2 ≤ w.re → ‖logDeriv (completedLSym χ) w‖ ≤ C * Real.log (2 + ‖w‖)
+but is expected to have type
+  ∃ C, 0 < C ∧ ∀ (w : ℂ), 1 ≤ w.re → ‖logDeriv (completedLSym χ) w‖ ≤ C * Real.log (2 + ‖w‖)
+controls/IdonealL1PartBFarPlant.lean:14:42: error: Type mismatch
+  norm_logDeriv_completedLSym_le_far hq hχ1 hodd
+has type
+  ∃ C, 0 < C ∧ ∀ (w : ℂ), 3 / 2 ≤ w.re → ‖logDeriv (completedLSym χ) w‖ ≤ C * Real.log (2 + ‖w‖)
+but is expected to have type
+  ∃ C, 0 < C ∧ ∀ (w : ℂ), 3 / 2 ≤ w.re → ‖logDeriv (completedLSym χ) w‖ ≤ C
+controls/IdonealL1PartBFarPlant.lean:17:105: error: Application type mismatch: The argument
+  heven
+has type
+  χ.Even
+but is expected to have type
+  χ.Odd
+in the application
+  norm_logDeriv_completedLSym_le_far hq hχ1 heven
+controls/IdonealL1PartBFarPlant.lean:20:2: error: Type mismatch
+  norm_logDeriv_LFunction_le_far χ
+has type
+  ∃ M, 0 ≤ M ∧ ∀ (w : ℂ), 3 / 2 ≤ w.re → ‖logDeriv (DirichletCharacter.LFunction χ) w‖ ≤ M
+but is expected to have type
+  ∃ M, 0 ≤ M ∧ ∀ (w : ℂ), 1 ≤ w.re → ‖logDeriv (DirichletCharacter.LFunction χ) w‖ ≤ M

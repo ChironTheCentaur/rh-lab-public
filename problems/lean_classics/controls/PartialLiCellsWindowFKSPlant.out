@@ -1,0 +1,31 @@
+controls/PartialLiCellsWindowFKSPlant.lean:7:477: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3000175332800 → (↑ρ).re = 1 / 2
+hQ : ∀ (ρ : StripZero), (↑ρ).re ≤ 8733819666133 / 10 ^ 13
+hF0 : FKSRow (21 / 25) (17 / 20) (97461 / 10000) (1349 / 400)
+hF1 : FKSRow (17 / 20) (43 / 50) (101759 / 10000) (8231 / 2500)
+hF2 : FKSRow (43 / 50) (87 / 100) (106191 / 10000) (32123 / 10000)
+⊢ False
+controls/PartialLiCellsWindowFKSPlant.lean:9:437: error: Application type mismatch: The argument
+  hRH
+has type
+  ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+but is expected to have type
+  ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3000175332800 → (↑ρ).re = 1 / 2
+in the application
+  liCoeff_pos_of_RH_H_WFKS hRH
+controls/PartialLiCellsWindowFKSPlant.lean:11:445: error: Application type mismatch: The argument
+  hF0
+has type
+  FKSRow (21 / 25) (17 / 20) (97461 / 5000) (1349 / 400)
+but is expected to have type
+  FKSRow (21 / 25) (17 / 20) (97461 / 10000) (1349 / 400)
+in the application
+  liCoeff_pos_of_RH_H_WFKS hRH hQ hF0
+controls/PartialLiCellsWindowFKSPlant.lean:13:448: error: Application type mismatch: The argument
+  hQ
+has type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 874957019420098947 / 10 ^ 18
+but is expected to have type
+  ∀ (ρ : StripZero), (↑ρ).re ≤ 8733819666133 / 10 ^ 13
+in the application
+  liCoeff_pos_of_RH_H_WFKS hRH hQ

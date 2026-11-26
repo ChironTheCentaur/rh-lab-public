@@ -1,0 +1,28 @@
+controls/IdonealListPlant.lean:11:31: error: Type mismatch
+  idoneal_lt_d0 (fun {q} [NeZero q] => H) hCNF hG hN hn
+has type
+  ↑n < d0
+but is expected to have type
+  n ∈ idonealList65
+controls/IdonealListPlant.lean:13:28: error: Type mismatch
+  idoneal_lt_d0 (fun {q} [NeZero q] => H) hCNF hG hN hn
+has type
+  ↑n < d0
+but is expected to have type
+  ↑n ≤ 1848
+controls/IdonealListPlant.lean:16:23: error: Application type mismatch: The argument
+  hG'
+has type
+  ∀ (n : ℕ), IsIdoneal n → formClassNumber n ≤ 2 ^ (oddPrimeCount n + 2)
+but is expected to have type
+  GenusBound
+in the application
+  idoneal_lt_d0 (fun {q} [NeZero q] => H) hCNF hG'
+controls/IdonealListPlant.lean:18:60: error: Application type mismatch: The argument
+  hS
+has type
+  IdonealSearchCertificate
+but is expected to have type
+  IdonealNumericCover
+in the application
+  idoneal_mem_list65 (fun {q} [NeZero q] => H) hCNF hG hS

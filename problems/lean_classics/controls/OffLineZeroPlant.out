@@ -1,0 +1,54 @@
+controls/OffLineZeroPlant.lean:7:100: error: Type mismatch
+  liCoeff_le_neg_liRate_pow ρ h
+has type
+  ∀ (L : ℕ), ∃ n ≥ L, liCoeff n ≤ -(liRate ρ ^ n / 4)
+but is expected to have type
+  ∀ (L : ℕ), ∃ n ≥ L, liCoeff n ≤ -(liRate ρ ^ n / 2)
+controls/OffLineZeroPlant.lean:9:79: error: Application type mismatch: The argument
+  h
+has type
+  1 / 2 ≤ (↑ρ).re
+but is expected to have type
+  1 / 2 < (↑ρ).re
+in the application
+  one_lt_liRate ρ h
+controls/OffLineZeroPlant.lean:11:95: error: Type mismatch
+  liRate_sq ρ
+has type
+  liRate ρ ^ 2 = 1 + (2 * (↑ρ).re - 1) / ((1 - (↑ρ).re) ^ 2 + (↑ρ).im ^ 2)
+but is expected to have type
+  liRate ρ = 1 + (2 * (↑ρ).re - 1) / ((1 - (↑ρ).re) ^ 2 + (↑ρ).im ^ 2)
+controls/OffLineZeroPlant.lean:13:65: error: Type mismatch
+  riemannHypothesis_iff_forall_re_le_half
+has type
+  RiemannHypothesis ↔ ∀ (ρ : StripZero), (↑ρ).re ≤ 1 / 2
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (ρ : StripZero), (↑ρ).re < 1 / 2
+controls/OffLineZeroPlant.lean:15:71: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.6 ≤ ?m.6
+but is expected to have type
+  (↑ρ).re < (↑ρ).re
+in the application
+  not_zeroFreeRight ρ le_rfl
+controls/OffLineZeroPlant.lean:17:156: error: Application type mismatch: The argument
+  hb
+has type
+  b ≤ (↑ρ).re
+but is expected to have type
+  b < (↑ρ).re
+in the application
+  not_psi_row ρ hb
+controls/OffLineZeroPlant.lean:19:134: error: Type mismatch
+  exists_liCoeff_le_neg_pow_ge h₀
+has type
+  ∃ M, 1 < M ∧ ‖1 - 1 / ↑ρ₀‖ ≤ M ∧ ∀ (L : ℕ), ∃ n ≥ L, liCoeff n ≤ -(M ^ n / 4)
+but is expected to have type
+  ∃ M, 1 < M ∧ ‖1 - 1 / ↑ρ₀‖ < M ∧ ∀ (L : ℕ), ∃ n ≥ L, liCoeff n ≤ -(M ^ n / 4)
+controls/OffLineZeroPlant.lean:21:51: error: Type mismatch
+  re_le_zeroAbscissa ρ
+has type
+  (↑ρ).re ≤ zeroAbscissa
+but is expected to have type
+  (↑ρ).re < zeroAbscissa

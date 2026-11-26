@@ -1,0 +1,46 @@
+controls/SalemConversePlant.lean:7:70: error: Type mismatch
+  fourier_K σ ξ
+has type
+  𝓕 (K σ) ξ = mellin g (↑σ + 2 * ↑Real.pi * ↑ξ * I)
+but is expected to have type
+  𝓕 (K σ) ξ = mellin g (↑σ - 2 * ↑Real.pi * ↑ξ * I)
+controls/SalemConversePlant.lean:11:42: error: Application type mismatch: The argument
+  h1
+has type
+  1 / 4 < σ
+but is expected to have type
+  1 / 2 < σ
+in the application
+  salemCondition_of_riemannHypothesis hRH h1
+controls/SalemConversePlant.lean:14:78: error: Type mismatch
+  norm_K_le h1 u
+has type
+  ‖K σ u‖ ≤ Real.exp (-σ * |u|)
+but is expected to have type
+  ‖K σ u‖ ≤ Real.exp (-(2 * σ) * |u|)
+controls/SalemConversePlant.lean:17:79: error: Type mismatch
+  riemannHypothesis_iff_salem
+has type
+  RiemannHypothesis ↔ ∀ (σ : ℝ), 1 / 2 < σ → σ < 1 → SalemCondition σ
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (σ : ℝ), 1 / 2 < σ → σ < 2 → SalemCondition σ
+controls/SalemConversePlant.lean:21:24: error: Application type mismatch: The argument
+  h1
+has type
+  σ ≤ 1
+but is expected to have type
+  σ < 1
+in the application
+  salemCondition_iff h0 h1
+controls/SalemConversePlant.lean:24:36: error: Type mismatch
+  integral_ρ
+has type
+  ∫ (t : ℝ), ρ t = 1
+but is expected to have type
+  ∫ (t : ℝ), ρ t = 2
+controls/SalemConversePlant.lean:27:64: error: Type mismatch
+  salemCondition_of_forall_ne_zero h0 h1
+has type
+  (∀ (t : ℝ), riemannZeta (↑σ + ↑t * I) ≠ 0) → SalemCondition σ
+but is expected to have type
+  SalemCondition σ

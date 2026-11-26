@@ -1,0 +1,38 @@
+controls/CarlsonBagchiPlant.lean:9:19: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.23 ≤ ?m.23
+but is expected to have type
+  1 / 2 < 1 / 2
+in the application
+  Nsigma_isLittleO le_rfl
+controls/CarlsonBagchiPlant.lean:13:18: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.107 ≤ ?m.107
+but is expected to have type
+  1 / 2 < 1 / 2
+in the application
+  @fN_window_small (1 / 2) le_rfl
+controls/CarlsonBagchiPlant.lean:15:59: error: unsolved goals
+⊢ False
+controls/CarlsonBagchiPlant.lean:18:26: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.60 ≤ ?m.60
+but is expected to have type
+  1 < 1
+in the application
+  sum_rpow_neg_le one_pos le_rfl
+controls/CarlsonBagchiPlant.lean:22:81: error: Type mismatch
+  h
+has type
+  ∀ᶠ (T : ℝ) in atTop, ENNReal.ofReal (c * T) ≤ volume (returnSet K 1 T)
+but is expected to have type
+  ∀ᶠ (T : ℝ) in atTop, ENNReal.ofReal (2 * T) ≤ volume (returnSet K 1 T)
+controls/CarlsonBagchiPlant.lean:25:2: error: Type mismatch
+  zeroFreeRight_of_stronglyRecurrent h
+has type
+  ZeroFreeRight (max (1 / 4) (1 / 2))
+but is expected to have type
+  ZeroFreeRight (1 / 4)

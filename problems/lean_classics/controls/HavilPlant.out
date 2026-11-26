@@ -1,0 +1,15 @@
+controls/HavilPlant.lean:7:176: error: unsolved goals
+⊢ False
+controls/HavilPlant.lean:9:158: error: `simp` made no progress
+controls/HavilPlant.lean:11:144: error: Type mismatch
+  norm_step_le hw hn
+has type
+  ‖↑(n + 1) ^ w - ↑n ^ w - w * ↑n ^ (w - 1)‖ ≤ ‖w‖ * ‖w - 1‖ / n ^ 2
+but is expected to have type
+  ‖↑(n + 1) ^ w - ↑n ^ w - w * ↑n ^ (w - 1)‖ ≤ ‖w‖ * ‖w - 1‖ / n ^ 3
+controls/HavilPlant.lean:13:239: error: unsolved goals
+h : ∀ (a b : ℝ), Tendsto (fun N => ∑ n ∈ Icc 1 N, (-1) ^ n / ↑n ^ a * Real.cos (b * Real.log ↑n)) atTop (𝓝 0) → a = 1
+h1 :
+  Tendsto (fun N => ∑ n ∈ Icc 1 N, (-1) ^ n / ↑n ^ 1 * Real.cos (2 * Real.pi * ↑1 / Real.log 2 * Real.log ↑n)) atTop
+    (𝓝 0)
+⊢ False

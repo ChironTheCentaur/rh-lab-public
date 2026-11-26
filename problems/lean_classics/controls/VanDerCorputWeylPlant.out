@@ -1,0 +1,48 @@
+controls/VanDerCorputWeylPlant.lean:11:2: error: Type mismatch
+  weyl_van_der_corput u N H hH
+has type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤ (↑N + ↑H - 1) / ↑H * (∑ d ∈ Ioo (-↑H) ↑H, (1 - ↑|d| / ↑H) * corr u N d).re
+but is expected to have type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤ (∑ d ∈ Ioo (-↑H) ↑H, (1 - ↑|d| / ↑H) * corr u N d).re
+controls/VanDerCorputWeylPlant.lean:16:28: error(lean.unknownIdentifier): Unknown identifier `hH`
+controls/VanDerCorputWeylPlant.lean:21:2: error: Type mismatch
+  weyl_van_der_corput u N H hH
+has type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤ (↑N + ↑H - 1) / ↑H * (∑ d ∈ Ioo (-↑H) ↑H, (1 - ↑|d| / ↑H) * corr u N d).re
+but is expected to have type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤ (↑N + ↑H - 1) / ↑H * (∑ d ∈ Ico 0 ↑H, (1 - ↑|d| / ↑H) * corr u N d).re
+controls/VanDerCorputWeylPlant.lean:27:2: error: Type mismatch
+  weyl_van_der_corput_norm u N H hH
+has type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤
+    (↑N + ↑H - 1) / ↑H *
+      (∑ n ∈ range N, ‖u n‖ ^ 2 +
+        2 * ∑ h ∈ Ico 1 H, (1 - ↑h / ↑H) * ‖∑ n ∈ range (N - h), u (n + h) * (starRingEnd ℂ) (u n)‖)
+but is expected to have type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤
+    (↑N + ↑H - 1) / ↑H *
+      (∑ n ∈ range N, ‖u n‖ ^ 2 +
+        ∑ h ∈ Ico 1 H, (1 - ↑h / ↑H) * ‖∑ n ∈ range (N - h), u (n + h) * (starRingEnd ℂ) (u n)‖)
+controls/VanDerCorputWeylPlant.lean:33:2: error: Type mismatch
+  weyl_van_der_corput_norm u N H hH
+has type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤
+    (↑N + ↑H - 1) / ↑H *
+      (∑ n ∈ range N, ‖u n‖ ^ 2 +
+        2 * ∑ h ∈ Ico 1 H, (1 - ↑h / ↑H) * ‖∑ n ∈ range (N - h), u (n + h) * (starRingEnd ℂ) (u n)‖)
+but is expected to have type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤
+    ↑N / ↑H *
+      (∑ n ∈ range N, ‖u n‖ ^ 2 +
+        2 * ∑ h ∈ Ico 1 H, (1 - ↑h / ↑H) * ‖∑ n ∈ range (N - h), u (n + h) * (starRingEnd ℂ) (u n)‖)
+controls/VanDerCorputWeylPlant.lean:39:42: error(lean.unknownIdentifier): Unknown identifier `hu`
+controls/VanDerCorputWeylPlant.lean:45:2: error: Type mismatch
+  weyl_van_der_corput_unimodular u N H hH hu
+has type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤
+    (↑N + ↑H - 1) / ↑H *
+      (↑N + 2 * ∑ h ∈ Ico 1 H, (1 - ↑h / ↑H) * ‖∑ n ∈ range (N - h), u (n + h) * (starRingEnd ℂ) (u n)‖)
+but is expected to have type
+  ‖∑ n ∈ range N, u n‖ ^ 2 ≤
+    (↑N + ↑H - 1) / ↑H ^ 2 *
+      (↑N + 2 * ∑ h ∈ Ico 1 H, (1 - ↑h / ↑H) * ‖∑ n ∈ range (N - h), u (n + h) * (starRingEnd ℂ) (u n)‖)

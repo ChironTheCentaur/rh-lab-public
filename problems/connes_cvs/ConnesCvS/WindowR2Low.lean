@@ -1,0 +1,868 @@
+import ConnesCvS.GroundLower
+import ConnesCvS.LemmaEX2
+import ConnesCvS.WindowR1
+import ConnesCvS.WindowR1Tail
+
+/-!
+# Lean rung W-5: the R2 rows `j ≤ 7` for every `N`, and every R2 row for `N ≤ 20` (Connes x = 2)
+
+Written proof: AUTOCORR_K2F.md section 3 (K1 = 400,
+J0 = 100); here K1 = 20 with Lean's constants (`α = α*`, `η = 1/625` from `LemmaEX2`, `m = −1/50` from `GroundLower`,
+`μ < 1/50` from `OddRowTest`). Design and exact rational mirror: project folder `connes-w23-2026-11-19/W5/` (`gen_w5.py`).
+
+`R2Shape N aW bW α μ ξ` (rung W-1) asks that `U_j = (ã_j − μ) w_j` be nonincreasing and convex on `1..N`. By the identity
+`U_j = b_j + Σ_{k ≤ N} K_jk w_k` (`WindowShape.Uof_eq`), each row `V_ij = (−1)^i Δ^i U_j` (`i = 1, 2`) is
+`β_ij + Σ_k κ_ijk w_k`. This file proves `V_ij ≥ 0` by a weak-duality certificate, with these ingredients, each for every
+`N` and every weight vector `w > 0` solving the row equations (`RowEq`):
+
+* **(L)** `w_k ≥ ℓ_k` (`k ≤ 20`): row `k` with `K_kl ≥ 0` off the diagonal.
+* **(B)** `Σ_{k=2}^N K_1k w_k ≤ B w_1`: row 1.
+* **(S)** `Σ_k w_k/k ≤ S̄ w_1`: `k K_1k ≥ k_min` for every `k ≥ 2` (boxes for `k ≤ 20`, Lemma E beyond).
+* **(P)** `l K_kl ≤ 1/2 + 6η` for every `k, l ≥ 1` (Lemma E).
+* **(C)** `(ã_k − μ) w_k ≤ (b_k/ℓ_1 + P S̄) w_1` for every `k`; so `w_k ≤ c_k w_1` for `k ≤ 20`.
+* **Rows.** For each column `k ≤ 20`, `κ_k w_k ≥ g_k − y K_1k w_k − e_k w_1` with a rational lower bound `q_k ≤ κ_k`
+  (entry boxes `2^-21` of `OddRowsLow.Bq_box`); columns `k ≥ 21` (only when `N ≥ 21`, rows `j + i ≤ 9`) satisfy
+  `κ_k ≥ −num/k ≥ −y K_1k` (Lemma E). Summing and using (B): `V ≥ β_lo + G + ℓ_1 (q_1 − yB − E)`, checked `> 0` by
+  `decide +kernel` for rows `j ≤ 7` (valid for every `N`) and rows `j ≤ 19` (valid for `N ≤ 20`).
+
+| Lean name | statement |
+|---|---|
+| `RowEq N μ w` | `w > 0` on `1..N` and `(ã_j − μ) w_j = b_j + Σ_{k ≤ N} K_jk w_k` (`α = α*`) |
+| `rowEq_ground` | the ground state of `weil_ground_exists` satisfies `RowEq` (from `window_sign`, `Uof_eq`) |
+| `ell_le`, `sumK1_le`, `sumS_le`, `lK_le`, `wC_le`, `w_le_c` | ingredients (L), (B), (S), (P), (C), `c_k` |
+| `data_spec`, `rows_spec1`, `rows_spec2`, `tail_spec` | the rational checks (`decide +kernel`) |
+| **`row_ge`** | `V_ij ≥ 0` for `i = 1, 2`, `j + i ≤ N`, and `j ≤ 7` or `N ≤ 20` |
+| `R2Hi` | named Prop: rows `j ≥ 8` for every `N ≥ 21` (rung W-6) |
+| **`r2Shape_of`** | `N ≤ 20 ∨ R2Hi` ⟹ `R2Shape N aW bW α* μ ξ` for the ground state |
+| **`I_neg_ground_weil_le20`** | Connes's x = 2 ground state, every `1 ≤ N ≤ 20`: `I(t) < 0`, **no hypothesis** |
+| **`I_neg_ground_weil_W5`** | every `N ≥ 1`: `I(t) < 0` given only `R1Tail` and `R2Hi` |
+| **`I_neg_ground_weil_R2Hi`** | every `N ≥ 1`: `I(t) < 0` given only `R2Hi` (`R1Tail` proved in #566) |
+
+No `sorry`, no new axiom.
+-/
+
+open Real Finset
+
+noncomputable section
+
+namespace ConnesCvS.WindowR2Low
+
+open WindowSign WeilCvS WeilGround EveryNX2 OddRowTest OddRowsLow WindowShape LemmaEX2 GroundLower
+
+/-! ## 1. Rational data and the checks -/
+
+/-- `α* ∈ [aLo, aHi]` (`LemmaEX2.alphaStar_mem`). -/
+def aLo : ℚ := -2007 / 100000
+def aHi : ℚ := -2006 / 100000
+/-- `η = 1/625` (`LemmaEX2.etaE`). -/
+def etaQ : ℚ := 1 / 625
+/-- `P = 1/2 + 6η`. -/
+def PQ : ℚ := 1 / 2 + 6 * etaQ
+
+/-- Box of `b_k = k Bq_0k / 2`. -/
+def bc (k : ℕ) : ℚ := (k : ℚ) * cq 0 k / 2
+def br (k : ℕ) : ℚ := (k : ℚ) * rq / 2
+/-- Box of `K_jk` (`α = α*`). -/
+def Kc (j k : ℕ) : ℚ :=
+  if j = k then 1 / (4 * (k : ℚ)) + (aLo + aHi) / (k : ℚ) ^ 2
+  else (j : ℚ) * k * (cq 0 k - cq 0 j) / (((j : ℚ) - k) * ((j : ℚ) + k))
+def Kr (j k : ℕ) : ℚ :=
+  if j = k then (aHi - aLo) / (k : ℚ) ^ 2 else 2 * (j : ℚ) * k * rq / (|(j : ℚ) - k| * ((j : ℚ) + k))
+/-- Upper bound of `O_kk = Bq_kk − Bq_0k`. -/
+def Ohi (k : ℕ) : ℚ := cq k k - cq 0 k + 2 * rq
+/-- Lower bound of `ã_k`. -/
+def atlo (k : ℕ) : ℚ := cq k k - cq 0 k - 2 * rq + 1 / (4 * (k : ℚ)) + 2 * aLo / (k : ℚ) ^ 2
+/-- `B = O_11 − m` (upper bound). -/
+def BQ : ℚ := Ohi 1 + 1 / 50
+
+/-- `(−1)^i Δ^i` in `j`, and the matching absolute combination. -/
+def comb (i : ℕ) (f : ℕ → ℚ) (j : ℕ) : ℚ := if i = 1 then f j - f (j + 1) else f j - 2 * f (j + 1) + f (j + 2)
+def combA (i : ℕ) (f : ℕ → ℚ) (j : ℕ) : ℚ := if i = 1 then f j + f (j + 1) else f j + 2 * f (j + 1) + f (j + 2)
+/-- Lower bound of `κ_ijk`. -/
+def qk (i j k : ℕ) : ℚ := comb i (fun x => Kc x k) j - combA i (fun x => Kr x k) j
+/-- Lower bound of `β_ij`. -/
+def betaLo (i j : ℕ) : ℚ := comb i bc j - combA i br j
+/-- `κ_ijk ≥ −numT/k` for `k ≥ 21`. -/
+def numT (i j : ℕ) : ℚ :=
+  if i = 1 then 2 * (-aLo) / ((j : ℚ) * (j + 1)) + 5 / 2 * etaQ * (1 / (j : ℚ) ^ 3 + 1 / ((j : ℚ) + 1) ^ 3 + 2 / 9261)
+  else 4 * (-aLo) / ((j : ℚ) * (j + 1) * (j + 2)) +
+    5 / 2 * etaQ * (1 / (j : ℚ) ^ 3 + 2 / ((j : ℚ) + 1) ^ 3 + 1 / ((j : ℚ) + 2) ^ 3 + 4 / 9261)
+/-- `k K_1k ≥ kapT` for `k ≥ 21`. -/
+def kapT : ℚ := 21 / 44 + 2 * aLo - 5 / 2 * etaQ * (1 + 1 / 9261)
+
+/-- GENERATED by `gen_w5.py` (project folder connes-w23-2026-11-19/W5); every entry is re-checked by `decide +kernel`. -/
+def ellL : List ℚ := [(41876827 / 31250000 : ℚ), (249009953 / 1000000000 : ℚ), (173067087 / 1000000000 : ℚ), (143044481 / 1000000000 : ℚ), (15788939 / 125000000 : ℚ), (115385397 / 1000000000 : ℚ), (107566233 / 1000000000 : ℚ), (50812981 / 500000000 : ℚ), (96919521 / 1000000000 : ℚ), (2326821 / 25000000 : ℚ), (89852701 / 1000000000 : ℚ), (4355271 / 50000000 : ℚ), (16945037 / 200000000 : ℚ), (82636513 / 1000000000 : ℚ), (5048997 / 62500000 : ℚ), (4945359 / 62500000 : ℚ), (77629779 / 1000000000 : ℚ), (15254181 / 200000000 : ℚ), (75029113 / 1000000000 : ℚ), (36944129 / 500000000 : ℚ)]
+def K1L : List ℚ := [(147873973251 / 1000000000000 : ℚ), (56191626311 / 500000000000 : ℚ), (90513348847 / 1000000000000 : ℚ), (37867475311 / 500000000000 : ℚ), (6509245121 / 100000000000 : ℚ), (57066893199 / 1000000000000 : ℚ), (50800364557 / 1000000000000 : ℚ), (45772417099 / 1000000000000 : ℚ), (20824619831 / 500000000000 : ℚ), (9551743449 / 250000000000 : ℚ), (275702557 / 7812500000 : ℚ), (8196620543 / 250000000000 : ℚ), (15307269429 / 500000000000 : ℚ), (5742473657 / 200000000000 : ℚ), (13516332871 / 500000000000 : ℚ), (6384642949 / 250000000000 : ℚ), (12100470533 / 500000000000 : ℚ), (4599285023 / 200000000000 : ℚ), (4381219971 / 200000000000 : ℚ)]
+def cL : List ℚ := [(2860614531 / 1000000000 : ℚ), (474271007 / 500000000 : ℚ), (170965079 / 250000000 : ℚ), (571004941 / 1000000000 : ℚ), (101246757 / 200000000 : ℚ), (463298557 / 1000000000 : ℚ), (5403729 / 12500000 : ℚ), (408612639 / 1000000000 : ℚ), (389773807 / 1000000000 : ℚ), (23395883 / 62500000 : ℚ), (72276669 / 200000000 : ℚ), (350317753 / 1000000000 : ℚ), (340719631 / 1000000000 : ℚ), (332289799 / 1000000000 : ℚ), (324807763 / 1000000000 : ℚ), (318107051 / 1000000000 : ℚ), (62411871 / 200000000 : ℚ), (153282003 / 500000000 : ℚ), (301540783 / 1000000000 : ℚ), (296924871 / 1000000000 : ℚ)]
+def kminQ : ℚ := 295747 / 1000000
+def SbarQ : ℚ := 1582773 / 1000000
+def y1L : List ℚ := [(56729 / 1000000 : ℚ), (3389 / 200000 : ℚ), (2053 / 250000 : ℚ), (2427 / 500000 : ℚ), (401 / 125000 : ℚ), (2279 / 1000000 : ℚ), (851 / 500000 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ)]
+def y2L : List ℚ := [(21391 / 500000 : ℚ), (971 / 100000 : ℚ), (1899 / 500000 : ℚ), (471 / 250000 : ℚ), (1073 / 1000000 : ℚ), (671 / 1000000 : ℚ), (7 / 15625 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ), (0 : ℚ)]
+
+def ellQ (k : ℕ) : ℚ := ellL.getD (k - 1) 0
+def K1Q (k : ℕ) : ℚ := K1L.getD (k - 2) 0
+def cQ (k : ℕ) : ℚ := cL.getD (k - 1) 0
+def yQ (i j : ℕ) : ℚ := if i = 1 then y1L.getD (j - 1) 0 else y2L.getD (j - 1) 0
+
+/-- The kept positive column terms (`k ≤ j + i`). -/
+def gq (i j k : ℕ) : ℚ := if k ≤ j + i ∧ 0 ≤ qk i j k then qk i j k * ellQ k else 0
+/-- The dual excess of a negative column `k ≤ 20`. -/
+def eqQ (i j k : ℕ) : ℚ := if k ≤ 20 ∧ qk i j k < 0 then max 0 (-qk i j k - yQ i j * K1Q k) * cQ k else 0
+/-- `q_1 − y B − Σ_k e_k`. -/
+def coreQ (i j : ℕ) : ℚ := qk i j 1 - yQ i j * BQ - ∑ k ∈ Finset.Icc 2 20, eqQ i j k
+/-- The certified lower bound of `V_ij`. -/
+def valQ (i j : ℕ) : ℚ := betaLo i j + ∑ k ∈ Finset.Icc 2 (j + i), gq i j k + ellQ 1 * coreQ i j
+
+/-- **The ingredient checks** (kernel `decide`). -/
+theorem data_spec :
+    (∀ k ∈ Finset.Icc 1 20, 0 < ellQ k ∧ 0 < Ohi k + 1 / 50 ∧ ellQ k * (Ohi k + 1 / 50) ≤ bc k - br k) ∧
+    (∀ k ∈ Finset.Icc 2 20, 0 < K1Q k ∧ K1Q k ≤ Kc 1 k - Kr 1 k ∧ kminQ ≤ k * K1Q k) ∧
+    (0 < kminQ ∧ kminQ ≤ kapT ∧ kminQ + BQ ≤ SbarQ * kminQ) ∧
+    (∀ k ∈ Finset.Icc 1 20, 0 ≤ cQ k ∧ 0 < atlo k - 1 / 50 ∧
+      (bc k + br k) / ellQ 1 + PQ * SbarQ ≤ cQ k * (atlo k - 1 / 50)) := by
+  decide +kernel
+
+/-- **Rows `i = 1`** (kernel `decide`). -/
+theorem rows_spec1 : ∀ j ∈ Finset.Icc 1 19, 0 ≤ yQ 1 j ∧ 0 ≤ coreQ 1 j ∧ 0 < valQ 1 j := by
+  decide +kernel
+
+/-- **Rows `i = 2`** (kernel `decide`). -/
+theorem rows_spec2 : ∀ j ∈ Finset.Icc 1 18, 0 ≤ yQ 2 j ∧ 0 ≤ coreQ 2 j ∧ 0 < valQ 2 j := by
+  decide +kernel
+
+/-- **The tail multipliers** `y ≥ numT/kapT` for rows `j ≤ 7` (kernel `decide`). -/
+theorem tail_spec : ∀ j ∈ Finset.Icc 1 7, numT 1 j ≤ yQ 1 j * kapT ∧ numT 2 j ≤ yQ 2 j * kapT := by
+  decide +kernel
+
+
+/-! ## 2. Entry boxes -/
+
+/-- The kernel `K_jk` at `α = α*`. -/
+abbrev Kx (j k : ℕ) : ℝ := Kof aW bW alphaStar j k
+
+lemma aLo_le : ((aLo : ℚ) : ℝ) ≤ alphaStar := by
+  have := alphaStar_mem.1; unfold aLo; push_cast; norm_num at this ⊢; linarith
+
+lemma le_aHi : alphaStar ≤ ((aHi : ℚ) : ℝ) := by
+  have := alphaStar_mem.2; unfold aHi; push_cast; norm_num at this ⊢; linarith
+
+lemma alpha_nonpos : alphaStar ≤ 0 := by have := le_aHi; unfold aHi at this; push_cast at this; linarith
+
+lemma b_box {k : ℕ} (hk : 1 ≤ k) (hk20 : k ≤ 20) : |bW k - (bc k : ℝ)| ≤ (br k : ℝ) := by
+  have hB := Bq_box' (i := 0) (by norm_num) hk20
+  have h0 := bq0 hk
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have e : bW k - (bc k : ℝ) = ((k : ℝ) / 2) * (Bq 0 k - (cq 0 k : ℝ)) := by
+    rw [h0]; unfold bc; push_cast; field_simp
+  rw [e, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < k / 2)]
+  unfold br; push_cast
+  calc (k : ℝ) / 2 * |Bq 0 k - (cq 0 k : ℝ)| ≤ (k : ℝ) / 2 * rq := mul_le_mul_of_nonneg_left hB (by positivity)
+    _ = k * rq / 2 := by ring
+
+lemma Kx_diag {k : ℕ} (hk : 1 ≤ k) : Kx k k = 1 / (4 * k) + 2 * alphaStar / (k : ℝ) ^ 2 :=
+  Kof_diag alphaStar hk (bW_odd _)
+
+lemma Kx_off {j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) (hjk : j ≠ k) :
+    Kx j k = (j : ℝ) * k * (Bq 0 k - Bq 0 j) / (((j : ℝ) - k) * ((j : ℝ) + k)) := by
+  have h := OddRowsLow.oddM_off (j := (j : ℤ)) (k := (k : ℤ)) (by exact_mod_cast hj) (by exact_mod_cast hk)
+    (by exact_mod_cast hjk)
+  simp only [Int.toNat_natCast, Int.cast_natCast] at h
+  unfold Kx Kof
+  rw [if_neg hjk, h]
+  ring
+
+lemma Kx_offE {j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) (hjk : j ≠ k) :
+    Kx j k = 1 / (2 * ((j : ℝ) + k)) + 2 * alphaStar / ((j : ℝ) * k) - Eeps bW alphaStar j k :=
+  Kof_offdiag alphaStar hj hk hjk (bW_odd _)
+
+/-- **Entry box of `K_jk`**, `j, k ≤ 20`. -/
+lemma K_box {j k : ℕ} (hj : 1 ≤ j) (hj20 : j ≤ 20) (hk : 1 ≤ k) (hk20 : k ≤ 20) :
+    |Kx j k - (Kc j k : ℝ)| ≤ (Kr j k : ℝ) := by
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+  by_cases hjk : j = k
+  · subst hjk
+    rw [Kx_diag hj]
+    unfold Kc Kr; simp only [if_pos rfl]; push_cast
+    have e : 1 / (4 * (j : ℝ)) + 2 * alphaStar / (j : ℝ) ^ 2 - (1 / (4 * (j : ℝ)) + ((aLo : ℝ) + aHi) / (j : ℝ) ^ 2)
+        = (2 * alphaStar - ((aLo : ℝ) + aHi)) / (j : ℝ) ^ 2 := by ring
+    rw [e, abs_div, abs_of_pos (by positivity : (0 : ℝ) < (j : ℝ) ^ 2)]
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    rw [abs_le]; constructor <;> linarith [aLo_le, le_aHi]
+  · rw [Kx_off hj hk hjk]
+    unfold Kc Kr; simp only [if_neg hjk]; push_cast
+    have hB0k := Bq_box' (i := 0) (by norm_num) hk20
+    have hB0j := Bq_box' (i := 0) (by norm_num) hj20
+    have hd : 0 < |(j : ℝ) - k| := abs_pos.mpr (sub_ne_zero.mpr (by exact_mod_cast hjk))
+    have hs : (0 : ℝ) < j + k := by positivity
+    have e : (j : ℝ) * k * (Bq 0 k - Bq 0 j) / (((j : ℝ) - k) * ((j : ℝ) + k)) -
+        (j : ℝ) * k * ((cq 0 k : ℝ) - cq 0 j) / (((j : ℝ) - k) * ((j : ℝ) + k)) =
+        (j : ℝ) * k * ((Bq 0 k - cq 0 k) - (Bq 0 j - cq 0 j)) / (((j : ℝ) - k) * ((j : ℝ) + k)) := by ring
+    rw [e, abs_div, abs_mul, abs_mul, abs_mul, abs_of_pos hj0, abs_of_pos hk0, abs_of_pos hs]
+    have hn : |(Bq 0 k - (cq 0 k : ℝ)) - (Bq 0 j - cq 0 j)| ≤ 2 * rq := by
+      rw [abs_le] at hB0k hB0j ⊢; constructor <;> linarith [hB0k.1, hB0k.2, hB0j.1, hB0j.2]
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    have := mul_le_mul_of_nonneg_left hn (by positivity : (0 : ℝ) ≤ j * k)
+    linarith
+
+lemma oddM_kk {k : ℕ} (hk : 1 ≤ k) : oddM aW bW k k = Bq k k - Bq 0 k := by
+  have h := OddRowsLow.oddM_diag (j := (k : ℤ)) (by exact_mod_cast hk)
+  simpa using h
+
+lemma Kx_kk_eq (k : ℕ) : Kx k k = atil aW bW alphaStar k - oddM aW bW k k := by
+  unfold Kx Kof; rw [if_pos rfl]
+
+lemma Ohi_ge {k : ℕ} (hk : 1 ≤ k) (hk20 : k ≤ 20) : oddM aW bW k k ≤ (Ohi k : ℝ) := by
+  rw [oddM_kk hk]; unfold Ohi; push_cast
+  have h1 := Bq_box' hk20 hk20
+  have h2 := Bq_box' (i := 0) (by norm_num) hk20
+  rw [abs_le] at h1 h2; linarith [h1.2, h2.1]
+
+lemma atlo_le {k : ℕ} (hk : 1 ≤ k) (hk20 : k ≤ 20) : (atlo k : ℝ) ≤ atil aW bW alphaStar k := by
+  rw [WindowR1.atil_eq alphaStar hk]; unfold atlo; push_cast
+  have h1 := Bq_box' hk20 hk20
+  have h2 := Bq_box' (i := 0) (by norm_num) hk20
+  rw [abs_le] at h1 h2
+  have hk0 : (0 : ℝ) < (k : ℝ) ^ 2 := pow_pos (by exact_mod_cast hk) 2
+  have : 2 * (aLo : ℝ) / (k : ℝ) ^ 2 ≤ 2 * alphaStar / (k : ℝ) ^ 2 :=
+    div_le_div_of_nonneg_right (by linarith [aLo_le]) hk0.le
+  linarith [h1.1, h2.2]
+
+/-! ## 3. Lemma E consequences -/
+
+lemma eps_le {n : ℕ} (hn : 1 ≤ n) : |epsOf bW alphaStar n| ≤ etaE / (n : ℝ) ^ 3 := by
+  have h := lemmaE_x2 (n : ℤ) (by exact_mod_cast hn)
+  have hn0 : (0 : ℝ) < (n : ℝ) ^ 3 := pow_pos (by exact_mod_cast hn) 3
+  rw [le_div_iff₀ hn0]
+  unfold epsOf
+  push_cast at h
+  linarith [mul_comm ((n : ℝ) ^ 3) |bW n - 1 / 4 - alphaStar / n|]
+
+lemma Eeps_le (b : ℤ → ℝ) (α : ℝ) {j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) (hjk : j ≠ k) :
+    |Eeps b α j k| ≤ (|epsOf b α j| + |epsOf b α k|) * (1 / |(j : ℝ) - k| + 1 / ((j : ℝ) + k)) := by
+  unfold Eeps
+  set x := epsOf b α j
+  set y := epsOf b α k
+  have hd : 0 < |(j : ℝ) - k| := abs_pos.mpr (sub_ne_zero.mpr (by exact_mod_cast hjk))
+  have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hs : (0 : ℝ) < j + k := by positivity
+  have h1 : |(x - y) / ((j : ℝ) - k) - (x + y) / ((j : ℝ) + k)| ≤
+      |(x - y) / ((j : ℝ) - k)| + |(x + y) / ((j : ℝ) + k)| := abs_sub _ _
+  rw [abs_div, abs_div, abs_of_pos hs] at h1
+  have h2 : |x - y| / |(j : ℝ) - k| ≤ (|x| + |y|) / |(j : ℝ) - k| :=
+    div_le_div_of_nonneg_right (abs_sub _ _) hd.le
+  have h3 : |x + y| / ((j : ℝ) + k) ≤ (|x| + |y|) / ((j : ℝ) + k) :=
+    div_le_div_of_nonneg_right (abs_add_le _ _) hs.le
+  have e : (|x| + |y|) * (1 / |(j : ℝ) - k| + 1 / ((j : ℝ) + k)) =
+      (|x| + |y|) / |(j : ℝ) - k| + (|x| + |y|) / ((j : ℝ) + k) := by ring
+  rw [e]; linarith
+
+lemma etaE_pos : 0 < etaE := by unfold etaE; norm_num
+
+/-- **(P)**: `l K_kl ≤ 1/2 + 6η` for every `k, l ≥ 1`. -/
+theorem lK_le {k l : ℕ} (hk : 1 ≤ k) (hl : 1 ≤ l) : (l : ℝ) * Kx k l ≤ (PQ : ℝ) := by
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hl0 : (0 : ℝ) < l := by exact_mod_cast hl
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hl1 : (1 : ℝ) ≤ l := by exact_mod_cast hl
+  have hα := alpha_nonpos
+  have hPQ : (PQ : ℝ) = 1 / 2 + 6 * etaE := by unfold PQ etaQ etaE; push_cast; ring
+  rw [hPQ]
+  by_cases hkl : k = l
+  · subst hkl
+    rw [Kx_diag hk]
+    have e : (k : ℝ) * (1 / (4 * k) + 2 * alphaStar / (k : ℝ) ^ 2) = 1 / 4 + 2 * alphaStar / k := by
+      field_simp
+    rw [e]
+    have : 2 * alphaStar / (k : ℝ) ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hk0.le
+    linarith [etaE_pos]
+  · rw [Kx_offE hk hl hkl]
+    have hE := Eeps_le bW alphaStar hk hl hkl
+    set d := |(k : ℝ) - l| with hd_def
+    have hd1 : (1 : ℝ) ≤ d ∧ (l : ℝ) ≤ (k + 1) * d := by
+      rcases Nat.lt_or_gt_of_ne hkl with h | h
+      · have h' : (k : ℝ) + 1 ≤ l := by exact_mod_cast h
+        have : d = l - k := by rw [hd_def, abs_sub_comm, abs_of_nonneg (by linarith)]
+        rw [this]; constructor <;> nlinarith
+      · have h' : (l : ℝ) + 1 ≤ k := by exact_mod_cast h
+        have : d = k - l := by rw [hd_def, abs_of_nonneg (by linarith)]
+        rw [this]; constructor <;> nlinarith
+    obtain ⟨hd1, hld⟩ := hd1
+    have hd0 : 0 < d := by linarith
+    have hsd : d ≤ k + l := by
+      rw [hd_def]; calc |(k : ℝ) - l| ≤ |(k : ℝ)| + |(l : ℝ)| := abs_sub _ _
+        _ = k + l := by rw [abs_of_pos hk0, abs_of_pos hl0]
+    have hsum : 1 / d + 1 / ((k : ℝ) + l) ≤ 2 / d := by
+      have : 1 / ((k : ℝ) + l) ≤ 1 / d := one_div_le_one_div_of_le hd0 hsd
+      linarith [show 2 / d = 1 / d + 1 / d by ring]
+    have hε := add_le_add (eps_le hk) (eps_le hl)
+    have hE2 : |Eeps bW alphaStar k l| ≤ (etaE / (k : ℝ) ^ 3 + etaE / (l : ℝ) ^ 3) * (2 / d) :=
+      hE.trans (mul_le_mul hε hsum (add_nonneg (div_nonneg zero_le_one hd0.le) (by positivity))
+        (add_nonneg (div_nonneg etaE_pos.le (by positivity)) (div_nonneg etaE_pos.le (by positivity))))
+    have h1 : (l : ℝ) * |Eeps bW alphaStar k l| ≤ 6 * etaE := by
+      refine (mul_le_mul_of_nonneg_left hE2 hl0.le).trans ?_
+      have e : (l : ℝ) * ((etaE / (k : ℝ) ^ 3 + etaE / (l : ℝ) ^ 3) * (2 / d)) =
+          2 * etaE * ((l : ℝ) / ((k : ℝ) ^ 3 * d) + 1 / ((l : ℝ) ^ 2 * d)) := by
+        field_simp
+      rw [e]
+      have a1 : (l : ℝ) / ((k : ℝ) ^ 3 * d) ≤ 2 := by
+        rw [div_le_iff₀ (by positivity)]
+        have hk3 : (k : ℝ) + 1 ≤ 2 * (k : ℝ) ^ 3 := by
+          nlinarith [mul_nonneg (mul_nonneg hk0.le (sub_nonneg.mpr hk1)) (by linarith : (0 : ℝ) ≤ k + 1)]
+        nlinarith [mul_le_mul_of_nonneg_right hk3 hd0.le]
+      have a2 : 1 / ((l : ℝ) ^ 2 * d) ≤ 1 := by
+        rw [div_le_one (by positivity)]; nlinarith
+      nlinarith [etaE_pos]
+    have h2 : (l : ℝ) * (1 / (2 * ((k : ℝ) + l))) ≤ 1 / 2 := by
+      rw [mul_one_div, div_le_iff₀ (by positivity)]; linarith
+    have h3 : (l : ℝ) * (2 * alphaStar / ((k : ℝ) * l)) ≤ 0 := by
+      rw [mul_div_assoc']
+      apply div_nonpos_of_nonpos_of_nonneg (by nlinarith) (by positivity)
+    have h4 : -((l : ℝ) * Eeps bW alphaStar k l) ≤ (l : ℝ) * |Eeps bW alphaStar k l| := by
+      rw [← mul_neg]; exact mul_le_mul_of_nonneg_left (neg_le_abs _) hl0.le
+    nlinarith
+
+/-- `|E^ε_jk| ≤ (5/2) η (1/j³ + 1/21³)/k` for `j ≤ 9 < 21 ≤ k`. -/
+lemma Eeps_tail {j k : ℕ} (hj : 1 ≤ j) (hj9 : j ≤ 9) (hk : 21 ≤ k) :
+    |Eeps bW alphaStar j k| ≤ 5 / 2 * etaE * (1 / (j : ℝ) ^ 3 + 1 / 9261) / k := by
+  have hjk : j ≠ k := by omega
+  have hE := Eeps_le bW alphaStar hj (by omega) hjk
+  have hj0 : (1 : ℝ) ≤ j := by exact_mod_cast hj
+  have hj9' : (j : ℝ) ≤ 9 := by exact_mod_cast hj9
+  have hk0 : (21 : ℝ) ≤ k := by exact_mod_cast hk
+  have hkj : (0 : ℝ) < k - j := by linarith
+  have hd : |(j : ℝ) - k| = k - j := by rw [abs_sub_comm, abs_of_pos hkj]
+  have hsum : 1 / ((k : ℝ) - j) + 1 / ((j : ℝ) + k) ≤ 5 / 2 / k := by
+    rw [div_add_div _ _ hkj.ne' (by positivity), div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul hj9' hj9' (by linarith) (by norm_num), mul_le_mul hk0 hk0 (by norm_num) (by linarith)]
+  have hk3 : (9261 : ℝ) ≤ (k : ℝ) ^ 3 := by
+    have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 21) hk0 3; norm_num at this; linarith
+  have hek : |epsOf bW alphaStar k| ≤ etaE / 9261 :=
+    (eps_le (by omega)).trans (div_le_div_of_nonneg_left etaE_pos.le (by norm_num) hk3)
+  have hej := eps_le hj
+  rw [hd] at hE
+  calc |Eeps bW alphaStar j k| ≤ (etaE / (j : ℝ) ^ 3 + etaE / 9261) * (5 / 2 / k) :=
+        hE.trans (mul_le_mul (add_le_add hej hek) hsum (by positivity)
+          (add_nonneg (div_nonneg etaE_pos.le (by positivity)) (div_nonneg etaE_pos.le (by norm_num))))
+    _ = 5 / 2 * etaE * (1 / (j : ℝ) ^ 3 + 1 / 9261) / k := by ring
+
+lemma etaQ_cast : ((etaQ : ℚ) : ℝ) = etaE := by unfold etaQ etaE; push_cast; ring
+
+/-- `k K_1k ≥ kapT` for `k ≥ 21`. -/
+lemma K1_tail {k : ℕ} (hk : 21 ≤ k) : (kapT : ℝ) ≤ k * Kx 1 k := by
+  have hk1 : (1 : ℕ) ≠ k := by omega
+  rw [Kx_offE le_rfl (by omega) hk1]
+  have hE := Eeps_tail (j := 1) le_rfl (by norm_num) hk
+  have hα := aLo_le
+  have hk0 : (21 : ℝ) ≤ k := by exact_mod_cast hk
+  have hkap : (kapT : ℝ) = 21 / 44 + 2 * (aLo : ℝ) - 5 / 2 * etaE * (1 + 1 / 9261) := by
+    unfold kapT; push_cast; rw [etaQ_cast]
+  rw [hkap]
+  simp only [Nat.cast_one, one_pow, one_mul] at hE ⊢
+  have e : (k : ℝ) * (1 / (2 * (1 + (k : ℝ))) + 2 * alphaStar / k - Eeps bW alphaStar 1 k) =
+      k / (2 * (1 + k)) + 2 * alphaStar - k * Eeps bW alphaStar 1 k := by field_simp
+  rw [e]
+  have h1 : (21 : ℝ) / 44 ≤ k / (2 * (1 + k)) := by rw [div_le_div_iff₀ (by norm_num) (by positivity)]; nlinarith
+  have h2 : (k : ℝ) * Eeps bW alphaStar 1 k ≤ 5 / 2 * etaE * (1 / 1 + 1 / 9261) := by
+    have := mul_le_mul_of_nonneg_left (le_trans (le_abs_self _) hE) (by positivity : (0 : ℝ) ≤ k)
+    rw [mul_div_assoc', mul_div_cancel_left₀ _ (by positivity : (k : ℝ) ≠ 0)] at this
+    linarith
+  norm_num at h2 ⊢
+  linarith
+
+/-- `(−1)^i Δ^i` in `j` over `ℝ`. -/
+def combR (i : ℕ) (f : ℕ → ℝ) (j : ℕ) : ℝ := if i = 1 then f j - f (j + 1) else f j - 2 * f (j + 1) + f (j + 2)
+
+lemma combR_one (f : ℕ → ℝ) (j : ℕ) : combR 1 f j = f j - f (j + 1) := by simp [combR]
+lemma combR_two (f : ℕ → ℝ) (j : ℕ) : combR 2 f j = f j - 2 * f (j + 1) + f (j + 2) := by simp [combR]
+lemma comb_one (f : ℕ → ℚ) (j : ℕ) : comb 1 f j = f j - f (j + 1) := by simp [comb]
+lemma comb_two (f : ℕ → ℚ) (j : ℕ) : comb 2 f j = f j - 2 * f (j + 1) + f (j + 2) := by simp [comb]
+lemma combA_one (f : ℕ → ℚ) (j : ℕ) : combA 1 f j = f j + f (j + 1) := by simp [combA]
+lemma combA_two (f : ℕ → ℚ) (j : ℕ) : combA 2 f j = f j + 2 * f (j + 1) + f (j + 2) := by simp [combA]
+lemma numT_one (j : ℕ) : numT 1 j = 2 * (-aLo) / ((j : ℚ) * (j + 1)) +
+    5 / 2 * etaQ * (1 / (j : ℚ) ^ 3 + 1 / ((j : ℚ) + 1) ^ 3 + 2 / 9261) := by simp [numT]
+lemma numT_two (j : ℕ) : numT 2 j = 4 * (-aLo) / ((j : ℚ) * (j + 1) * (j + 2)) +
+    5 / 2 * etaQ * (1 / (j : ℚ) ^ 3 + 2 / ((j : ℚ) + 1) ^ 3 + 1 / ((j : ℚ) + 2) ^ 3 + 4 / 9261) := by simp [numT]
+
+/-- **Tail columns**: `κ_ijk ≥ −numT/k` for `k ≥ 21`, rows `j + i ≤ 9`. -/
+lemma kap_tail {i j k : ℕ} (hi : i = 1 ∨ i = 2) (hj : 1 ≤ j) (hji : j + i ≤ 9) (hk : 21 ≤ k) :
+    -((numT i j : ℝ)) / k ≤ combR i (fun x => Kx x k) j := by
+  have hj0 : (1 : ℝ) ≤ j := by exact_mod_cast hj
+  have hk0 : (21 : ℝ) ≤ k := by exact_mod_cast hk
+  have hkp : (0 : ℝ) < k := by linarith
+  have hα := aLo_le
+  have hη := etaE_pos
+  have T0 := Eeps_tail (j := j) hj (by omega) hk
+  have T1 := Eeps_tail (j := j + 1) (by omega) (by omega) hk
+  rw [abs_le] at T0 T1
+  push_cast at T1
+  rcases hi with rfl | rfl
+  · rw [combR_one]
+    rw [Kx_offE hj (by omega) (by omega), Kx_offE (j := j + 1) (by omega) (by omega) (by omega)]
+    rw [numT_one]; push_cast; rw [etaQ_cast]
+    have hH : 0 ≤ 1 / (2 * ((j : ℝ) + k)) - 1 / (2 * ((j : ℝ) + 1 + k)) := by
+      rw [sub_nonneg]; apply one_div_le_one_div_of_le (by positivity); linarith
+    have hA : 2 * alphaStar / ((j : ℝ) * k) - 2 * alphaStar / (((j : ℝ) + 1) * k) =
+        2 * alphaStar / ((j : ℝ) * (j + 1) * k) := by field_simp; ring
+    have hA' : 2 * (aLo : ℝ) / ((j : ℝ) * (j + 1) * k) ≤ 2 * alphaStar / ((j : ℝ) * (j + 1) * k) :=
+      div_le_div_of_nonneg_right (by linarith) (by positivity)
+    have e : -(2 * -(aLo : ℝ) / ((j : ℝ) * (j + 1)) +
+        5 / 2 * etaE * (1 / (j : ℝ) ^ 3 + 1 / ((j : ℝ) + 1) ^ 3 + 2 / 9261)) / k =
+        2 * (aLo : ℝ) / ((j : ℝ) * (j + 1) * k) - 5 / 2 * etaE * (1 / (j : ℝ) ^ 3 + 1 / 9261) / k -
+          5 / 2 * etaE * (1 / ((j : ℝ) + 1) ^ 3 + 1 / 9261) / k := by field_simp; ring
+    rw [e]
+    linarith [T0.1, T0.2, T1.1, T1.2]
+  · have T2 := Eeps_tail (j := j + 2) (by omega) (by omega) hk
+    rw [abs_le] at T2
+    push_cast at T2
+    rw [combR_two]
+    rw [Kx_offE hj (by omega) (by omega), Kx_offE (j := j + 1) (by omega) (by omega) (by omega),
+      Kx_offE (j := j + 2) (by omega) (by omega) (by omega)]
+    rw [numT_two]; push_cast; rw [etaQ_cast]
+    have hH : 0 ≤ 1 / (2 * ((j : ℝ) + k)) - 2 * (1 / (2 * ((j : ℝ) + 1 + k))) + 1 / (2 * ((j : ℝ) + 2 + k)) := by
+      have e : 1 / (2 * ((j : ℝ) + k)) - 2 * (1 / (2 * ((j : ℝ) + 1 + k))) + 1 / (2 * ((j : ℝ) + 2 + k)) =
+          1 / (((j : ℝ) + k) * ((j : ℝ) + 1 + k) * ((j : ℝ) + 2 + k)) := by field_simp; ring
+      rw [e]; positivity
+    have hA : 2 * alphaStar / ((j : ℝ) * k) - 2 * (2 * alphaStar / (((j : ℝ) + 1) * k)) +
+        2 * alphaStar / (((j : ℝ) + 2) * k) = 4 * alphaStar / ((j : ℝ) * (j + 1) * (j + 2) * k) := by
+      field_simp; ring
+    have hA' : 4 * (aLo : ℝ) / ((j : ℝ) * (j + 1) * (j + 2) * k) ≤ 4 * alphaStar / ((j : ℝ) * (j + 1) * (j + 2) * k) :=
+      div_le_div_of_nonneg_right (by linarith) (by positivity)
+    have e : -(4 * -(aLo : ℝ) / ((j : ℝ) * (j + 1) * (j + 2)) +
+        5 / 2 * etaE * (1 / (j : ℝ) ^ 3 + 2 / ((j : ℝ) + 1) ^ 3 + 1 / ((j : ℝ) + 2) ^ 3 + 4 / 9261)) / k =
+        4 * (aLo : ℝ) / ((j : ℝ) * (j + 1) * (j + 2) * k) - 5 / 2 * etaE * (1 / (j : ℝ) ^ 3 + 1 / 9261) / k -
+          2 * (5 / 2 * etaE * (1 / ((j : ℝ) + 1) ^ 3 + 1 / 9261) / k) -
+          5 / 2 * etaE * (1 / ((j : ℝ) + 2) ^ 3 + 1 / 9261) / k := by field_simp; ring
+    rw [e]
+    linarith [T0.1, T0.2, T1.1, T1.2, T2.1, T2.2]
+
+
+/-! ## 4. The ingredients, for every `N` -/
+
+/-- The row equations at `α = α*`: `w > 0` on `1..N` and `(ã_j − μ) w_j = b_j + Σ_{k ≤ N} K_jk w_k`. -/
+def RowEq (N : ℕ) (μ : ℝ) (w : ℕ → ℝ) : Prop :=
+  (∀ k, 1 ≤ k → k ≤ N → 0 < w k) ∧
+  ∀ j, 1 ≤ j → j ≤ N → (atil aW bW alphaStar j - μ) * w j = bW j + ∑ k ∈ Finset.Icc 1 N, Kx j k * w k
+
+/-- `K_jk ≥ 0` off the diagonal (K2b step 3, `H1_x2`). -/
+lemma Kx_nonneg {j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) (hjk : j ≠ k) : 0 ≤ Kx j k := by
+  unfold Kx Kof; rw [if_neg hjk]
+  have := oddM_nonpos (N := j + k) (a := aW) (b := bW) (fun i _ => bW_odd i)
+    (fun j' hj' _ => LemmaAX2.H1_x2 j' hj') (j := (j : ℤ)) (k := (k : ℤ))
+    (Finset.mem_Icc.mpr ⟨by exact_mod_cast hj, by push_cast; omega⟩)
+    (Finset.mem_Icc.mpr ⟨by exact_mod_cast hk, by push_cast; omega⟩) (by exact_mod_cast hjk)
+  linarith
+
+lemma Icc_split1 {N : ℕ} (hN : 1 ≤ N) (f : ℕ → ℝ) :
+    ∑ k ∈ Finset.Icc 1 N, f k = f 1 + ∑ k ∈ Finset.Icc 2 N, f k := by
+  rw [← Finset.insert_Icc_add_one_left_eq_Icc hN, Finset.sum_insert (by simp)]
+  rfl
+
+variable {N : ℕ} {μ : ℝ} {w : ℕ → ℝ}
+
+/-- Row `k` with the off-diagonal part dropped: `b_k ≤ (O_kk − μ) w_k`. -/
+lemma diag_ge (h : RowEq N μ w) {k : ℕ} (hk : 1 ≤ k) (hkN : k ≤ N) :
+    bW k ≤ (oddM aW bW k k - μ) * w k := by
+  have e := h.2 k hk hkN
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_Icc.mpr ⟨hk, hkN⟩), Kx_kk_eq] at e
+  have hoff : 0 ≤ ∑ l ∈ (Finset.Icc 1 N).erase k, Kx k l * w l := by
+    apply Finset.sum_nonneg; intro l hl
+    have hlk := Finset.ne_of_mem_erase hl
+    have hl' := Finset.mem_Icc.mp (Finset.mem_of_mem_erase hl)
+    exact mul_nonneg (Kx_nonneg hk hl'.1 (Ne.symm hlk)) (h.1 l hl'.1 hl'.2).le
+  linarith
+
+/-- **(L)** `w_k ≥ ℓ_k`, `k ≤ 20`. -/
+theorem ell_le (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) {k : ℕ} (hk : 1 ≤ k) (hkN : k ≤ N) (hk20 : k ≤ 20) :
+    (ellQ k : ℝ) ≤ w k := by
+  have hd := diag_ge h hk hkN
+  have hO := Ohi_ge hk hk20
+  have hb := b_box hk hk20
+  obtain ⟨-, hO0, hlb⟩ := data_spec.1 k (Finset.mem_Icc.mpr ⟨hk, hk20⟩)
+  have hlb' := (Rat.cast_le (K := ℝ)).mpr hlb
+  have hO0' := (Rat.cast_lt (K := ℝ)).mpr hO0
+  push_cast at hlb' hO0'
+  have hwk := h.1 k hk hkN
+  rw [abs_le] at hb
+  have h1 : (oddM aW bW k k - μ) * w k ≤ ((Ohi k : ℝ) + 1 / 50) * w k :=
+    mul_le_mul_of_nonneg_right (by linarith) hwk.le
+  exact le_of_mul_le_mul_right (by linarith [hb.1]) hO0'
+
+/-- **(B)** `Σ_{k=2}^N K_1k w_k ≤ B w_1`. -/
+theorem sumK1_le (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hN : 1 ≤ N) :
+    ∑ k ∈ Finset.Icc 2 N, Kx 1 k * w k ≤ (BQ : ℝ) * w 1 := by
+  have e := h.2 1 le_rfl hN
+  rw [Icc_split1 hN, Kx_kk_eq] at e
+  have hb1 : 0 < bW 1 := LemmaAX2.H2_x2 1 le_rfl
+  have hO := Ohi_ge le_rfl (by norm_num : 1 ≤ 20)
+  simp only [Nat.cast_one] at e hO
+  have hw1 := h.1 1 le_rfl hN
+  have h1 : (oddM aW bW 1 1 - μ) * w 1 ≤ ((Ohi 1 : ℝ) + 1 / 50) * w 1 :=
+    mul_le_mul_of_nonneg_right (by linarith) hw1.le
+  unfold BQ; push_cast
+  linarith
+
+/-- `k K_1k ≥ k_min` for every `k ≥ 2`. -/
+theorem kK1_ge {k : ℕ} (hk : 2 ≤ k) : (kminQ : ℝ) ≤ k * Kx 1 k := by
+  by_cases hk20 : k ≤ 20
+  · obtain ⟨-, h2, h3⟩ := data_spec.2.1 k (Finset.mem_Icc.mpr ⟨hk, hk20⟩)
+    have hb := K_box le_rfl (by norm_num) (by omega) hk20
+    rw [abs_le] at hb
+    have h2' : (K1Q k : ℝ) ≤ (Kc 1 k : ℝ) - Kr 1 k := by exact_mod_cast h2
+    have h3' : (kminQ : ℝ) ≤ k * (K1Q k : ℝ) := by exact_mod_cast h3
+    have hk0 : (0 : ℝ) ≤ k := by positivity
+    nlinarith [mul_le_mul_of_nonneg_left (show (K1Q k : ℝ) ≤ Kx 1 k by linarith [hb.1]) hk0]
+  · have := K1_tail (k := k) (by omega)
+    have h' : (kminQ : ℝ) ≤ kapT := by exact_mod_cast data_spec.2.2.1.2.1
+    linarith
+
+/-- **(S)** `S = Σ_{k ≤ N} w_k/k ≤ S̄ w_1`. -/
+theorem sumS_le (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hN : 1 ≤ N) :
+    ∑ k ∈ Finset.Icc 1 N, w k / k ≤ (SbarQ : ℝ) * w 1 := by
+  rw [Icc_split1 hN]
+  have hB := sumK1_le h hμ hN
+  obtain ⟨hk0, -, hS⟩ := data_spec.2.2.1
+  have hk0' : (0 : ℝ) < kminQ := by exact_mod_cast hk0
+  have hS' : (kminQ : ℝ) + BQ ≤ SbarQ * kminQ := by exact_mod_cast hS
+  have hterm : ∀ k ∈ Finset.Icc 2 N, w k / k ≤ Kx 1 k * w k / kminQ := by
+    intro k hk
+    have hk' := Finset.mem_Icc.mp hk
+    have hwk := h.1 k (by omega) hk'.2
+    have hkk := kK1_ge hk'.1
+    have hkpos : (0 : ℝ) < k := by have : (2 : ℝ) ≤ k := by exact_mod_cast hk'.1
+                                   linarith
+    rw [div_le_div_iff₀ hkpos hk0']
+    nlinarith [mul_le_mul_of_nonneg_left hkk hwk.le]
+  have hsum : ∑ k ∈ Finset.Icc 2 N, w k / k ≤ (BQ : ℝ) * w 1 / kminQ := by
+    calc _ ≤ ∑ k ∈ Finset.Icc 2 N, Kx 1 k * w k / kminQ := Finset.sum_le_sum hterm
+      _ = (∑ k ∈ Finset.Icc 2 N, Kx 1 k * w k) / kminQ := by rw [Finset.sum_div]
+      _ ≤ _ := div_le_div_of_nonneg_right hB hk0'.le
+  have hw1 := h.1 1 le_rfl hN
+  have h2 : (BQ : ℝ) * w 1 / kminQ ≤ ((SbarQ : ℝ) - 1) * w 1 := by
+    rw [div_le_iff₀ hk0']; nlinarith
+  simp only [Nat.cast_one, div_one]
+  linarith
+
+lemma ell1_pos : (0 : ℝ) < ellQ 1 := by exact_mod_cast (data_spec.1 1 (by decide)).1
+
+/-- **(C)** `(ã_k − μ) w_k ≤ (b_k/ℓ_1 + P S̄) w_1`, every `k ≤ N`. -/
+theorem wC_le (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hN : 1 ≤ N) {k : ℕ} (hk : 1 ≤ k) (hkN : k ≤ N) :
+    (atil aW bW alphaStar k - μ) * w k ≤ (bW k / ellQ 1 + PQ * SbarQ) * w 1 := by
+  have e := h.2 k hk hkN
+  have hS := sumS_le h hμ hN
+  have hP0 : (0 : ℝ) ≤ PQ := by unfold PQ etaQ; norm_num
+  have hsum : ∑ l ∈ Finset.Icc 1 N, Kx k l * w l ≤ (PQ : ℝ) * ∑ l ∈ Finset.Icc 1 N, w l / l := by
+    rw [Finset.mul_sum]; apply Finset.sum_le_sum; intro l hl
+    have hl' := Finset.mem_Icc.mp hl
+    have hwl := h.1 l hl'.1 hl'.2
+    have hP := lK_le hk hl'.1
+    have hl0 : (0 : ℝ) < l := by exact_mod_cast hl'.1
+    rw [mul_div_assoc', le_div_iff₀ hl0]; nlinarith
+  have hl1 := ell_le h hμ le_rfl hN (by norm_num)
+  have hl10 := ell1_pos
+  have hbk : 0 < bW k := LemmaAX2.H2_x2 k (by exact_mod_cast hk)
+  have hb : bW k ≤ bW k / ellQ 1 * w 1 := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hl10]; nlinarith
+  nlinarith [mul_le_mul_of_nonneg_left hS hP0]
+
+/-- `w_k ≤ c_k w_1`, `k ≤ 20`. -/
+theorem w_le_c (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hμ' : μ < 1 / 50) (hN : 1 ≤ N) {k : ℕ} (hk : 1 ≤ k)
+    (hkN : k ≤ N) (hk20 : k ≤ 20) : w k ≤ (cQ k : ℝ) * w 1 := by
+  have hC := wC_le h hμ hN hk hkN
+  obtain ⟨-, hat, hcc⟩ := data_spec.2.2.2 k (Finset.mem_Icc.mpr ⟨hk, hk20⟩)
+  have hat' := (Rat.cast_lt (K := ℝ)).mpr hat
+  have hcc' := (Rat.cast_le (K := ℝ)).mpr hcc
+  push_cast at hat' hcc'
+  have ha := atlo_le hk hk20
+  have hb := b_box hk hk20
+  rw [abs_le] at hb
+  have hw1 := h.1 1 le_rfl hN
+  have hwk := h.1 k hk hkN
+  have hbdiv : bW k / ellQ 1 ≤ ((bc k : ℝ) + br k) / ellQ 1 :=
+    div_le_div_of_nonneg_right (by linarith [hb.2]) ell1_pos.le
+  have h1 : ((atlo k : ℝ) - 1 / 50) * w k ≤ (atil aW bW alphaStar k - μ) * w k :=
+    mul_le_mul_of_nonneg_right (by linarith) hwk.le
+  have h2 : (bW k / ellQ 1 + PQ * SbarQ) * w 1 ≤ (cQ k * ((atlo k : ℝ) - 1 / 50)) * w 1 :=
+    mul_le_mul_of_nonneg_right (by linarith) hw1.le
+  have h3 : ((atlo k : ℝ) - 1 / 50) * w k ≤ ((atlo k : ℝ) - 1 / 50) * ((cQ k : ℝ) * w 1) := by nlinarith
+  exact le_of_mul_le_mul_left h3 hat'
+
+/-! ## 5. The rows -/
+
+lemma V_eq (h : RowEq N μ w) {i j : ℕ} (hi : i = 1 ∨ i = 2) (hj : 1 ≤ j) (hjN : j + i ≤ N) :
+    combR i (fun x => (atil aW bW alphaStar x - μ) * w x) j =
+      combR i (fun x => bW x) j + ∑ k ∈ Finset.Icc 1 N, combR i (fun x => Kx x k) j * w k := by
+  rcases hi with rfl | rfl
+  · rw [combR_one, combR_one]; simp only [combR_one]
+    rw [h.2 j hj (by omega), h.2 (j + 1) (by omega) (by omega)]
+    simp only [sub_mul, Finset.sum_sub_distrib]; ring
+  · rw [combR_two, combR_two]; simp only [combR_two]
+    rw [h.2 j hj (by omega), h.2 (j + 1) (by omega) (by omega), h.2 (j + 2) (by omega) (by omega)]
+    simp only [add_mul, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum]
+    ring
+
+lemma q_le {i j k : ℕ} (hi : i = 1 ∨ i = 2) (hj : 1 ≤ j) (hj20 : j + i ≤ 20) (hk : 1 ≤ k) (hk20 : k ≤ 20) :
+    (qk i j k : ℝ) ≤ combR i (fun x => Kx x k) j := by
+  have b0 := K_box hj (by omega) hk hk20
+  have b1 := K_box (j := j + 1) (by omega) (by omega) hk hk20
+  rw [abs_le] at b0 b1
+  rcases hi with rfl | rfl
+  · unfold qk; rw [comb_one, combA_one, combR_one]; push_cast
+    linarith [b0.1, b1.2]
+  · have b2 := K_box (j := j + 2) (by omega) (by omega) hk hk20
+    rw [abs_le] at b2
+    unfold qk; rw [comb_two, combA_two, combR_two]; push_cast
+    linarith [b0.1, b1.2, b2.1]
+
+lemma beta_le {i j : ℕ} (hi : i = 1 ∨ i = 2) (hj : 1 ≤ j) (hj20 : j + i ≤ 20) :
+    (betaLo i j : ℝ) ≤ combR i (fun x => bW x) j := by
+  have b0 := b_box hj (by omega)
+  have b1 := b_box (k := j + 1) (by omega) (by omega)
+  rw [abs_le] at b0 b1
+  rcases hi with rfl | rfl
+  · unfold betaLo; rw [comb_one, combA_one, combR_one]; push_cast at b1 ⊢
+    linarith [b0.1, b1.2]
+  · have b2 := b_box (k := j + 2) (by omega) (by omega)
+    rw [abs_le] at b2
+    unfold betaLo; rw [comb_two, combA_two, combR_two]; push_cast at b1 b2 ⊢
+    linarith [b0.1, b1.2, b2.1]
+
+/-- One column of the weak-duality bound (real algebra). -/
+lemma col_lb {κ v v1 K1 q ℓ c kl y : ℝ} (hq : q ≤ κ) (hv : 0 < v) (hℓ : ℓ ≤ v) (hc : v ≤ c * v1)
+    (hkl : kl ≤ K1) (hK1 : 0 ≤ K1) (hy : 0 ≤ y) (_hc0 : 0 ≤ c) :
+    (0 ≤ q → q * ℓ - y * K1 * v ≤ κ * v) ∧ (0 ≤ q → -(y * K1 * v) ≤ κ * v) ∧
+      (q < 0 → -(y * K1 * v) - max 0 (-q - y * kl) * c * v1 ≤ κ * v) := by
+  have h1 : q * v ≤ κ * v := mul_le_mul_of_nonneg_right hq hv.le
+  have hyK : 0 ≤ y * K1 * v := mul_nonneg (mul_nonneg hy hK1) hv.le
+  refine ⟨fun hq0 => ?_, fun hq0 => ?_, fun hq0 => ?_⟩
+  · have := mul_le_mul_of_nonneg_left hℓ hq0; linarith
+  · have := mul_nonneg hq0 hv.le; linarith
+  · set d := max 0 (-q - y * kl)
+    have hd0 : 0 ≤ d := le_max_left _ _
+    have hd1 : -q - y * kl ≤ d := le_max_right _ _
+    have h2 : (-q) * v ≤ (y * kl + d) * v := mul_le_mul_of_nonneg_right (by linarith) hv.le
+    have h3 : y * kl * v ≤ y * K1 * v := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hkl hy) hv.le
+    have h4 : d * v ≤ d * (c * v1) := mul_le_mul_of_nonneg_left hc hd0
+    nlinarith
+
+lemma eqQ_nonneg (i j k : ℕ) (hc : ∀ k ∈ Finset.Icc 1 20, 0 ≤ cQ k) (hk : 1 ≤ k) : 0 ≤ eqQ i j k := by
+  unfold eqQ
+  split_ifs with h
+  · exact mul_nonneg (le_max_left _ _) (hc k (Finset.mem_Icc.mpr ⟨hk, h.1⟩))
+  · exact le_rfl
+
+lemma cQ_nonneg : ∀ k ∈ Finset.Icc 1 20, 0 ≤ cQ k := fun k hk => (data_spec.2.2.2 k hk).1
+
+/-- The column bound for `k ∈ {2..N}`. -/
+theorem col_bound (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hμ' : μ < 1 / 50) {i j k : ℕ} (hi : i = 1 ∨ i = 2)
+    (hj : 1 ≤ j) (hjN : j + i ≤ N) (hcase : j ≤ 7 ∨ N ≤ 20) (hj20 : j + i ≤ 20) (hy0 : 0 ≤ yQ i j)
+    (hk : 2 ≤ k) (hkN : k ≤ N) :
+    (gq i j k : ℝ) - yQ i j * Kx 1 k * w k - (eqQ i j k : ℝ) * w 1 ≤ combR i (fun x => Kx x k) j * w k := by
+  have hN : 1 ≤ N := by omega
+  have hy : (0 : ℝ) ≤ yQ i j := by exact_mod_cast hy0
+  have hK1 : 0 ≤ Kx 1 k := Kx_nonneg le_rfl (by omega) (by omega)
+  have hwk := h.1 k (by omega) hkN
+  by_cases hk20 : k ≤ 20
+  · have hq := q_le hi hj hj20 (by omega) hk20
+    have hℓ := ell_le h hμ (by omega) hkN hk20
+    have hc := w_le_c h hμ hμ' hN (by omega) hkN hk20
+    obtain ⟨-, hK1Q, -⟩ := data_spec.2.1 k (Finset.mem_Icc.mpr ⟨hk, hk20⟩)
+    have hb := K_box le_rfl (by norm_num) (by omega) hk20
+    rw [abs_le] at hb
+    have hK1box : (K1Q k : ℝ) ≤ Kx 1 k := by
+      have : (K1Q k : ℝ) ≤ (Kc 1 k : ℝ) - Kr 1 k := by exact_mod_cast hK1Q
+      linarith [hb.1]
+    have hc0 : (0 : ℝ) ≤ cQ k := by exact_mod_cast cQ_nonneg k (Finset.mem_Icc.mpr ⟨by omega, hk20⟩)
+    obtain ⟨L1, L2, L3⟩ := col_lb hq hwk hℓ hc hK1box hK1 hy hc0
+    unfold gq eqQ
+    by_cases hq0 : 0 ≤ qk i j k
+    · have hq0' : (0 : ℝ) ≤ qk i j k := by exact_mod_cast hq0
+      have hn : ¬ (k ≤ 20 ∧ qk i j k < 0) := fun h' => absurd h'.2 (not_lt.mpr hq0)
+      rw [if_neg hn]
+      split_ifs with hg
+      · push_cast; linarith [L1 hq0']
+      · push_cast; linarith [L2 hq0']
+    · have hq0' : (qk i j k : ℝ) < 0 := by exact_mod_cast (not_le.mp hq0)
+      rw [if_neg (fun h' => hq0 h'.2), if_pos ⟨hk20, not_le.mp hq0⟩]
+      push_cast; linarith [L3 hq0']
+  · have hj7 : j ≤ 7 := hcase.resolve_right (by omega)
+    have ht := kap_tail hi hj (by rcases hi with rfl | rfl <;> omega) (by omega : 21 ≤ k)
+    have hK := K1_tail (k := k) (by omega)
+    have hT : numT i j ≤ yQ i j * kapT := by
+      rcases hi with rfl | rfl
+      · exact (tail_spec j (Finset.mem_Icc.mpr ⟨hj, hj7⟩)).1
+      · exact (tail_spec j (Finset.mem_Icc.mpr ⟨hj, hj7⟩)).2
+    have hT' : (numT i j : ℝ) ≤ yQ i j * kapT := by exact_mod_cast hT
+    have hk0 : (0 : ℝ) < k := by have : (21 : ℝ) ≤ k := by exact_mod_cast (show 21 ≤ k by omega)
+                                 linarith
+    have hκ : -((yQ i j : ℝ) * Kx 1 k) ≤ combR i (fun x => Kx x k) j := by
+      have e1 : -((numT i j : ℝ)) / k ≥ -((yQ i j : ℝ) * kapT) / k :=
+        div_le_div_of_nonneg_right (by linarith) hk0.le
+      have e2 : (yQ i j : ℝ) * kapT / k ≤ (yQ i j : ℝ) * Kx 1 k := by
+        rw [div_le_iff₀ hk0]; nlinarith [mul_le_mul_of_nonneg_left hK hy]
+      have e3 : -((yQ i j : ℝ) * kapT) / k = -((yQ i j : ℝ) * kapT / k) := by ring
+      linarith
+    unfold gq eqQ
+    rw [if_neg (by omega), if_neg (by omega)]
+    push_cast
+    nlinarith [mul_le_mul_of_nonneg_right hκ hwk.le]
+
+/-- **The rows**: `V_ij = (−1)^i Δ^i U_j ≥ 0` for `i = 1, 2`, `j + i ≤ N`, and `j ≤ 7` (every `N`) or `N ≤ 20`. -/
+theorem row_ge (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hμ' : μ < 1 / 50) {i j : ℕ} (hi : i = 1 ∨ i = 2)
+    (hj : 1 ≤ j) (hjN : j + i ≤ N) (hcase : j ≤ 7 ∨ N ≤ 20) :
+    0 ≤ combR i (fun x => (atil aW bW alphaStar x - μ) * w x) j := by
+  have hN : 1 ≤ N := by omega
+  have hj20 : j + i ≤ 20 := by rcases hcase with h' | h' <;> rcases hi with rfl | rfl <;> omega
+  obtain ⟨hy0, hcore, hval⟩ : 0 ≤ yQ i j ∧ 0 ≤ coreQ i j ∧ 0 < valQ i j := by
+    rcases hi with rfl | rfl
+    · exact rows_spec1 j (Finset.mem_Icc.mpr ⟨hj, by omega⟩)
+    · exact rows_spec2 j (Finset.mem_Icc.mpr ⟨hj, by omega⟩)
+  have hy : (0 : ℝ) ≤ yQ i j := by exact_mod_cast hy0
+  have hw1 := h.1 1 le_rfl hN
+  rw [V_eq h hi hj hjN, Icc_split1 hN]
+  have hcol := Finset.sum_le_sum (fun k hk => col_bound h hμ hμ' hi hj hjN hcase hj20 hy0
+    (Finset.mem_Icc.mp hk).1 (Finset.mem_Icc.mp hk).2)
+  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib] at hcol
+  have hB := sumK1_le h hμ hN
+  have hyK : ∑ k ∈ Finset.Icc 2 N, (yQ i j : ℝ) * Kx 1 k * w k ≤ (yQ i j : ℝ) * (BQ * w 1) := by
+    have e : ∑ k ∈ Finset.Icc 2 N, (yQ i j : ℝ) * Kx 1 k * w k = (yQ i j : ℝ) * ∑ k ∈ Finset.Icc 2 N, Kx 1 k * w k := by
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by ring
+    rw [e]; exact mul_le_mul_of_nonneg_left hB hy
+  have hE : ∑ k ∈ Finset.Icc 2 N, (eqQ i j k : ℝ) * w 1 ≤ (((∑ k ∈ Finset.Icc 2 20, eqQ i j k : ℚ)) : ℝ) * w 1 := by
+    rw [← Finset.sum_mul]; apply mul_le_mul_of_nonneg_right _ hw1.le
+    push_cast
+    have hnn : ∀ k ∈ Finset.Icc 2 N ∪ Finset.Icc 2 20, (0 : ℝ) ≤ eqQ i j k := fun k hk => by
+      have : 2 ≤ k := by rcases Finset.mem_union.mp hk with h' | h' <;> exact (Finset.mem_Icc.mp h').1
+      exact_mod_cast eqQ_nonneg i j k cQ_nonneg (by omega)
+    calc ∑ k ∈ Finset.Icc 2 N, (eqQ i j k : ℝ) ≤ ∑ k ∈ Finset.Icc 2 N ∪ Finset.Icc 2 20, (eqQ i j k : ℝ) :=
+          Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left (fun k hk _ => hnn k hk)
+      _ = ∑ k ∈ Finset.Icc 2 20, (eqQ i j k : ℝ) := by
+          symm; apply Finset.sum_subset Finset.subset_union_right
+          intro k hk hk'
+          have h2 : 2 ≤ k := by rcases Finset.mem_union.mp hk with h' | h' <;> exact (Finset.mem_Icc.mp h').1
+          have h20 : ¬ k ≤ 20 := fun h' => hk' (Finset.mem_Icc.mpr ⟨h2, h'⟩)
+          unfold eqQ; rw [if_neg (fun h' => h20 h'.1)]; simp
+  have hG : ∑ k ∈ Finset.Icc 2 N, (gq i j k : ℝ) = (((∑ k ∈ Finset.Icc 2 (j + i), gq i j k : ℚ)) : ℝ) := by
+    push_cast; symm
+    apply Finset.sum_subset (Finset.Icc_subset_Icc le_rfl hjN)
+    intro k hk hk'
+    have h2 := (Finset.mem_Icc.mp hk).1
+    have hgt : ¬ k ≤ j + i := fun h' => hk' (Finset.mem_Icc.mpr ⟨h2, h'⟩)
+    unfold gq; rw [if_neg (fun h' => hgt h'.1)]; simp
+  have hq1 := q_le hi hj hj20 le_rfl (by norm_num)
+  have hβ := beta_le hi hj hj20
+  have hl1 := ell_le h hμ le_rfl hN (by norm_num)
+  have hcore' : (0 : ℝ) ≤ coreQ i j := by exact_mod_cast hcore
+  have hval' : (0 : ℝ) < valQ i j := by exact_mod_cast hval
+  have hk1 : (qk i j 1 : ℝ) * w 1 ≤ combR i (fun x => Kx x 1) j * w 1 := mul_le_mul_of_nonneg_right hq1 hw1.le
+  have hcw : (coreQ i j : ℝ) * ellQ 1 ≤ (coreQ i j : ℝ) * w 1 := mul_le_mul_of_nonneg_left hl1 hcore'
+  have hcoreE : (coreQ i j : ℝ) = (qk i j 1 : ℝ) - yQ i j * BQ - (((∑ k ∈ Finset.Icc 2 20, eqQ i j k : ℚ)) : ℝ) := by
+    unfold coreQ; push_cast; ring
+  have hvalE : (valQ i j : ℝ) = (betaLo i j : ℝ) + (((∑ k ∈ Finset.Icc 2 (j + i), gq i j k : ℚ)) : ℝ) +
+      (ellQ 1 : ℝ) * coreQ i j := by
+    unfold valQ; push_cast; ring
+  rw [hcoreE] at hcw
+  rw [hvalE, hcoreE] at hval'
+  nlinarith
+
+/-- `U` nonincreasing at `j`. -/
+theorem U_noninc (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hμ' : μ < 1 / 50) {j : ℕ} (hj : 1 ≤ j) (hjN : j + 1 ≤ N)
+    (hcase : j ≤ 7 ∨ N ≤ 20) :
+    (atil aW bW alphaStar (j + 1) - μ) * w (j + 1) ≤ (atil aW bW alphaStar j - μ) * w j := by
+  have := row_ge h hμ hμ' (Or.inl rfl) hj hjN hcase
+  rw [combR_one] at this
+  linarith
+
+/-- `U` convex at `j`. -/
+theorem U_conv (h : RowEq N μ w) (hμ : -1 / 50 ≤ μ) (hμ' : μ < 1 / 50) {j : ℕ} (hj : 1 ≤ j) (hjN : j + 2 ≤ N)
+    (hcase : j ≤ 7 ∨ N ≤ 20) :
+    0 ≤ (atil aW bW alphaStar j - μ) * w j - 2 * ((atil aW bW alphaStar (j + 1) - μ) * w (j + 1)) +
+      (atil aW bW alphaStar (j + 2) - μ) * w (j + 2) := by
+  have := row_ge h hμ hμ' (Or.inr rfl) hj hjN hcase
+  rw [combR_two] at this
+  linarith
+
+/-! ## 6. R2 and the x = 2 chain -/
+
+/-- **Named Prop (rung W-6)**: the R2 rows `j ≥ 8` for every `N ≥ 21`, for any weights solving the row equations with
+`−1/50 ≤ μ < 1/50`. -/
+def R2Hi : Prop :=
+  ∀ (N : ℕ) (μ : ℝ) (w : ℕ → ℝ), 21 ≤ N → RowEq N μ w → -1 / 50 ≤ μ → μ < 1 / 50 → ∀ j, 8 ≤ j →
+    (j + 1 ≤ N → (atil aW bW alphaStar (j + 1) - μ) * w (j + 1) ≤ (atil aW bW alphaStar j - μ) * w j) ∧
+    (j + 2 ≤ N → 0 ≤ (atil aW bW alphaStar j - μ) * w j - 2 * ((atil aW bW alphaStar (j + 1) - μ) * w (j + 1)) +
+      (atil aW bW alphaStar (j + 2) - μ) * w (j + 2))
+
+/-- **R2 from the rows**: `N ≤ 20`, or `R2Hi`. -/
+theorem r2Shape_of {ξ : ℤ → ℝ} (h : RowEq N μ (wOf N ξ)) (hμ : -1 / 50 ≤ μ) (hμ' : μ < 1 / 50)
+    (hT : N ≤ 20 ∨ R2Hi) : R2Shape N aW bW alphaStar μ ξ := by
+  constructor
+  · intro j hj hjN
+    show (atil aW bW alphaStar (j + 1) - μ) * wOf N ξ (j + 1) ≤ (atil aW bW alphaStar j - μ) * wOf N ξ j
+    by_cases hc : j ≤ 7 ∨ N ≤ 20
+    · exact U_noninc h hμ hμ' hj hjN hc
+    · exact ((hT.resolve_left (by omega)) N μ _ (by omega) h hμ hμ' j (by omega)).1 hjN
+  · intro j hj hjN
+    show 0 ≤ (atil aW bW alphaStar j - μ) * wOf N ξ j - 2 * ((atil aW bW alphaStar (j + 1) - μ) * wOf N ξ (j + 1)) +
+      (atil aW bW alphaStar (j + 2) - μ) * wOf N ξ (j + 2)
+    by_cases hc : j ≤ 7 ∨ N ≤ 20
+    · exact U_conv h hμ hμ' hj hjN hc
+    · exact ((hT.resolve_left (by omega)) N μ _ (by omega) h hμ hμ' j (by omega)).2 hjN
+
+/-- The ground state of `weil_ground_exists` solves the row equations (`window_sign` + `Uof_eq`). -/
+theorem rowEq_of_ground (hN : 1 ≤ N) {ξ : ℤ → ℝ} (hev : ∀ i : ℤ, ξ (-i) = ξ i) (hW : WeilEig N ξ μ)
+    (hne : ∃ i ∈ idx N, ξ i ≠ 0) (h0 : 0 ≤ ξ 0) (hmin : ∀ j, μ ≤ (SW_herm N).eigenvalues j) :
+    RowEq N μ (wOf N ξ) := by
+  have hξ : ∀ i ∈ idx N, ξ (-i) = ξ i := fun i _ => hev i
+  obtain ⟨-, -, -, -, -, hw, -⟩ := window_sign (fun i _ => bW_odd i) hξ (heig_of_weilEig hξ hW) hne h0
+    (fun j hj _ => LemmaAX2.H1_x2 j hj) (fun j hj => LemmaAX2.H2_x2 j (Finset.mem_Icc.mp hj).1)
+    (OddRowsHi.oddPD_x2 hN hmin)
+  refine ⟨fun k hk hkN => ?_, fun j hj hjN => ?_⟩
+  · have hm : (k : ℤ) ∈ pos N := Finset.mem_Icc.mpr ⟨by exact_mod_cast hk, by exact_mod_cast hkN⟩
+    simpa [wOf] using (hw k hm).1
+  · have hm : (j : ℤ) ∈ pos N := Finset.mem_Icc.mpr ⟨by exact_mod_cast hj, by exact_mod_cast hjN⟩
+    exact Uof_eq (a := aW) (b := bW) (ξ := ξ) (α := alphaStar) (μ := μ) hj hjN (hw j hm).2
+
+/-- **Connes's x = 2 ground state, every `N ≥ 1`**: `I(t) < 0` at every zero `t > 0` of `F_N` off the lattice, given
+`N ≤ 20`, or the named Props `R1Tail` (W-3 part 2) and `R2Hi` (W-6). -/
+theorem I_neg_ground_weil_W5 (hN : 1 ≤ N) :
+    ∃ (ξ : ℤ → ℝ) (μ : ℝ), (∀ i : ℤ, ξ (-i) = ξ i) ∧ WeilCvS.WeilEig N ξ μ ∧ (∃ i ∈ idx N, ξ i ≠ 0) ∧ 0 ≤ ξ 0 ∧
+      ∀ {t : ℝ}, 0 < t → (N ≤ 20 ∨ (WindowR1.R1Tail ∧ R2Hi)) →
+        Real.sin (t * (Real.log 2 / 2)) ≠ 0 →
+        ∫ y in (-(Real.log 2 / 2))..(Real.log 2 / 2),
+          SineForm.cosPoly (Real.log 2) N (endA ξ) y * Real.cos (t * y) = 0 →
+        Isum (Real.log 2) t N ξ < 0 := by
+  obtain ⟨ξ, μ, hev, hW, hne, h0, hmin, hI⟩ := WindowShape.I_neg_ground_weil_R12 hN
+  have hμ : -1 / 50 ≤ μ := by have := weilEig_ge hN hev hW hne; unfold mW2 at this; linarith
+  have hμ' := ground_lt_fiftieth hN hmin
+  have hR := rowEq_of_ground hN hev hW hne h0 hmin
+  refine ⟨ξ, μ, hev, hW, hne, h0, fun {t} ht hT hlat hF => ?_⟩
+  have hα0 : -1 / 10 ≤ alphaStar := by linarith [aLo_le, show ((aLo : ℚ) : ℝ) = -2007 / 100000 by unfold aLo; push_cast; ring]
+  have R1 : R1Shape N aW bW alphaStar μ := by
+    rcases hT with hT | hT
+    · exact WindowR1.r1Shape_le20 hT hα0 alpha_nonpos hμ'
+    · exact WindowR1.r1Shape_of_tail hT.1 hα0 alpha_nonpos hμ'
+  have R2 := r2Shape_of hR hμ hμ' (hT.imp id (fun h => h.2))
+  exact hI ht (OddRowsHi.oddPD_x2 hN hmin) R1 R2 hlat hF
+
+/-- **Connes's x = 2 ground state, every `1 ≤ N ≤ 20`: `I(t) < 0`, no hypothesis.** -/
+theorem I_neg_ground_weil_le20 (hN : 1 ≤ N) (hN20 : N ≤ 20) :
+    ∃ (ξ : ℤ → ℝ) (μ : ℝ), (∀ i : ℤ, ξ (-i) = ξ i) ∧ WeilCvS.WeilEig N ξ μ ∧ (∃ i ∈ idx N, ξ i ≠ 0) ∧ 0 ≤ ξ 0 ∧
+      ∀ {t : ℝ}, 0 < t → Real.sin (t * (Real.log 2 / 2)) ≠ 0 →
+        ∫ y in (-(Real.log 2 / 2))..(Real.log 2 / 2),
+          SineForm.cosPoly (Real.log 2) N (endA ξ) y * Real.cos (t * y) = 0 →
+        Isum (Real.log 2) t N ξ < 0 := by
+  obtain ⟨ξ, μ, hev, hW, hne, h0, hI⟩ := I_neg_ground_weil_W5 hN
+  exact ⟨ξ, μ, hev, hW, hne, h0, fun ht hlat hF => hI ht (Or.inl hN20) hlat hF⟩
+
+/-- **Connes's x = 2 ground state, every `N ≥ 1`, given only `R2Hi`** (`R1Tail` is discharged by #566's `r1Tail`). -/
+theorem I_neg_ground_weil_R2Hi (hN : 1 ≤ N) (h2 : R2Hi) :
+    ∃ (ξ : ℤ → ℝ) (μ : ℝ), (∀ i : ℤ, ξ (-i) = ξ i) ∧ WeilCvS.WeilEig N ξ μ ∧ (∃ i ∈ idx N, ξ i ≠ 0) ∧ 0 ≤ ξ 0 ∧
+      ∀ {t : ℝ}, 0 < t → Real.sin (t * (Real.log 2 / 2)) ≠ 0 →
+        ∫ y in (-(Real.log 2 / 2))..(Real.log 2 / 2),
+          SineForm.cosPoly (Real.log 2) N (endA ξ) y * Real.cos (t * y) = 0 →
+        Isum (Real.log 2) t N ξ < 0 := by
+  obtain ⟨ξ, μ, hev, hW, hne, h0, hI⟩ := I_neg_ground_weil_W5 hN
+  exact ⟨ξ, μ, hev, hW, hne, h0, fun ht hlat hF => hI ht (Or.inr ⟨WindowR1Tail.r1Tail, h2⟩) hlat hF⟩
+
+end ConnesCvS.WindowR2Low

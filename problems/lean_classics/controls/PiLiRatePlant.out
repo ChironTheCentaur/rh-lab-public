@@ -1,0 +1,66 @@
+controls/PiLiRatePlant.lean:7:83: error: Type mismatch
+  frequently_rate
+has type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n + κc ↑n * √↑n / Real.log ↑n < ↑n.primeCounting
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n + √↑n / Real.log ↑n < ↑n.primeCounting
+controls/PiLiRatePlant.lean:9:90: error: Type mismatch
+  frequently_rate
+has type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n + κc ↑n * √↑n / Real.log ↑n < ↑n.primeCounting
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, Li ↑n + κc ↑n * √↑n / Real.log ↑n < ↑n.primeCounting
+controls/PiLiRatePlant.lean:11:149: error: Type mismatch
+  primeCounting_sub_Li_not_isLittleO
+has type
+  ¬(fun n => ↑n.primeCounting - Li ↑n) =o[atTop] fun n => √↑n * Real.log (Real.log (Real.log ↑n)) / Real.log ↑n
+but is expected to have type
+  ¬(fun n => ↑n.primeCounting - Li ↑n) =O[atTop] fun n => √↑n * Real.log (Real.log (Real.log ↑n)) / Real.log ↑n
+controls/PiLiRatePlant.lean:13:238: error: Application type mismatch: The argument
+  hv
+has type
+  Real.pi ≤ v
+but is expected to have type
+  ∀ (r : ℝ), A < |r| → g r = 0
+in the application
+  LeanClassics.PiLiRL.norm_integral_mul_cexp_le hL hA hg hv
+controls/PiLiRatePlant.lean:15:139: error: unsolved goals
+T : ℝ
+hT : 0 < T
+⊢ False
+controls/PiLiRatePlant.lean:17:83: error: Type mismatch
+  LeanClassics.PiLiKernel.norm_Khat_mul_le
+has type
+  ∃ C, 0 ≤ C ∧ ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → ∀ (γ : ℝ), ‖Khat δ γ‖ * |γ| ≤ C / δ
+but is expected to have type
+  ∃ C, 0 ≤ C ∧ ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → ∀ (γ : ℝ), ‖Khat δ γ‖ ≤ C / δ
+controls/PiLiRatePlant.lean:19:145: error: Type mismatch
+  LeanClassics.DigammaLip.norm_digamma_sub_le ha hs hs'
+has type
+  ‖s.digamma - s'.digamma‖ ≤ (1 / a ^ 2 + 1 / a) * ‖s - s'‖
+but is expected to have type
+  ‖s.digamma - s'.digamma‖ ≤ 1 / a ^ 2 * ‖s - s'‖
+controls/PiLiRatePlant.lean:21:398: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + κ ↑n * √↑n / Real.log ↑n
+but is expected to have type
+  Monotone κ
+in the application
+  prime_side_le_mono hκ0 hπ
+controls/PiLiRatePlant.lean:23:159: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n - κc ↑n * √↑n / Real.log ↑n
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, Li ↑n - κc ↑n * √↑n / Real.log ↑n ≤ ↑n.primeCounting
+in the application
+  false_of_rate_lower hRH hπ
+controls/PiLiRatePlant.lean:25:147: error: Application type mismatch: The argument
+  hlogv
+has type
+  Real.log v₁ ≤ T ^ 3
+but is expected to have type
+  Real.log v₁ ≤ T ^ 4
+in the application
+  loglog_le hT hv hlogv

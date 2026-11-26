@@ -1,0 +1,26 @@
+controls/IdonealGenusPlant.lean:9:76: error: Type mismatch
+  genusBound_holds
+has type
+  GenusBound
+but is expected to have type
+  ∀ (n : ℕ), IsIdoneal n → formClassNumber n ≤ 2 ^ oddPrimeCount n
+controls/IdonealGenusPlant.lean:11:76: error: Type mismatch
+  genusBound_holds
+has type
+  GenusBound
+but is expected to have type
+  ∀ (n : ℕ), 0 < n → formClassNumber n ≤ 2 ^ (oddPrimeCount n + 1)
+controls/IdonealGenusPlant.lean:13:84: error: Type mismatch
+  two_mul_card_lowUnitary_le hM
+has type
+  2 * (lowUnitary M).card ≤ 2 ^ M.primeFactors.card
+but is expected to have type
+  4 * (lowUnitary M).card ≤ 2 ^ M.primeFactors.card
+controls/IdonealGenusPlant.lean:17:35: error: Application type mismatch: The argument
+  hS
+has type
+  IdonealSearchCertificate
+but is expected to have type
+  IdonealNumericCover
+in the application
+  idoneal_mem_list65_of_cnf (fun {q} [NeZero q] => H) hCNF hS

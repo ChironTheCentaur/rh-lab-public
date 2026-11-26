@@ -1,0 +1,27 @@
+controls/IdonealKroneckerPlant.lean:8:55: error: Type mismatch
+  kroneckerChar_odd n
+has type
+  (kroneckerChar n).Odd
+but is expected to have type
+  (kroneckerChar n).Even
+controls/IdonealKroneckerPlant.lean:10:66: error: Type mismatch
+  classNumberFormulaForms_of hD
+has type
+  KroneckerConductor → ClassNumberFormulaForms
+but is expected to have type
+  ClassNumberFormulaForms
+controls/IdonealKroneckerPlant.lean:14:2: error: Type mismatch
+  re_LFunction_kronecker_ge n hf
+has type
+  (DirichletCharacter.LFunction (chi0 n) 1).re * (↑f.totient / ↑f) ≤
+    (DirichletCharacter.LFunction (kroneckerChar n) 1).re
+but is expected to have type
+  (DirichletCharacter.LFunction (chi0 n) 1).re * ↑f ≤ (DirichletCharacter.LFunction (kroneckerChar n) 1).re
+controls/IdonealKroneckerPlant.lean:18:92: error: Application type mismatch: The argument
+  hS
+has type
+  IdonealSearchCertificate
+but is expected to have type
+  IdonealNumericCover
+in the application
+  idoneal_mem_list65_of_dirichlet (fun {q} [NeZero q] => H) hD hK hS

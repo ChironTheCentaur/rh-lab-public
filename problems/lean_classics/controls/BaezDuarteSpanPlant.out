@@ -1,0 +1,54 @@
+controls/BaezDuarteSpanPlant.lean:9:2: error: Type mismatch
+  riemannHypothesis_iff_baezDuarte
+has type
+  RiemannHypothesis ↔ ∀ (η : ℝ), 0 < η → ∃ n c, ∫ (x : ℝ) in Ioi 0, ‖chi x - ∑ k, c k * ↑(rho (↑k + 1) x)‖ ^ 2 < η
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (η : ℝ), 0 < η → ∃ n c, ∫ (x : ℝ) in Ioi 0, ‖chi x - ∑ k, c k * ↑(Int.fract ((↑↑k + 1) / x))‖ ^ 2 < η
+controls/BaezDuarteSpanPlant.lean:13:2: error: Type mismatch
+  riemannHypothesis_iff_baezDuarte
+has type
+  RiemannHypothesis ↔ ∀ (η : ℝ), 0 < η → ∃ n c, ∫ (x : ℝ) in Ioi 0, ‖chi x - ∑ k, c k * ↑(rho (↑k + 1) x)‖ ^ 2 < η
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (η : ℝ), 0 < η → ∃ n c, ∫ (x : ℝ) in Ioi 0, ‖chi x - ∑ k, c k * ↑(rho (↑k) x)‖ ^ 2 < η
+controls/BaezDuarteSpanPlant.lean:17:61: error: unsolved goals
+hRH : RiemannHypothesis
+⊢ False
+controls/BaezDuarteSpanPlant.lean:23:34: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (η : ℝ), 0 < η → ∃ n c, ∫ (x : ℝ) in Ioc 0 1, ‖chi x - ∑ k, c k * ↑(rho (↑k + 1) x)‖ ^ 2 < η
+but is expected to have type
+  ∀ (η : ℝ), 0 < η → ∃ n c, ∫ (x : ℝ) in Ioi 0, ‖chi x - ∑ k, c k * ↑(rho (↑k + 1) x)‖ ^ 2 < η
+in the application
+  riemannHypothesis_of_baezDuarte h
+controls/BaezDuarteSpanPlant.lean:27:2: error: Type mismatch
+  integral_split c
+has type
+  ∫ (x : ℝ) in Ioi 0, ‖err c x‖ ^ 2 = (∫ (x : ℝ) in Ioc 0 1, ‖err c x‖ ^ 2) + ‖A c‖ ^ 2
+but is expected to have type
+  ∫ (x : ℝ) in Ioi 0, ‖err c x‖ ^ 2 = ∫ (x : ℝ) in Ioc 0 1, ‖err c x‖ ^ 2
+controls/BaezDuarteSpanPlant.lean:30:2: error: Type mismatch
+  err_of_one_lt c hx
+has type
+  err c x = -A c * (↑x)⁻¹
+but is expected to have type
+  err c x = A c * (↑x)⁻¹
+controls/BaezDuarteSpanPlant.lean:33:2: error: Type mismatch
+  memLp_err c
+has type
+  MemLp (err c) 2 (volume.restrict (Ioi 0))
+but is expected to have type
+  MemLp (err c) 1 (volume.restrict (Ioi 0))
+controls/BaezDuarteSpanPlant.lean:36:2: error: Type mismatch
+  riemannHypothesis_iff_mem_closure_span
+has type
+  RiemannHypothesis ↔ chiL ∈ (Submodule.span ℂ (range rhoL)).topologicalClosure
+but is expected to have type
+  RiemannHypothesis ↔ chiL ∈ Submodule.span ℂ (range rhoL)
+controls/BaezDuarteSpanPlant.lean:40:2: error: Type mismatch
+  norm_sq_comb c
+has type
+  ‖chiL - ∑ k, c k • rhoL ↑k‖ ^ 2 = ∫ (x : ℝ) in Ioi 0, ‖err c x‖ ^ 2
+but is expected to have type
+  ‖chiL - ∑ k, c k • rhoL ↑k‖ = ∫ (x : ℝ) in Ioi 0, ‖err c x‖ ^ 2

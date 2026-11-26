@@ -1,0 +1,74 @@
+controls/LandauMertensPlant.lean:10:2: error: Type mismatch
+  mertens_landau_of_riemannHypothesis hRH
+has type
+  LowLineZeroFree →
+    ∃ A,
+      (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+        √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+controls/LandauMertensPlant.lean:14:2: error: Type mismatch
+  LeanClassics.LandauMertensRH.mertens_landau_of_riemannHypothesis
+has type
+  RiemannHypothesis →
+    ∃ A,
+      (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+        √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+controls/LandauMertensPlant.lean:18:2: error: Type mismatch
+  LeanClassics.LandauMertensRH.mertens_landau_of_riemannHypothesis hRH
+has type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n) ^ 2))
+controls/LandauMertensPlant.lean:22:2: error: Type mismatch
+  LeanClassics.LandauMertensRH.mertens_landau_of_riemannHypothesis hRH
+has type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+      √↑n * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+but is expected to have type
+  ∃ A,
+    (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(μ k)) =O[atTop] fun n =>
+      ↑n ^ (1 / 4) * Real.exp (A * (Real.log ↑n / Real.log (Real.log ↑n)))
+controls/LandauMertensPlant.lean:29:55: error: Type mismatch
+  G_bound_scale hRH hLow
+has type
+  ∃ K C,
+    124 ≤ K ∧
+      0 ≤ C ∧
+        ∀ (X : ℝ),
+          Real.exp (Real.exp 16) ≤ X →
+            ∀ (σ t : ℝ),
+              1 / 2 + 16 / Real.log (Real.log X) ≤ σ →
+                σ ≤ 2 →
+                  ‖LeanClassics.MertensRH.G (↑σ + ↑t * I)‖ ≤
+                    (C + 1) * Real.exp (2 + K + 8 * K * (Real.log X / Real.log (Real.log X))) *
+                      (|t| + 3) ^ (2 * K / Real.log (Real.log X))
+but is expected to have type
+  ∃ K C,
+    124 ≤ K ∧
+      0 ≤ C ∧
+        ∀ (X : ℝ),
+          Real.exp (Real.exp 16) ≤ X →
+            ∀ (σ t : ℝ),
+              1 / 2 ≤ σ →
+                σ ≤ 2 →
+                  ‖LeanClassics.MertensRH.G (↑σ + ↑t * I)‖ ≤
+                    (C + 1) * Real.exp (2 + K + 8 * K * (Real.log X / Real.log (Real.log X))) *
+                      (|t| + 3) ^ (2 * K / Real.log (Real.log X))
+controls/LandauMertensPlant.lean:32:2: error: Type mismatch
+  LeanClassics.LandauMertensRH.lowLineZeroFree
+has type
+  LowLineZeroFree
+but is expected to have type
+  ∀ (t : ℝ), |t| ≤ 20 → riemannZeta (↑(1 / 2) + ↑t * I) ≠ 0

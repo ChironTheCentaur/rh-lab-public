@@ -1,0 +1,15 @@
+XiTaylor.wt_zero
+XiTaylor.integrable_Φ_mul_pow
+XiTaylor.moment_pos
+XiTaylor.hasDerivAt_cosFam
+XiTaylor.deriv_deriv_cosFam
+XiTaylor.H_zero_eq_cosFam
+XiTaylor.iteratedDeriv_H_zero
+XiTaylor.cosFam_zero
+XiTaylor.xi_eq_riemannXi
+XiTaylor.xiShift_eq_H
+XiTaylor.iteratedDeriv_xiShift_eq
+XiTaylor.xiGamma_eq_moment
+XiTaylor.xiGamma_pos
+XiTaylor.riemannXi_half_pos
+XiTaylor.jensenPoly_xiGamma_ne_zero

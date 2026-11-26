@@ -1,0 +1,58 @@
+controls/PiLiInghamPlant.lean:7:112: error: Application type mismatch: The argument
+  a
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  RiemannHypothesis
+of sort `Prop` in the application
+  frequently_Li_add_lt_primeCounting_of_RH a
+controls/PiLiInghamPlant.lean:9:85: error: Type mismatch
+  frequently_Li_lt_primeCounting_of_RH hRH
+has type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n < ↑n.primeCounting
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, Li ↑n < ↑n.primeCounting
+controls/PiLiInghamPlant.lean:11:246: error: Application type mismatch: The argument
+  hδT
+has type
+  δ ≤ 1 / T
+but is expected to have type
+  δ ≤ 1 / (2 * T)
+in the application
+  @re_Khat_mul_le δ T hT hδ hδ1 hδT
+controls/PiLiInghamPlant.lean:13:260: error: Application type mismatch: The argument
+  hγ
+has type
+  |γ| ≤ 2 * T
+but is expected to have type
+  |γ| ≤ T
+in the application
+  re_Khat_mul_le hT hδ hδ1 hδT hγ
+controls/PiLiInghamPlant.lean:15:280: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, Li ↑n ≤ ↑n.primeCounting
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + ?m.69
+in the application
+  prime_side_le hπ
+controls/PiLiInghamPlant.lean:17:108: error: Type mismatch
+  LeanClassics.PiLiPrime.Pi_sub_primeCounting_le
+has type
+  ∃ C, 0 ≤ C ∧ ∀ᶠ (n : ℕ) in atTop, Pi n - ↑n.primeCounting ≤ C * √↑n / Real.log ↑n
+but is expected to have type
+  ∃ C, 0 ≤ C ∧ ∀ᶠ (n : ℕ) in atTop, Pi n - ↑n.primeCounting ≤ C * √↑n / Real.log ↑n ^ 2
+controls/PiLiInghamPlant.lean:19:104: error: Type mismatch
+  integral_W_mul_cexp hT γ
+has type
+  ∫ (y : ℝ), ↑(W T y) * cexp (I * ↑γ * ↑y) = ↑(tri T γ)
+but is expected to have type
+  ∫ (y : ℝ), ↑(W T y) * cexp (I * ↑γ * ↑y) = ↑(tri (2 * T) γ)
+controls/PiLiInghamPlant.lean:21:170: error: Application type mismatch: The argument
+  hπ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + a
+but is expected to have type
+  RiemannHypothesis
+in the application
+  @eventually_re_Zf_ge hπ

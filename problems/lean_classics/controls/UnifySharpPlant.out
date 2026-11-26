@@ -1,0 +1,29 @@
+controls/UnifySharpPlant.lean:8:84: error: Type mismatch
+  zeroFreeRight_iff_psi_sharp b
+has type
+  ZeroFreeRight b ↔ (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b * log x ^ 2
+but is expected to have type
+  ZeroFreeRight b ↔ (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b * log x
+controls/UnifySharpPlant.lean:11:73: error: Type mismatch
+  zeroFreeRight_iff_theta_sharp b
+has type
+  ZeroFreeRight b ↔ (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ b * log x ^ 2
+but is expected to have type
+  ZeroFreeRight b ↔ (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ b
+controls/UnifySharpPlant.lean:14:27: error: Application type mismatch: The argument
+  lt_irrefl 0
+has type
+  ¬0 < 0
+but is expected to have type
+  0 < 0
+in the application
+  rpow_mul_log_sq_isBigO b (lt_irrefl 0)
+controls/UnifySharpPlant.lean:18:105: error: Type mismatch
+  rfl
+has type
+  ?m.93 = ?m.93
+but is expected to have type
+  (LeanClassics.UnifyLiu.masterRows b ++
+        [(fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b * log x ^ 2,
+          (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ b * log x ^ 2]).length =
+    31

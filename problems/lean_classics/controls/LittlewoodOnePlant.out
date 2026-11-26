@@ -1,0 +1,96 @@
+controls/LittlewoodOnePlant.lean:10:2: error: Type mismatch
+  zeta_one_line_of_riemannHypothesis hRH
+has type
+  ∃ C T,
+    ∀ (t : ℝ),
+      T ≤ t →
+        ‖riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t) ∧
+          ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ C * Real.log (Real.log t)
+but is expected to have type
+  ∃ C T, ∀ (t : ℝ), T ≤ t → ‖riemannZeta (1 + ↑t * I)‖ ≤ C ∧ ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ C
+controls/LittlewoodOnePlant.lean:15:2: error: Type mismatch
+  zeta_one_line_of_riemannHypothesis
+has type
+  RiemannHypothesis →
+    ∃ C T,
+      ∀ (t : ℝ),
+        T ≤ t →
+          ‖riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t) ∧
+            ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ C * Real.log (Real.log t)
+but is expected to have type
+  ∃ C T,
+    ∀ (t : ℝ),
+      T ≤ t →
+        ‖riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t) ∧
+          ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ C * Real.log (Real.log t)
+controls/LittlewoodOnePlant.lean:19:2: error: Type mismatch
+  logDeriv_one_line_of_riemannHypothesis hRH
+has type
+  ∃ C T, ∀ (t : ℝ), T ≤ t → ‖deriv riemannZeta (1 + ↑t * I) / riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t)
+but is expected to have type
+  ∃ C T,
+    ∀ (t : ℝ),
+      T ≤ t → ‖deriv riemannZeta (1 + ↑t * I) / riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log (Real.log t))
+controls/LittlewoodOnePlant.lean:24:12: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (t : ℝ), T ≤ t → ‖deriv riemannZeta (1 + ↑t * I) / riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t)
+but is expected to have type
+  ∀ (t : ℝ), ‖deriv riemannZeta (1 + ↑t * I) / riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t)
+in the application
+  Exists.intro C h
+controls/LittlewoodOnePlant.lean:30:40: error: unsolved goals
+hRH : RiemannHypothesis
+E T : ℝ
+h :
+  ∀ (u t : ℝ),
+    1 ≤ u →
+      u ≤ 2 →
+        T ≤ t →
+          ‖deriv riemannZeta (↑u + ↑t * I) / riemannZeta (↑u + ↑t * I)‖ ≤
+            E + ∑ n ∈ Finset.range ⌈2 * Real.log t ^ 40⌉₊, Λ n * ↑n ^ (-u)
+t : ℝ
+ht : T ≤ t
+⊢ False
+controls/LittlewoodOnePlant.lean:36:2: error: Type mismatch
+  logDeriv_le_sum hRH
+has type
+  ∃ E T,
+    0 ≤ E ∧
+      8 ≤ T ∧
+        ∀ (u t : ℝ),
+          1 ≤ u →
+            u ≤ 2 →
+              T ≤ t →
+                ‖deriv riemannZeta (↑u + ↑t * I) / riemannZeta (↑u + ↑t * I)‖ ≤
+                  E + ∑ n ∈ Finset.range ⌈2 * Real.log t ^ 40⌉₊, Λ n * ↑n ^ (-u)
+but is expected to have type
+  ∃ E T,
+    0 ≤ E ∧
+      8 ≤ T ∧
+        ∀ (u t : ℝ),
+          1 ≤ u →
+            u ≤ 2 →
+              T ≤ t →
+                ‖deriv riemannZeta (↑u + ↑t * I) / riemannZeta (↑u + ↑t * I)‖ ≤
+                  E + ∑ n ∈ Finset.range ⌈Real.log t ^ 40⌉₊, Λ n * ↑n ^ (-u)
+controls/LittlewoodOnePlant.lean:41:2: error: Type mismatch
+  zeta_one_line_abs_of_riemannHypothesis hRH
+has type
+  ∃ C T,
+    ∀ (t : ℝ),
+      T ≤ |t| →
+        ‖riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log |t|) ∧
+          ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ C * Real.log (Real.log |t|)
+but is expected to have type
+  ∃ C T,
+    ∀ (t : ℝ),
+      T ≤ |t| →
+        ‖riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log t) ∧
+          ‖riemannZeta (1 + ↑t * I)‖⁻¹ ≤ C * Real.log (Real.log t)
+controls/LittlewoodOnePlant.lean:45:2: error: Type mismatch
+  logDeriv_one_line_abs_of_riemannHypothesis hRH
+has type
+  ∃ C T, ∀ (t : ℝ), T ≤ |t| → ‖deriv riemannZeta (1 + ↑t * I) / riemannZeta (1 + ↑t * I)‖ ≤ C * Real.log (Real.log |t|)
+but is expected to have type
+  ∃ C T, ∀ (t : ℝ), T ≤ |t| → ‖deriv riemannZeta (2 + ↑t * I) / riemannZeta (2 + ↑t * I)‖ ≤ C * Real.log (Real.log |t|)

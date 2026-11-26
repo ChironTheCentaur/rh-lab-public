@@ -1,0 +1,32 @@
+controls/PartialLiCountPlant.lean:7:158: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+controls/PartialLiCountPlant.lean:9:121: error: unsolved goals
+t₁ t₂ : ℝ
+h0 : 0 ≤ t₁
+h12 : t₁ ≤ t₂
+h : 0 < Ncount t₁ t₂
+⊢ ↑(Ncount t₁ t₂) * 2 = ↑(Ncount t₁ t₂)
+controls/PartialLiCountPlant.lean:11:293: error: unsolved goals
+⊢ False
+controls/PartialLiCountPlant.lean:13:246: error: linarith failed to find a contradiction
+he : 2.7182818283 < Real.exp 1
+h : 531441 / 10000 ≤ Real.exp 4
+a✝ : Real.exp (18 / 5) < 40
+⊢ False
+failed
+controls/PartialLiCountPlant.lean:15:153: error: linarith failed to find a contradiction
+h : 1 / 9 ≤ Real.log (9 / 8)
+a✝ : Real.log (9 / 8) < 1 / 8
+⊢ False
+failed
+controls/PartialLiCountPlant.lean:17:84: error: unsolved goals
+t₂ : ℝ
+h12 : 1 ≤ t₂
+⊢ False

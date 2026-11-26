@@ -1,0 +1,60 @@
+controls/LindelofMomentsPlant.lean:10:81: error: Type mismatch
+  lindelof_iff_moments
+has type
+  (∀ (ε : ℝ), 0 < ε → ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ ε) ↔
+    ∀ (k : ℕ),
+      0 < k →
+        ∀ (ε : ℝ),
+          0 < ε → ∃ C, ∀ (T : ℝ), 1 ≤ T → ∫ (t : ℝ) in 0..T, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ (2 * k) ≤ C * T ^ (1 + ε)
+but is expected to have type
+  (∀ (ε : ℝ), 0 < ε → ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ ε) ↔
+    ∀ (k : ℕ),
+      0 < k →
+        ∀ (ε : ℝ),
+          0 < ε → ∃ C, ∀ (T : ℝ), 1 ≤ T → ∫ (t : ℝ) in 0..T, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ (2 * k) ≤ C * T ^ ε
+controls/LindelofMomentsPlant.lean:17:2: error: Type mismatch
+  zeta_half_bound_of_moment hk hmom hε
+has type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (1 / (2 * ↑k) + ε)
+but is expected to have type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (1 / (4 * ↑k) + ε)
+controls/LindelofMomentsPlant.lean:23:2: error: Type mismatch
+  zeta_half_bound_of_moment hk hmom one_pos
+has type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (1 / (2 * ↑k) + 1)
+but is expected to have type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (1 / (2 * ↑k))
+controls/LindelofMomentsPlant.lean:27:22: error: Application type mismatch: The argument
+  k
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  ∀ (ε : ℝ), 0 < ε → ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ ε
+of sort `Prop` in the application
+  moments_of_lindelof k
+controls/LindelofMomentsPlant.lean:34:23: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.110 ≤ ?m.110
+but is expected to have type
+  0 < 0
+in the application
+  line_bound_of_moment le_rfl
+controls/LindelofMomentsPlant.lean:38:2: error: Type mismatch
+  norm_gauss x y a b
+has type
+  ‖cexp ((↑x + ↑y * I - (↑a + ↑b * I)) ^ 2)‖ = Real.exp ((x - a) ^ 2 - (y - b) ^ 2)
+but is expected to have type
+  ‖cexp ((↑x + ↑y * I - (↑a + ↑b * I)) ^ 2)‖ = Real.exp ((x - a) ^ 2 + (y - b) ^ 2)
+controls/LindelofMomentsPlant.lean:41:73: error: Type mismatch
+  pow_mul_exp_le n ha ht
+has type
+  (a * t) ^ n * Real.exp (-(t ^ 2 / 4)) ≤ (4 * a) ^ n * ↑n.factorial
+but is expected to have type
+  (a * t) ^ n * Real.exp (-(t ^ 2 / 4)) ≤ (a / 4) ^ n * ↑n.factorial
+controls/LindelofMomentsPlant.lean:44:80: error: Type mismatch
+  norm_zeta_neg σ t
+has type
+  ‖riemannZeta (↑σ + ↑(-t) * I)‖ = ‖riemannZeta (↑σ + ↑t * I)‖
+but is expected to have type
+  ‖riemannZeta (↑(-σ) + ↑t * I)‖ = ‖riemannZeta (↑σ + ↑t * I)‖

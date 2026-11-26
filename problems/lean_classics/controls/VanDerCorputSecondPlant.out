@@ -1,0 +1,29 @@
+controls/VanDerCorputSecondPlant.lean:14:2: error: Type mismatch
+  van_der_corput_second f f' f'' m N lam alpha hlam hf hf' hlo hhi
+has type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ 4 * alpha * ↑N * √lam + 7 / √lam
+but is expected to have type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ 4 * alpha * ↑N * √lam
+controls/VanDerCorputSecondPlant.lean:21:59: error(lean.unknownIdentifier): Unknown identifier `hlo`
+controls/VanDerCorputSecondPlant.lean:28:63: error(lean.unknownIdentifier): Unknown identifier `hhi`
+controls/VanDerCorputSecondPlant.lean:36:47: error: Application type mismatch: The argument
+  hlam
+has type
+  0 ≤ lam
+but is expected to have type
+  0 < lam
+in the application
+  van_der_corput_second f f' f'' m N lam alpha hlam
+controls/VanDerCorputSecondPlant.lean:44:2: error: Type mismatch
+  van_der_corput_second f f' f'' m N lam alpha hlam hf hf' hlo hhi
+has type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ 4 * alpha * ↑N * √lam + 7 / √lam
+but is expected to have type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ 1 / 2 * alpha * ↑N * √lam + 7 / √lam
+controls/VanDerCorputSecondPlant.lean:53:2: error: Type mismatch
+  van_der_corput_second_delta f f' f'' m N hN lam alpha δ hlam hδ hδ' hf hf' hlo hhi
+has type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ (alpha * lam * (↑N - 1) + 2) * (2 * δ / lam + 1 + 1 / δ)
+but is expected to have type
+  ‖∑ n ∈ range N, e (f (↑m + ↑n))‖ ≤ alpha * lam * (↑N - 1) * (2 * δ / lam + 1 + 1 / δ)
+controls/VanDerCorputSecondPlant.lean:62:43: error(lean.unknownIdentifier): Unknown identifier `hN`

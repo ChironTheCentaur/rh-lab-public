@@ -1,0 +1,24 @@
+controls/RobinOddSquarefreePlant.lean:8:39: error: Tactic `decide` proved that the proposition
+  9 ∉ oddExceptions
+is false
+controls/RobinOddSquarefreePlant.lean:10:54: error: Tactic `decide` proved that the proposition
+  30 ∉ squarefreeExceptions
+is false
+controls/RobinOddSquarefreePlant.lean:12:35: error: Tactic `decide` proved that the proposition
+  15 ∈ oddExceptions
+is false
+controls/RobinOddSquarefreePlant.lean:14:42: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 5
+  a ≥ 5041
+where
+ a := ↑n
+ b := ↑n.primeFactors.card
+controls/RobinOddSquarefreePlant.lean:18:2: error: linarith failed to find a contradiction
+e A : ℝ
+hE : 1.78095 < e
+hA : 2 ≤ A
+hinv : 20 / A ≤ 20 / 2
+a✝ : e * (A - 1 / 10) < 1 / 2 * (e * A + 20 / A)
+⊢ False
+failed

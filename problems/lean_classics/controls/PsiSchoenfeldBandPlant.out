@@ -1,0 +1,42 @@
+controls/PsiSchoenfeldBandPlant.lean:39:2: error: linarith failed to find a contradiction
+T : ℝ
+hT : 12800 ≤ T
+hT0 : 0 < T
+L : ℝ := log T
+hL : 9 ≤ L
+hLdef : L = log T
+he : Zeta23.ell1 T + log 2 ≤ log T
+hp : 0 < π
+hp1 : 3141592 / 1000000 ≤ π
+right✝ : π ≤ 3141593 / 1000000
+left✝ : 6931471803 / 10000000000 ≤ log 2
+h22 : log 2 ≤ 6931471808 / 10000000000
+hLT : 0 ≤ L / T
+t1 : (Zeta23.ell1 T + log 2) / (π * T) ≤ 3184 / 10000 * (L / T)
+t2 : (4 / 3 * (220 * L + 110 * log 2 + 2) + 880 / 9 * log 2) / T ^ 2 ≤ 316 / 10000 * (L / T)
+a✝ :
+  30 / 100 * (L / T) <
+    (Zeta23.ell1 T + log 2) / (π * T) + (4 / 3 * (220 * log T + 110 * log 2 + 2) + 880 / 9 * log 2) / T ^ 2
+⊢ False
+failed
+controls/PsiSchoenfeldBandPlant.lean:46:88: error: unsolved goals
+case hbc
+l : ℝ
+n : ℕ
+hl : 72 ≤ l
+hn : ↑n ≤ 2 / 11 * l - 12
+h : PsiBandSplit.bandB1 12800 n ≤ log 2 / (121 * π) * l ^ 2
+hp : 0 < π
+⊢ 130 ≤ 121
+controls/PsiSchoenfeldBandPlant.lean:60:85: error: linarith failed to find a contradiction
+l : ℝ
+hl : 72 ≤ l
+hb1 : 874957 / 1000000 ≤ QuasiRH.bLiu
+hb2 : QuasiRH.bLiu ≤ 874958 / 1000000
+h21 : 6931471803 / 10000000000 ≤ log 2
+h22 : log 2 ≤ 6931471808 / 10000000000
+hn1 : l / 8 - 13 ≤ ↑⌈l / 8 - 13⌉₊
+e1 : 2 ^ ⌈l / 8 - 13⌉₊ = rexp (↑⌈l / 8 - 13⌉₊ * log 2)
+a✝ : ↑⌈l / 8 - 13⌉₊ * log 2 < (1 - QuasiRH.bLiu) * l - 13 * log 2
+⊢ False
+failed

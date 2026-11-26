@@ -1,0 +1,12 @@
+controls/PartialLiL5Plant.lean:7:220: error: unsolved goals
+hRH : ∀ (ρ : StripZero), |(↑ρ).im| ≤ 3 * 10 ^ 12 → (↑ρ).re = 1 / 2
+hN : ∀ (t : ℝ), Real.exp 1 ≤ t → |zcount t - 2 * Mf t| ≤ 2 * Ef t
+⊢ False
+controls/PartialLiL5Plant.lean:9:263: error: unsolved goals
+⊢ False
+controls/PartialLiL5Plant.lean:11:197: error: unsolved goals
+⊢ False
+controls/PartialLiL5Plant.lean:13:66: error: unsolved goals
+⊢ False
+controls/PartialLiL5Plant.lean:15:33: error: unsolved goals
+⊢ False

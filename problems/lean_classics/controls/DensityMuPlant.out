@@ -1,0 +1,53 @@
+controls/DensityMuPlant.lean:9:2: error: Type mismatch
+  Nsigma_isBigO_convexity σ hε
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (5 / 2 - 2 * σ + ε)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 - 2 * σ + ε)
+controls/DensityMuPlant.lean:13:2: error: Type mismatch
+  Nsigma_isBigO_convexity σ one_pos
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (5 / 2 - 2 * σ + 1)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (5 / 2 - 2 * σ)
+controls/DensityMuPlant.lean:19:2: error: Type mismatch
+  Nsigma_isBigO_of_mu hμ0 hμ1 hMu σ hε
+has type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 - σ) + 2 * μ + ε)
+but is expected to have type
+  (fun T => ↑(Nsigma σ 0 T)) =O[atTop] fun T => T ^ (2 * (1 - σ) + μ + ε)
+controls/DensityMuPlant.lean:25:30: error: linarith failed to find a contradiction
+μ : ℝ
+hμ0 : 0 ≤ μ
+hMu : ∀ (ε : ℝ), 0 < ε → ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (μ + ε)
+σ ε : ℝ
+hε : 0 < ε
+a✝ : 1 / 2 < μ
+⊢ False
+failed
+controls/DensityMuPlant.lean:32:2: error: Type mismatch
+  zeta_bound_of_mu hμ0 hμ1 hMu hε
+has type
+  ∃ C, ∀ (σ : ℝ), 1 / 2 ≤ σ → σ ≤ 1 → ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (↑σ + ↑t * I)‖ ≤ C * |t| ^ (μ + ε)
+but is expected to have type
+  ∃ C, ∀ (σ : ℝ), 1 / 2 ≤ σ → σ ≤ 1 → ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (↑σ + ↑t * I)‖ ≤ C * |t| ^ (μ / 2 + ε)
+controls/DensityMuPlant.lean:36:2: error: Type mismatch
+  half_convexity_mu ε hε
+has type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (1 / 4 + ε)
+but is expected to have type
+  ∃ C, ∀ (t : ℝ), 3 ≤ |t| → ‖riemannZeta (1 / 2 + ↑t * I)‖ ≤ C * |t| ^ (1 / 5 + ε)
+controls/DensityMuPlant.lean:44:41: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 ≤ σ
+but is expected to have type
+  1 / 2 + ε / 4 ≤ σ
+in the application
+  Nsigma_dyadic_le_mu hμ0 hμ1 hMu hε hε1 hσ
+controls/DensityMuPlant.lean:49:2: error: Type mismatch
+  norm_Z1_line_of_bound h1 h2 he hC
+has type
+  ∃ K, 0 ≤ K ∧ ∀ (u : ℝ), ‖riemannZeta₁ (↑σ₁ + ↑u * I)‖ ≤ K * (|u| + 3) ^ (1 + e)
+but is expected to have type
+  ∃ K, 0 ≤ K ∧ ∀ (u : ℝ), ‖riemannZeta₁ (↑σ₁ + ↑u * I)‖ ≤ K * (|u| + 3) ^ e

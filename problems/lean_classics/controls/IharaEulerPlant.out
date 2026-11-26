@@ -1,0 +1,82 @@
+controls/IharaEulerPlant.lean:9:75: error: Type mismatch
+  cycleCount_eq_sum G
+has type
+  0 < ?m.26 → cycleCount G ?m.26 = ∑ d ∈ Nat.divisors ?m.26, d * primeCount G d
+but is expected to have type
+  cycleCount G n = ∑ d ∈ n.divisors, d * primeCount G d
+controls/IharaEulerPlant.lean:11:84: error: Type mismatch
+  cycleCount_eq_sum G hn
+has type
+  cycleCount G n = ∑ d ∈ n.divisors, d * primeCount G d
+but is expected to have type
+  cycleCount G n = ∑ d ∈ n.divisors, primeCount G d
+controls/IharaEulerPlant.lean:14:78: error: Type mismatch
+  IharaPrime.card_cyc_eq_sum r hn
+has type
+  #(IharaPrime.cyc r n) = ∑ d ∈ n.divisors, #(IharaPrime.prim r d)
+but is expected to have type
+  #(IharaPrime.cyc r n) = ∑ d ∈ n.properDivisors, #(IharaPrime.prim r d)
+controls/IharaEulerPlant.lean:17:66: error: Type mismatch
+  IharaPrime.card_prim_eq_mul r d
+has type
+  #(IharaPrime.prim r d) = d * IharaPrime.primeCount r d
+but is expected to have type
+  #(IharaPrime.prim r d) = d ^ 2 * IharaPrime.primeCount r d
+controls/IharaEulerPlant.lean:19:68: error: Type mismatch
+  primeCount_le G d
+has type
+  primeCount G d ≤ Fintype.card G.Dart ^ d
+but is expected to have type
+  primeCount G d ≤ Fintype.card G.Dart ^ (d - 1)
+controls/IharaEulerPlant.lean:22:82: error: Type mismatch
+  hasProd_iharaZeta G hu1 hu
+has type
+  HasProd (fun d => (1 - u ^ ↑d)⁻¹ ^ primeCount G ↑d) (iharaZeta G u)
+but is expected to have type
+  HasProd (fun d => (1 - u ^ ↑d) ^ primeCount G ↑d) (iharaZeta G u)
+controls/IharaEulerPlant.lean:25:86: error: Type mismatch
+  hasProd_iharaZeta G ?m.49
+has type
+  ‖?m.48‖ * ↑(Fintype.card G.Dart) < 1 → HasProd (fun d => (1 - ?m.48 ^ ↑d)⁻¹ ^ primeCount G ↑d) (iharaZeta G ?m.48)
+but is expected to have type
+  HasProd (fun d => (1 - u ^ ↑d)⁻¹ ^ primeCount G ↑d) (iharaZeta G u)
+controls/IharaEulerPlant.lean:25:106: error: Application type mismatch: The argument
+  hu
+has type
+  ‖u‖ * ↑(Fintype.card G.Dart) < 1
+but is expected to have type
+  ‖?m.48‖ < 1
+in the application
+  hasProd_iharaZeta G hu
+controls/IharaEulerPlant.lean:28:98: error: Type mismatch
+  hasProd_iharaZeta G hu1 hu
+has type
+  HasProd (fun d => (1 - u ^ ↑d)⁻¹ ^ primeCount G ↑d) (iharaZeta G u)
+but is expected to have type
+  HasProd (fun d => (1 - u ^ ↑d)⁻¹ ^ (↑d * primeCount G ↑d)) (iharaZeta G u)
+controls/IharaEulerPlant.lean:31:110: error: Application type mismatch: The argument
+  hu
+has type
+  ‖u‖ * ↑(Fintype.card V) < 1
+but is expected to have type
+  ‖u‖ * ↑(Fintype.card G.Dart) < 1
+in the application
+  hasProd_iharaZeta G hu1 hu
+controls/IharaEulerPlant.lean:34:98: error: Type mismatch
+  ihara_euler_product G hu1 hu
+has type
+  HasProd (fun d => (1 - u ^ ↑d)⁻¹ ^ primeCount G ↑d) (1 - u • hashimoto G).det⁻¹
+but is expected to have type
+  HasProd (fun d => (1 - u ^ ↑d)⁻¹ ^ primeCount G ↑d) (1 - u • hashimoto G).det
+controls/IharaEulerPlant.lean:36:56: error: Type mismatch
+  primeCount_triangle
+has type
+  primeCount ⊤ 3 = 2
+but is expected to have type
+  primeCount ⊤ 3 = 3
+controls/IharaEulerPlant.lean:38:57: error: Type mismatch
+  primeCount_K4_three
+has type
+  primeCount ⊤ 3 = 8
+but is expected to have type
+  primeCount ⊤ 3 = 24

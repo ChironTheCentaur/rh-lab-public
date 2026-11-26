@@ -1,0 +1,32 @@
+controls/WeylPlant.lean:7:191: error: Tactic `decide` proved that the proposition
+  ∀ p ∈ {2, 4}, Nat.Prime p
+is false
+controls/WeylPlant.lean:9:161: error: Type mismatch
+  weyl_primes Q hQ F
+has type
+  Tendsto (fun T => (↑T)⁻¹ * ∫ (τ : ℝ) in 0..T, F (ang Q τ)) atTop (𝓝 (∫ (x : UnitAddTorus ↥Q), F x ∂haarTorus Q))
+but is expected to have type
+  Tendsto (fun T => (↑T)⁻¹ * ∫ (τ : ℝ) in 0..T, F (ang Q τ)) atTop (𝓝 (F 0))
+controls/WeylPlant.lean:11:91: error: Tactic `decide` proved that the proposition
+  ∀ p ∈ {2, 4}, Nat.Prime p
+is false
+controls/WeylPlant.lean:13:120: error: unsolved goals
+case «3»
+τ : ℝ
+p : ℕ
+hp' : True
+⊢ False
+controls/WeylPlant.lean:15:183: error: Type mismatch
+  limit_D N K Φ hΦ
+has type
+  Tendsto (fun T => (↑T)⁻¹ * ∫ (τ : ℝ) in 0..T, Φ (shift N K τ)) atTop
+    (𝓝 (∫ (x : UnitAddTorus ↥(primesLe N)), Φ (DT N K x) ∂haarTorus (primesLe N)))
+but is expected to have type
+  Tendsto (fun T => ∫ (τ : ℝ) in 0..T, Φ (shift N K τ)) atTop
+    (𝓝 (∫ (x : UnitAddTorus ↥(primesLe N)), Φ (DT N K x) ∂haarTorus (primesLe N)))
+controls/WeylPlant.lean:17:106: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+controls/WeylPlant.lean:17:80: error: unsolved goals
+⊢ 0 = 1

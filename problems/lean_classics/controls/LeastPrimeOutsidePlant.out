@@ -1,0 +1,51 @@
+controls/LeastPrimeOutsidePlant.lean:18:80: error: unsolved goals
+hlog : Real.log Alp = ↑mA * Real.log 2
+h2 : Real.log 2 < 0.6931471808
+h0 : 0 < Real.log 2
+hle : 17 + 8 * Real.log Alp ≤ 17 + 8 * (↑mA * 0.6931471808)
+h0' : 0 ≤ 17 + 8 * Real.log Alp
+hsq : (17 + 8 * Real.log Alp) ^ 2 ≤ (17 + 8 * (↑mA * 0.6931471808)) ^ 2
+⊢ False
+controls/LeastPrimeOutsidePlant.lean:23:81: error: unsolved goals
+⊢ False
+controls/LeastPrimeOutsidePlant.lean:29:2: error: Type mismatch
+  exists_prime_not_mem_lit hψ hq0 H hH
+has type
+  ∃ p, ∃ (_ : Nat.Prime p) (hpq : p.Coprime q), ZMod.unitOfCoprime p hpq ∉ H ∧ ↑p ≤ Klp * Real.log ↑q ^ 16
+but is expected to have type
+  ∃ p, ∃ (_ : Nat.Prime p) (hpq : p.Coprime q), ZMod.unitOfCoprime p hpq ∉ H ∧ ↑p ≤ Klp * Real.log ↑q ^ 15
+controls/LeastPrimeOutsidePlant.lean:34:40: error: Tactic `assumption` failed
+
+hψ : PsiChiBound C0lit
+q : ℕ
+hq0 : 0 < q
+H : Subgroup (ZMod q)ˣ
+⊢ H ≠ ⊤
+controls/LeastPrimeOutsidePlant.lean:39:2: error: Type mismatch
+  psi_le_norm_add χ x h1
+has type
+  ψ x ≤ ‖psiChiSum χ x‖ + ∑ n ∈ Finset.Ioc 0 ⌊x⌋₊ with ¬n.Coprime q, ArithmeticFunction.vonMangoldt n
+but is expected to have type
+  ψ x ≤ ‖psiChiSum χ x‖
+controls/LeastPrimeOutsidePlant.lean:56:2: error: linarith failed to find a contradiction
+x : ℝ
+hx : 20 ≤ x
+h : (x - 1) * Real.log 2 - Real.log (x + 2) ≤ ψ x
+hl2 : 0.6931471803 < Real.log 2
+he : 2.7182818283 < Real.exp 1
+hepos : 0 < Real.exp 1
+hlog : Real.log (x + 2) ≤ (x + 2) / Real.exp 1
+hdiv : (x + 2) / Real.exp 1 ≤ (x + 2) / 2.7182818283
+hm : (x - 1) * 0.6931471803 ≤ (x - 1) * Real.log 2
+hd : (x + 2) / 2.7182818283 ≤ 0.368 * (x + 2)
+a✝ : ψ x < x / 3
+⊢ False
+failed
+controls/LeastPrimeOutsidePlant.lean:63:40: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.118 = ?m.118
+but is expected to have type
+  1 ≠ 1
+in the application
+  exists_prime_ne_one hC hψ hA1 hA hq 1 rfl

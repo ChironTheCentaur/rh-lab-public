@@ -1,0 +1,83 @@
+controls/ExponentFinitePlant.lean:15:35: error: Application type mismatch: The argument
+  h1
+has type
+  ∀ (p : ℕ), Nat.Prime p → 4 * p ^ 3 < q → χ ↑p ≠ 1 ∨ χ ↑p = 1
+but is expected to have type
+  SplitPrimeOrder 3 χ
+in the application
+  lt_two_pow_3A hq χ hχ2 hC0 hC hψ h1
+controls/ExponentFinitePlant.lean:19:43: error: unsolved goals
+q : ℕ
+inst✝ : NeZero q
+hq : 1 < q
+χ : DirichletCharacter ℂ q
+hχ2 : χ ^ 2 = 1
+C : ℝ
+hC0 : 0 ≤ C
+hC : C ≤ ↑C0lit
+hψ : ∀ (x : ℝ), 16 ≤ x → ‖psiChiSum χ x‖ ≤ C * (x ^ (7 / 8) * Real.log (↑q * x) ^ 2)
+hC' : C ≤ 103 / 100 * ↑C0lit
+h1 : SplitPrimeOrder 3 χ
+⊢ False
+controls/ExponentFinitePlant.lean:24:5: error: unsolved goals
+q : ℕ
+inst✝ : NeZero q
+hq : 1 < q
+χ : DirichletCharacter ℂ q
+hχ2 : χ ^ 2 = 1
+C : ℝ
+hC0 : 0 ≤ C
+hC : C ≤ ↑C0lit
+hψ : ∀ (x : ℝ), 16 ≤ x → ‖psiChiSum χ x‖ ≤ C * (x ^ (7 / 8) * Real.log (↑q * x) ^ 2)
+h1 : SplitPrimeOrder 3 χ
+⊢ False
+controls/ExponentFinitePlant.lean:29:5: error: unsolved goals
+q : ℕ
+inst✝ : NeZero q
+hq : 1 < q
+χ : DirichletCharacter ℂ q
+hχ2 : χ ^ 2 = 1
+C : ℝ
+hC0 : 0 ≤ C
+hC : C ≤ ↑C0lit
+hψ : ∀ (x : ℝ), 16 ≤ x → ‖psiChiSum χ x‖ ≤ C * (x ^ (7 / 8) * Real.log (↑q * x) ^ 2)
+h1 : SplitPrimeOrder 5 χ
+⊢ False
+controls/ExponentFinitePlant.lean:34:5: error: unsolved goals
+q : ℕ
+inst✝ : NeZero q
+hq : 1 < q
+χ : DirichletCharacter ℂ q
+hχ2 : χ ^ 2 = 1
+C : ℝ
+hC0 : 0 ≤ C
+hC : C ≤ ↑C0lit
+hψ : ∀ (x : ℝ), 16 ≤ x → ‖psiChiSum χ x‖ ≤ C * (x ^ (7 / 8) * Real.log (↑q * x) ^ 2)
+hRS : RS62Theta
+h1 : SplitPrimeOrder 3 χ
+⊢ False
+controls/ExponentFinitePlant.lean:39:5: error: unsolved goals
+q : ℕ
+inst✝ : NeZero q
+hq : 1 < q
+χ : DirichletCharacter ℂ q
+hχ2 : χ ^ 2 = 1
+C : ℝ
+hC0 : 0 ≤ C
+hC : C ≤ ↑C0lit
+hψ : ∀ (x : ℝ), 16 ≤ x → ‖psiChiSum χ x‖ ≤ C * (x ^ (7 / 8) * Real.log (↑q * x) ^ 2)
+hRS : RS62Theta
+h1 : SplitPrimeOrder 5 χ
+⊢ False
+controls/ExponentFinitePlant.lean:44:2: error: Type mismatch
+  re_sum_le χ hχ2 x hsplit
+has type
+  (psiChiSum χ x).re ≤ ψ x - 2 * θ x + Real.log ↑q
+but is expected to have type
+  (psiChiSum χ x).re ≤ ψ x - 2 * θ x
+controls/ExponentFinitePlant.lean:50:2: error: Type mismatch
+  low_A hE hw
+has type
+  (Real.log 2 - 1 / 1000) * w ^ 8 ≤ θ (w ^ 8) - 2 * √(w ^ 8) * Real.log (w ^ 8) - Real.log 4 - ↑E * Real.log (w ^ 8)
+but is expected to have type
+  Real.log 2 * w ^ 8 ≤ θ (w ^ 8) - 2 * √(w ^ 8) * Real.log (w ^ 8) - Real.log 4 - ↑E * Real.log (w ^ 8)

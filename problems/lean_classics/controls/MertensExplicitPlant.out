@@ -1,0 +1,88 @@
+controls/MertensExplicitPlant.lean:11:46: error: linarith failed to find a contradiction
+b : ℝ
+hH : ZeroFreeRight b
+hb₀ : 1 / 2 ≤ b
+hb₁ : b < 1
+δ : ℝ
+hδ0 : 0 < δ
+hδ : δ ≤ (1 - b) / 4
+σ t : ℝ
+ht : |t| ≤ 6
+hσ0 : b + 2 * δ ≤ σ
+hσ1 : σ ≤ 2
+this : ‖G (↑σ + ↑t * I)‖ ≤ 21 * Real.exp (6 * Real.log 900 / δ)
+a✝ : 20 * Real.exp (6 * Real.log 900 / δ) < ‖G (↑σ + ↑t * I)‖
+⊢ False
+failed
+controls/MertensExplicitPlant.lean:15:41: error: linarith failed to find a contradiction
+ν : ℝ → ℝ
+suppν : Function.support ν ⊆ Set.Icc (1 / 2) 2
+A : ℝ
+hA : ∀ (x : ℝ), |ν x| ≤ A
+w : ℂ
+hw0 : 0 ≤ w.re
+hw2 : w.re ≤ 2
+this : ‖mellin (fun x => ↑(ν x)) w‖ ≤ 3 * A
+a✝ : 2 * A < ‖mellin (fun x => ↑(ν x)) w‖
+⊢ False
+failed
+controls/MertensExplicitPlant.lean:20:54: error: linarith failed to find a contradiction
+ν : ℝ → ℝ
+diffν : ContDiff ℝ 1 ν
+suppν : Function.support ν ⊆ Set.Icc (1 / 2) 2
+A' : ℝ
+hA' : ∀ (x : ℝ), |deriv ν x| ≤ A'
+w : ℂ
+hw0 : 0 < w.re
+hw2 : w.re ≤ 2
+this : ‖mellin (fun x => ↑(ν x)) w‖ ≤ 6 * A' * ‖w‖⁻¹
+a✝ : 5 * A' * ‖w‖⁻¹ < ‖mellin (fun x => ↑(ν x)) w‖
+⊢ False
+failed
+controls/MertensExplicitPlant.lean:22:74: error: unsolved goals
+η : ℝ
+hη : 0 < η
+⊢ 2 / η = 3 / η
+controls/MertensExplicitPlant.lean:26:20: error: linarith failed to find a contradiction
+x : ℝ
+this : |nuB x| ≤ 7 / 4
+a✝ : 3 / 2 < |nuB x|
+⊢ False
+failed
+controls/MertensExplicitPlant.lean:29:26: error: linarith failed to find a contradiction
+x : ℝ
+this : |deriv nuB x| ≤ 13440
+a✝ : 13439 < |deriv nuB x|
+⊢ False
+failed
+controls/MertensExplicitPlant.lean:34:2: error: Type mismatch
+  mertens_explicit hH hb₀ hb₁ hε hε1 n hn
+has type
+  ‖∑ k ∈ Finset.Icc 1 n, ↑(μ k)‖ ≤ Cmertens b ε * ↑n ^ (b + ε)
+but is expected to have type
+  ‖∑ k ∈ Finset.Icc 1 n, ↑(μ k)‖ ≤ Cmertens b ε * ↑n ^ (b + ε / 2)
+controls/MertensExplicitPlant.lean:38:23: error: Tactic `assumption` failed
+
+b : ℝ
+hb₀ : 1 / 2 ≤ b
+hb₁ : b < 1
+ε : ℝ
+hε : 0 < ε
+hε1 : ε ≤ 1 - b
+n : ℕ
+hn : 1 ≤ n
+⊢ ZeroFreeRight b
+controls/MertensExplicitPlant.lean:43:33: error: Application type mismatch: The argument
+  hε1
+has type
+  ε ≤ 2 * (1 - b)
+but is expected to have type
+  ε ≤ 1 - b
+in the application
+  mertens_explicit hH hb₀ hb₁ hε hε1
+controls/MertensExplicitPlant.lean:47:2: error: Type mismatch
+  mertens_explicit_oai (fun {s} => H) hε hε1 n hn
+has type
+  ‖∑ k ∈ Finset.Icc 1 n, ↑(μ k)‖ ≤ Cmertens (7 / 8) ε * ↑n ^ (7 / 8 + ε)
+but is expected to have type
+  ‖∑ k ∈ Finset.Icc 1 n, ↑(μ k)‖ ≤ Cmertens (3 / 4) ε * ↑n ^ (3 / 4 + ε)

@@ -1,0 +1,42 @@
+controls/LittlewoodELI2Plant.lean:7:142: error: Tactic `assumption` failed
+
+hRH : RiemannHypothesis
+⊢ ELI2
+controls/LittlewoodELI2Plant.lean:9:102: error: Type mismatch
+  exists_psi_gt_rate_sq hE
+has type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, t + c * lll t ^ 2 * √t < Chebyshev.psi t
+but is expected to have type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, t + c * lll t ^ 3 * √t < Chebyshev.psi t
+controls/LittlewoodELI2Plant.lean:11:101: error: Type mismatch
+  (exists_psi_gt_rate_sq hE).2.right
+has type
+  ∃ᶠ (t : ℝ) in atTop, t + ⋯.1 * lll t ^ 2 * √t < Chebyshev.psi t
+but is expected to have type
+  ∃ᶠ (t : ℝ) in atTop, t + 1 / (2 * Real.pi) * lll t ^ 2 * √t < Chebyshev.psi t
+controls/LittlewoodELI2Plant.lean:13:102: error: Type mismatch
+  exists_psi_gt_rate_sq hE
+has type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, t + c * lll t ^ 2 * √t < Chebyshev.psi t
+but is expected to have type
+  ∃ c, 0 < c ∧ ∃ᶠ (t : ℝ) in atTop, Chebyshev.psi t < t - c * lll t ^ 2 * √t
+controls/LittlewoodELI2Plant.lean:15:276: error: Application type mismatch: The argument
+  hsm
+has type
+  6 * Real.exp (1 / 2) * a * (↑A + 4) ^ 2 < 1 / (10 * Real.pi)
+but is expected to have type
+  6 * Real.exp (1 / 2) * a * (↑A + 4) ^ 2 < 1 / (20 * Real.pi)
+in the application
+  small_κsq A hsm
+controls/LittlewoodELI2Plant.lean:17:257: error: Tactic `assumption` failed
+
+κ : ℝ → ℝ
+hκ0 : ∀ (x : ℝ), 0 ≤ κ x
+hθ : ∀ᶠ (t : ℝ) in atTop, Chebyshev.theta t - t ≤ κ t * √t
+⊢ Monotone κ
+controls/LittlewoodELI2Plant.lean:19:116: error: Type mismatch
+  (psi_omega_plus_of_not_RH h).2.right
+has type
+  ∀ (c : ℝ), ∃ᶠ (n : ℕ) in atTop, c * ↑n ^ ⋯.1 < Chebyshev.psi ↑n - ↑n
+but is expected to have type
+  ∀ (c : ℝ), ∃ᶠ (n : ℕ) in atTop, c * ↑n ^ (1 / 2) < Chebyshev.psi ↑n - ↑n

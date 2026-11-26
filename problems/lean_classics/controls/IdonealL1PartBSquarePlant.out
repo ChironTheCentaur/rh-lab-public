@@ -1,0 +1,44 @@
+controls/IdonealL1PartBSquarePlant.lean:15:52: error: Type mismatch
+  square_identity_chi hq hprim hΛs hs hR hL
+has type
+  ∃ Z,
+    ↑Z = {ρ | IsNontrivialZeroL χ ρ ∧ -R < ρ.im ∧ ρ.im < R} ∧
+      RectangleIntegral' (fun p => wt s p * logDeriv (completedLSym χ) p) (zc R) (wc R) =
+        ∑ ρ ∈ Z, ↑(zeroMultL χ ρ) * wt s ρ - logDeriv (completedLSym χ) s + logDeriv (completedLSym χ) (reflect s)
+but is expected to have type
+  ∃ Z,
+    ↑Z = {ρ | IsNontrivialZeroL χ ρ ∧ -R < ρ.im ∧ ρ.im < R} ∧
+      RectangleIntegral' (fun p => wt s p * logDeriv (completedLSym χ) p) (zc R) (wc R) =
+        ∑ ρ ∈ Z, ↑(zeroMultL χ ρ) * wt s ρ + logDeriv (completedLSym χ) s + logDeriv (completedLSym χ) (reflect s)
+controls/IdonealL1PartBSquarePlant.lean:20:52: error: Type mismatch
+  square_identity_chi hq hprim hΛs hs hR hL
+has type
+  ∃ Z,
+    ↑Z = {ρ | IsNontrivialZeroL χ ρ ∧ -R < ρ.im ∧ ρ.im < R} ∧
+      RectangleIntegral' (fun p => wt s p * logDeriv (completedLSym χ) p) (zc R) (wc R) =
+        ∑ ρ ∈ Z, ↑(zeroMultL χ ρ) * wt s ρ - logDeriv (completedLSym χ) s + logDeriv (completedLSym χ) (reflect s)
+but is expected to have type
+  ∃ Z,
+    ↑Z = {ρ | IsNontrivialZeroL χ ρ ∧ -R ≤ ρ.im ∧ ρ.im ≤ R} ∧
+      RectangleIntegral' (fun p => wt s p * logDeriv (completedLSym χ) p) (zc R) (wc R) =
+        ∑ ρ ∈ Z, ↑(zeroMultL χ ρ) * wt s ρ - logDeriv (completedLSym χ) s + logDeriv (completedLSym χ) (reflect s)
+controls/IdonealL1PartBSquarePlant.lean:25:48: error: Type mismatch
+  square_identity_chi hq hprim hΛs hs hR hL
+has type
+  ∃ Z,
+    ↑Z = {ρ | IsNontrivialZeroL χ ρ ∧ -R < ρ.im ∧ ρ.im < R} ∧
+      RectangleIntegral' (fun p => wt s p * logDeriv (completedLSym χ) p) (zc R) (wc R) =
+        ∑ ρ ∈ Z, ↑(zeroMultL χ ρ) * wt s ρ - logDeriv (completedLSym χ) s + logDeriv (completedLSym χ) (reflect s)
+but is expected to have type
+  ∃ Z,
+    ↑Z = {ρ | IsNontrivialZeroL χ ρ ∧ -R < ρ.im ∧ ρ.im < R} ∧
+      RectangleIntegral' (fun p => wt s p * logDeriv (completedLSym χ) p) (zc R) (wc R) =
+        ∑ ρ ∈ Z, ↑(zeroMultL χ ρ) * wt s ρ - logDeriv (completedLSym χ) s + logDeriv (completedLSym χ) (1 - s)
+controls/IdonealL1PartBSquarePlant.lean:31:91: error: Application type mismatch: The argument
+  hL1
+has type
+  ∀ (p : ℂ), p.im = R ∨ p.im = -R → 1 ≤ p.re → p.re ≤ 2 → DirichletCharacter.LFunction χ p ≠ 0
+but is expected to have type
+  ∀ (p : ℂ), p.im = R ∨ p.im = -R → 1 / 2 ≤ p.re → p.re ≤ 2 → DirichletCharacter.LFunction χ p ≠ 0
+in the application
+  square_identity_chi hq hprim hΛs hs hR hL1

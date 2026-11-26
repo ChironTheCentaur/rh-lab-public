@@ -1,0 +1,256 @@
+controls/UnifyPsiPlant.lean:9:2: error: Type mismatch
+  LeanClassics.UnifyPsi.zeroFreeRight_iff_psi_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ b
+controls/UnifyPsiPlant.lean:13:2: error: Type mismatch
+  LeanClassics.UnifyPsi.half_le_of_theta_bound h
+has type
+  1 / 2 ≤ b
+but is expected to have type
+  1 / 2 < b
+controls/UnifyPsiPlant.lean:18:2: error: Type mismatch
+  LeanClassics.UnifyPsi.zeroFreeRight_iff_primeCounting_bound b
+has type
+  ZeroFreeRight b ↔
+    ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 0..x, 1 / Real.log t) =O[atTop] fun x => x ^ (b + ε)
+controls/UnifyPsiPlant.lean:22:2: error: Type mismatch
+  LeanClassics.UnifyPsi.zeroFreeRight_iff_psi1_bound b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[atTop] fun x => x ^ (b + 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[atTop] fun x => x ^ (b + ε)
+controls/UnifyPsiPlant.lean:27:2: error: Type mismatch
+  LeanClassics.UnifyMertens.zeroFreeRight_iff_sum_log_prime_div b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun N =>
+            ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+              LeanClassics.MertensFirstRH.E) =O[atTop]
+          fun N => ↑N ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun N =>
+            ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+              LeanClassics.MertensFirstRH.E) =O[atTop]
+          fun N => ↑N ^ (b + ε)
+controls/UnifyPsiPlant.lean:32:2: error: Type mismatch
+  LeanClassics.UnifyMertens.zeroFreeRight_iff_sum_log_prime_div b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun N =>
+            ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+              LeanClassics.MertensFirstRH.E) =O[atTop]
+          fun N => ↑N ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun N =>
+            ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N +
+              Real.eulerMascheroniConstant) =O[atTop]
+          fun N => ↑N ^ (b - 1 + ε)
+controls/UnifyPsiPlant.lean:37:2: error: Type mismatch
+  LeanClassics.UnifyMertens.zeroFreeRight_iff_sum_inv_prime b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun x => LeanClassics.MertensSecondRH.P x - Real.log (Real.log x) - LeanClassics.MertensSecondRH.B) =O[atTop]
+          fun x => x ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun x => LeanClassics.MertensSecondRH.P x - Real.log x - LeanClassics.MertensSecondRH.B) =O[atTop] fun x =>
+          x ^ (b - 1 + ε)
+controls/UnifyPsiPlant.lean:42:2: error: Type mismatch
+  LeanClassics.UnifyMertens.zeroFreeRight_iff_log_prod b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun x =>
+            Real.log (LeanClassics.MertensThirdRH.Q x) - Real.log (Real.log x) - Real.eulerMascheroniConstant) =O[atTop]
+          fun x => x ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun x =>
+            Real.log (LeanClassics.MertensThirdRH.Q x) - Real.log (Real.log x) - Real.eulerMascheroniConstant) =O[atTop]
+          fun x => x ^ (b - 1)
+controls/UnifyPsiPlant.lean:46:2: error: Type mismatch
+  LeanClassics.UnifyMertens.zeroFreeRight_iff_prod b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun x => LeanClassics.MertensThirdRH.Q x / (Real.exp Real.eulerMascheroniConstant * Real.log x) - 1) =O[atTop]
+          fun x => x ^ (b - 1 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.MertensThirdRH.Q x / Real.log x - 1) =O[atTop] fun x => x ^ (b - 1 + ε)
+controls/UnifyPsiPlant.lean:50:2: error: Type mismatch
+  LeanClassics.UnifyMaster.riemannHypothesis_iff_psi_bound_of_master
+has type
+  RiemannHypothesis ↔ ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (1 / 2 + ε)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (1 / 4 + ε)
+controls/UnifyPsiPlant.lean:54:2: error: could not synthesize default value for parameter 'h₂' using tactics
+controls/UnifyPsiPlant.lean:54:2: error: Tactic `rfl` failed: The left-hand side
+  [ZeroFreeRight b, zeroAbscissa ≤ b,
+      ∀ (s : ℂ), b < s.re → LeanClassics.Lagarias.ξ s ≠ 0 → 0 < (logDeriv LeanClassics.Lagarias.ξ s).re,
+      ∀ (t : ℝ), StrictMonoOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Ioi b),
+      ∃ g, DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = (riemannZeta s)⁻¹,
+      ∀ (σ : ℝ), b < σ → 0 < σ → σ < 1 → LeanClassics.Salem.SalemCondition σ,
+      ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(ArithmeticFunction.moebius k)) =O[atTop] fun n => ↑n ^ (b + ε),
+      ∀ (ε : ℝ),
+        0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n)) =O[atTop] fun N => ↑N ^ (b + ε),
+      ∀ ε > 0, (fun n => ↑(LeanClassics.Redheffer.redheffer n).det) =O[atTop] fun n => ↑n ^ (b + ε),
+      ∃ g,
+        DifferentiableOn ℂ g {s | b < s.re} ∧
+          ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹,
+      ∀ (σ : ℝ),
+        b < σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n ^ σ) atTop (𝓝 L),
+      ∀ (σ : ℝ),
+        b < σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n ^ σ) atTop (𝓝 L),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε),
+      ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (b / 2 + ε),
+      ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (b / 2 - 1 + ε),
+      ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[atTop] fun x => x ^ (b / 2 - 1 / 2 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε),
+      ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (b + ε),
+      ∀ ε > 0, (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ (b + ε),
+      ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ (b + ε),
+      ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[atTop] fun x => x ^ (b + 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun N =>
+              ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+                LeanClassics.MertensFirstRH.E) =O[atTop]
+            fun N => ↑N ^ (b - 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun x => LeanClassics.MertensSecondRH.P x - Real.log (Real.log x) - LeanClassics.MertensSecondRH.B) =O[atTop]
+            fun x => x ^ (b - 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun x =>
+              Real.log (LeanClassics.MertensThirdRH.Q x) - Real.log (Real.log x) -
+                Real.eulerMascheroniConstant) =O[atTop]
+            fun x => x ^ (b - 1 + ε),
+      ∀ (ε : ℝ),
+        0 < ε →
+          (fun x =>
+              LeanClassics.MertensThirdRH.Q x / (Real.exp Real.eulerMascheroniConstant * Real.log x) - 1) =O[atTop]
+            fun x => x ^ (b - 1 + ε),
+      ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[atTop] fun N => ↑N ^ (2 * b - 2 + ε),
+      ∀ ε > 0, (fun N => LeanClassics.Farey.D N) =O[atTop] fun N => ↑N ^ (b + ε),
+      ∀ (ε : ℝ),
+        0 < ε → (fun N => LeanClassics.Amoroso.height (LeanClassics.Amoroso.F N)) =O[atTop] fun N => ↑N ^ (b + ε),
+      1 / 2 ≤ b ∧ LeanClassics.BagchiRecurrence.StronglyRecurrent b,
+      1 / 2 ≤ b ∧ LeanClassics.BagchiSupport.EulerDense b][21 - 1]?
+is not definitionally equal to the right-hand side
+  some (∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[atTop] fun x => x ^ (b + ε))
+
+b : ℝ
+⊢ [ZeroFreeRight b, zeroAbscissa ≤ b,
+        ∀ (s : ℂ), b < s.re → LeanClassics.Lagarias.ξ s ≠ 0 → 0 < (logDeriv LeanClassics.Lagarias.ξ s).re,
+        ∀ (t : ℝ), StrictMonoOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Ioi b),
+        ∃ g, DifferentiableOn ℂ g {s | b < s.re} ∧ ∀ (s : ℂ), 1 < s.re → g s = (riemannZeta s)⁻¹,
+        ∀ (σ : ℝ), b < σ → 0 < σ → σ < 1 → LeanClassics.Salem.SalemCondition σ,
+        ∀ ε > 0, (fun n => ∑ k ∈ Finset.Icc 1 n, ↑(ArithmeticFunction.moebius k)) =O[atTop] fun n => ↑n ^ (b + ε),
+        ∀ (ε : ℝ),
+          0 < ε → (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n)) =O[atTop] fun N => ↑N ^ (b + ε),
+        ∀ ε > 0, (fun n => ↑(LeanClassics.Redheffer.redheffer n).det) =O[atTop] fun n => ↑n ^ (b + ε),
+        ∃ g,
+          DifferentiableOn ℂ g {s | b < s.re} ∧
+            ∀ (s : ℂ), 1 < s.re → g s = deriv riemannZeta s / riemannZeta s + (s - 1)⁻¹,
+        ∀ (σ : ℝ),
+          b < σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n ^ σ) atTop (𝓝 L),
+        ∀ (σ : ℝ),
+          b < σ → ∃ L, Tendsto (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n ^ σ) atTop (𝓝 L),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε),
+        ∀ ε > 0, LeanClassics.Riesz.riesz =O[atTop] fun x => x ^ (b / 2 + ε),
+        ∀ ε > 0, LeanClassics.BaezDuarte.c =O[atTop] fun k => ↑k ^ (b / 2 - 1 + ε),
+        ∀ ε > 0, LeanClassics.HardyLittlewood.hl =O[atTop] fun x => x ^ (b / 2 - 1 / 2 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N => ∑ n ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.liouville n) / ↑n) =O[atTop] fun N => ↑N ^ (b - 1 + ε),
+        ∀ ε > 0, (fun x => Chebyshev.psi x - x) =O[atTop] fun x => x ^ (b + ε),
+        ∀ ε > 0, (fun x => Chebyshev.theta x - x) =O[atTop] fun x => x ^ (b + ε),
+        ∀ ε > 0, (fun x => ↑⌊x⌋₊.primeCounting - ∫ (t : ℝ) in 2..x, 1 / Real.log t) =O[atTop] fun x => x ^ (b + ε),
+        ∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[atTop] fun x => x ^ (b + 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun N =>
+                ∑ p ∈ Finset.Icc 1 N with Nat.Prime p, Real.log ↑p / ↑p - Real.log ↑N -
+                  LeanClassics.MertensFirstRH.E) =O[atTop]
+              fun N => ↑N ^ (b - 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun x =>
+                LeanClassics.MertensSecondRH.P x - Real.log (Real.log x) - LeanClassics.MertensSecondRH.B) =O[atTop]
+              fun x => x ^ (b - 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun x =>
+                Real.log (LeanClassics.MertensThirdRH.Q x) - Real.log (Real.log x) -
+                  Real.eulerMascheroniConstant) =O[atTop]
+              fun x => x ^ (b - 1 + ε),
+        ∀ (ε : ℝ),
+          0 < ε →
+            (fun x =>
+                LeanClassics.MertensThirdRH.Q x / (Real.exp Real.eulerMascheroniConstant * Real.log x) - 1) =O[atTop]
+              fun x => x ^ (b - 1 + ε),
+        ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[atTop] fun N => ↑N ^ (2 * b - 2 + ε),
+        ∀ ε > 0, (fun N => LeanClassics.Farey.D N) =O[atTop] fun N => ↑N ^ (b + ε),
+        ∀ (ε : ℝ),
+          0 < ε → (fun N => LeanClassics.Amoroso.height (LeanClassics.Amoroso.F N)) =O[atTop] fun N => ↑N ^ (b + ε),
+        1 / 2 ≤ b ∧ LeanClassics.BagchiRecurrence.StronglyRecurrent b,
+        1 / 2 ≤ b ∧ LeanClassics.BagchiSupport.EulerDense b][21 - 1]? =
+    some (∀ (ε : ℝ), 0 < ε → (fun x => LeanClassics.PsiOne.psi1 x - x ^ 2 / 2) =O[atTop] fun x => x ^ (b + ε))
+controls/UnifyPsiPlant.lean:58:2: error: Type mismatch
+  LeanClassics.UnifyFarey.zeroFreeRight_iff_franel_bound b
+has type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[atTop] fun N => ↑N ^ (2 * b - 2 + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[atTop] fun N => ↑N ^ (b - 2 + ε)
+controls/UnifyPsiPlant.lean:62:2: error: Type mismatch
+  LeanClassics.UnifyFarey.zeroFreeRight_iff_landau_bound b
+has type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun N => LeanClassics.Farey.D N) =O[atTop] fun N => ↑N ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ ε > 0, (fun N => LeanClassics.Farey.D N) =O[atTop] fun N => ↑N ^ (b / 2 + ε)
+controls/UnifyPsiPlant.lean:66:2: error: Type mismatch
+  LeanClassics.UnifyFarey.zeroFreeRight_iff_amoroso b
+has type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Amoroso.height (LeanClassics.Amoroso.F N)) =O[atTop] fun N => ↑N ^ (b + ε)
+but is expected to have type
+  ZeroFreeRight b ↔
+    ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Amoroso.height (LeanClassics.Amoroso.F N)) =O[atTop] fun N => ↑N ^ b
+controls/UnifyPsiPlant.lean:70:2: error: Type mismatch
+  LeanClassics.UnifyMaster.riemannHypothesis_iff_franel_bound_of_master
+has type
+  RiemannHypothesis ↔ ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[atTop] fun N => ↑N ^ (-1 + ε)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (ε : ℝ), 0 < ε → (fun N => LeanClassics.Farey.D2 N) =O[atTop] fun N => ↑N ^ (-1 / 2 + ε)

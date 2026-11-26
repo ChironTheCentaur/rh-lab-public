@@ -1,0 +1,30 @@
+controls/HubPlant.lean:8:2: error: Type mismatch
+  riemannHypothesis_iff_zeroFreeRight_half
+has type
+  RiemannHypothesis ↔ ZeroFreeRight (1 / 2)
+but is expected to have type
+  RiemannHypothesis ↔ ZeroFreeRight 1
+controls/HubPlant.lean:11:2: error: Type mismatch
+  zeroFreeRight_half_iff_robin_failure_set
+has type
+  ZeroFreeRight (1 / 2) ↔ ∀ (n : ℕ), 3 ≤ n → (¬RobinIneq n ↔ n ∈ exceptions)
+but is expected to have type
+  ZeroFreeRight (1 / 2) ↔ ∀ (n : ℕ), 1 ≤ n → (¬RobinIneq n ↔ n ∈ exceptions)
+controls/HubPlant.lean:14:2: error: Type mismatch
+  zeroFreeRight_half_iff_lagariasStatement
+has type
+  ZeroFreeRight (1 / 2) ↔ LagariasStatement
+but is expected to have type
+  ZeroFreeRight (1 / 2) ↔ ∀ (n : ℕ), LagariasIneq n
+controls/HubPlant.lean:17:2: error: Type mismatch
+  zeroFreeRight_half_iff_eventually_nicolasIneq
+has type
+  ZeroFreeRight (1 / 2) ↔ ∀ᶠ (k : ℕ) in atTop, NicolasIneq k
+but is expected to have type
+  ZeroFreeRight (1 / 2) ↔ ∀ᶠ (n : ℕ) in atTop, RobinIneq n
+controls/HubPlant.lean:20:2: error: Type mismatch
+  zeroFreeRight_half_iff_robinStatement
+has type
+  ZeroFreeRight (1 / 2) ↔ RobinStatement
+but is expected to have type
+  ZeroFreeRight (1 / 2) ↔ ∀ (n : ℕ), 5039 < n → RobinIneq n

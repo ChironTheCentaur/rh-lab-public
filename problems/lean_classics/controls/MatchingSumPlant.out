@@ -1,0 +1,25 @@
+controls/MatchingSumPlant.lean:8:176: error: Type mismatch
+  matchingSum_rec S hv x
+has type
+  matchingSum ?m.42 S x =
+    x * matchingSum ?m.42 (S.erase v) x - ∑ u ∈ nbr ?m.42 v (S.erase v), matchingSum ?m.42 ((S.erase v).erase u) x
+but is expected to have type
+  matchingSum G S x = x * matchingSum G (S.erase v) x + ∑ u ∈ nbr G v (S.erase v), matchingSum G ((S.erase v).erase u) x
+controls/MatchingSumPlant.lean:10:87: error: Type mismatch
+  mu_eq_matchingSum S x
+has type
+  mu ?m.25 S x = matchingSum ?m.25 S x
+but is expected to have type
+  mu G S x = ∑ M ∈ matchings G S, x ^ (unc S M).card
+controls/MatchingSumPlant.lean:12:43: error: Type mismatch
+  matchingSum_empty x
+has type
+  matchingSum ?m.14 ∅ x = 1
+but is expected to have type
+  matchingSum G ∅ x = 0
+controls/MatchingSumPlant.lean:14:73: error: Type mismatch
+  heilmannLieb_matchingSum S h
+has type
+  x.im = 0
+but is expected to have type
+  x.re = 0

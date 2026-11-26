@@ -1,0 +1,25 @@
+### labkit 2026-10-23T19:21:48Z step=statement_plant item=None
+### cmd: bash controls/statement_plant.sh
+sha256 788ba196a7d82b6bd0ad9c3c935a7d59ad7acaeca0ecf7786eb50d63300f22de  LaguerrePolya/Class.lean
+sha256 876ad4a9d3831948b6d762eccecd71e5e79c413f0166d8483e61022b5c4bccb5  LaguerrePolya/Controls.lean
+sha256 9257a955afe1b471a2899537d4731042d4db2e1d7c419d35c6fe2b93fe03e76f  LaguerrePolya/Flow.lean
+sha256 cc5090af795e151d8155a0aac1a5cdeb4754851102ae6201d07a572c8de48d1b  LaguerrePolya/Poly.lean
+sha256 db97eafbba86b9b8c7a9a6b0540753bc176f304e53379cb76828671f2ab636fa  LaguerrePolya/Product.lean
+sha256 675db86f1f7b702505b485751b48f61080579169de36042ba3a214711861182f  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['atConstant', 'downSet', 'hZeroZero', 'monoReversed', 'negativeA', 'noHypothesis', 'noNonzero', 'orderTwo', 'plusSign', 'wrongGrowth', 'wrongLimit', 'wrongStep']; red=['atConstant', 'downSet', 'hZeroZero', 'monoReversed', 'negativeA', 'noHypothesis', 'noNonzero', 'orderTwo', 'plusSign', 'wrongGrowth', 'wrongLimit', 'wrongStep']; error lines=[15, 19, 24, 29, 33, 41, 46, 51, 56, 61, 65, 69]; stray=[]
+controls/StatementPlant.lean:15:33: error: Application type mismatch: The argument
+controls/StatementPlant.lean:19:45: error: Tactic `assumption` failed
+controls/StatementPlant.lean:24:37: error: Application type mismatch: The argument
+controls/StatementPlant.lean:29:2: error: Type mismatch
+controls/StatementPlant.lean:33:20: error: Tactic `assumption` failed
+controls/StatementPlant.lean:41:39: error: Application type mismatch: The argument
+controls/StatementPlant.lean:46:28: error: Application type mismatch: The argument
+controls/StatementPlant.lean:51:2: error: Type mismatch
+controls/StatementPlant.lean:56:2: error: Type mismatch
+controls/StatementPlant.lean:61:2: error: Type mismatch
+controls/StatementPlant.lean:65:39: error: Application type mismatch: The argument
+controls/StatementPlant.lean:69:2: error: Type mismatch
+STATEMENT PLANT: RED AS PLANTED (12 of 12)
+sha256 4ebf4b527bee1df22bbce3fbf9af25066e790708d2bae4f2dab36adc7e91a467  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

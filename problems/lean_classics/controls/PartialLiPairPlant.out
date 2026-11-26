@@ -1,0 +1,25 @@
+controls/PartialLiPairPlant.lean:7:97: error: linarith failed to find a contradiction
+x : ℝ
+h0 : 0 ≤ x
+a✝ : Real.pi < x
+⊢ False
+failed
+controls/PartialLiPairPlant.lean:9:130: error: linarith failed to find a contradiction
+w : ℂ
+hw : w ≠ 0
+n : ℕ
+a✝ : (1 - w ^ n).re + (1 - ((starRingEnd ℂ) w)⁻¹ ^ n).re < 2 * (1 - Real.cos (↑n * w.arg))
+⊢ False
+failed
+controls/PartialLiPairPlant.lean:11:141: error: unsolved goals
+ρ : ℂ
+hre : 0 ≤ ρ.re
+him : ρ.im ≠ 0
+⊢ (ρ.im ^ 2)⁻¹ ≤ (normSq ρ)⁻¹
+controls/PartialLiPairPlant.lean:13:101: error: Type mismatch
+  arg_w_le hre0 hre1 him
+has type
+  (1 - 1 / ρ).arg ≤ ρ.im / (ρ.im ^ 2 - 1 / 4)
+but is expected to have type
+  (1 - 1 / ρ).arg ≤ 1 / ρ.im
+controls/PartialLiPairPlant.lean:15:122: error: failed to prove positivity/nonnegativity/nonzeroness

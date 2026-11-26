@@ -1,0 +1,60 @@
+controls/ZetaSecondMomentPlant.lean:10:2: error: Type mismatch
+  integral_norm_sq_zeta_half_sub_le
+has type
+  ∃ C,
+    ∀ (X : ℝ),
+      3 ≤ X → |(∫ (t : ℝ) in 1..X, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) - X * Real.log X| ≤ C * X * √(Real.log X)
+but is expected to have type
+  ∃ C,
+    ∀ (X : ℝ),
+      3 ≤ X → |(∫ (t : ℝ) in 1..X, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) - 2 * X * Real.log X| ≤ C * X * √(Real.log X)
+controls/ZetaSecondMomentPlant.lean:14:2: error: Type mismatch
+  integral_norm_sq_zeta_half_sub_le
+has type
+  ∃ C,
+    ∀ (X : ℝ),
+      3 ≤ X → |(∫ (t : ℝ) in 1..X, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) - X * Real.log X| ≤ C * X * √(Real.log X)
+but is expected to have type
+  ∃ C, ∀ (X : ℝ), 3 ≤ X → |(∫ (t : ℝ) in 1..X, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) - X * Real.log X| ≤ C * X
+controls/ZetaSecondMomentPlant.lean:18:2: error: Type mismatch
+  integral_norm_sq_zeta_half_isEquivalent
+has type
+  (fun T => ∫ (t : ℝ) in 0..T, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) ~[atTop] fun T => T * Real.log T
+but is expected to have type
+  (fun T => ∫ (t : ℝ) in 0..T, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) ~[atTop] fun T => T * Real.log T / (2 * π)
+controls/ZetaSecondMomentPlant.lean:22:2: error: Type mismatch
+  integral_norm_sq_zeta_half_isEquivalent
+has type
+  (fun T => ∫ (t : ℝ) in 0..T, ‖riemannZeta (1 / 2 + ↑t * I)‖ ^ 2) ~[atTop] fun T => T * Real.log T
+but is expected to have type
+  (fun T => ∫ (t : ℝ) in 0..T, ‖riemannZeta (1 / 4 + ↑t * I)‖ ^ 2) ~[atTop] fun T => T * Real.log T
+controls/ZetaSecondMomentPlant.lean:29:2: error: Type mismatch
+  abs_integral_norm_sq_sum_sub_le x hinj hδ hsep
+has type
+  |(∫ (t : ℝ) in ?m.154..?m.155, ‖∑ r, x r * cexp (↑(freq r) * ↑t * I)‖ ^ 2) - (?m.155 - ?m.154) * ∑ r, ‖x r‖ ^ 2| ≤
+    26 * ∑ r, ‖x r‖ ^ 2 / δ r
+but is expected to have type
+  |(∫ (t : ℝ) in a..b, ‖∑ r, x r * cexp (↑(freq r) * ↑t * I)‖ ^ 2) - (b - a) * ∑ r, ‖x r‖ ^ 2| ≤
+    13 * ∑ r, ‖x r‖ ^ 2 / δ r
+controls/ZetaSecondMomentPlant.lean:34:2: error: Type mismatch
+  abs_integral_norm_sq_dirichlet_sub_le hσ N a b
+has type
+  |(∫ (t : ℝ) in a..b, ‖∑ n ∈ Finset.range N, 1 / (↑n + 1) ^ (↑σ + ↑t * I)‖ ^ 2) -
+        (b - a) * ∑ n ∈ Finset.range N, (↑n + 1) ^ (-(2 * σ))| ≤
+    52 * ↑N
+but is expected to have type
+  |(∫ (t : ℝ) in a..b, ‖∑ n ∈ Finset.range N, 1 / (↑n + 1) ^ (↑σ + ↑t * I)‖ ^ 2) -
+        (b - a) * ∑ n ∈ Finset.range N, (↑n + 1) ^ (-(2 * σ))| ≤
+    26 * ↑N
+controls/ZetaSecondMomentPlant.lean:37:2: error: Type mismatch
+  integral_norm_sq_E_le hX
+has type
+  ∫ (t : ℝ) in 1..X, ‖E X t‖ ^ 2 ≤ 3 * (3 + π) * X
+but is expected to have type
+  ∫ (t : ℝ) in 1..X, ‖E X t‖ ^ 2 ≤ 9 * X
+controls/ZetaSecondMomentPlant.lean:41:2: error: Type mismatch
+  (norm_add_sq_bounds a e hη).right
+has type
+  ‖a + e‖ ^ 2 ≤ (1 + η) * ‖a‖ ^ 2 + (1 + 1 / η) * ‖e‖ ^ 2
+but is expected to have type
+  ‖a + e‖ ^ 2 ≤ (1 + η) * ‖a‖ ^ 2 + 1 / η * ‖e‖ ^ 2

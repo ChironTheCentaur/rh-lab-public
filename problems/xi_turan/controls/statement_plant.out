@@ -1,0 +1,34 @@
+sha256 c1f7c14688e8695cb01984f64cb822b7494d967c757cc5b9e6163855b2971b2c  XiTuran/Cells.lean
+sha256 22786d5559b6b5a48f32383564cba45a05f287c007c0b20f5f1013ebc3b80a2d  XiTuran/CertA.lean
+sha256 510960ff7c7c1b247c307dc78ae5691b30fd5525f5acded6b5444a3169c51d43  XiTuran/CertB1.lean
+sha256 85bf157a4dac68366585e8285cb4ae1330cd32df4403b7fee825a66a533f3763  XiTuran/CertB2.lean
+sha256 731fcaef1cda08a4d83a7175735f8fe13e0883ca39587456e1d40b7b8d06174e  XiTuran/CertB3.lean
+sha256 31f478045c0a880aca359ebc5e3d6b6a4358799e539feb017a89a6e4322f9854  XiTuran/CertB4.lean
+sha256 c352f831eda63e80a2e3a4821f5602e8d502deddc2298ca56d7d28428cea473b  XiTuran/CertB5.lean
+sha256 757d88d91da9f1a35ae737664b5918a964fe557c96585603be961f2ba0cf8377  XiTuran/CertB6.lean
+sha256 7ef9a812f96869b259ced7ebc8cb0153a049567abf57efff1d8c735d24e12ab7  XiTuran/CertB7.lean
+sha256 7e7b06379acf3b67ced379e69088675152111cfaeb259778031018bcc06ff69e  XiTuran/CertB8.lean
+sha256 8c84f7c387c72e57d96c0af412436d652f6f7ccbb073ea2b9c83352e5453a3c5  XiTuran/CertGlue.lean
+sha256 e22f492f2829e2acc5e3ec5e48431c88aaf133be55a0b9b8940cd7ff0c69eacb  XiTuran/Chebyshev.lean
+sha256 abc9a86e8d6e87932e9ddb4a7f4980ee913e46003e9730ea8f5d0d54db0182af  XiTuran/Family.lean
+sha256 e26f881188e6df2a38ad5693477de2d4afc483d57c62520d5bd74e1e3e89a927  XiTuran/Glue.lean
+sha256 75c03d7191415b335a1d3dccce58afa6acc046475a003b62546fa264db0178b4  XiTuran/Interval.lean
+sha256 773c7541f2f45f296d849eafecc59c42ad19872fa481f0a3895da437a6651ba2  XiTuran/Main.lean
+sha256 0d59a431b35a80e920abe982ac7b301de9f04728abb5580e6bd71b6507842213  XiTuran/Reduction.lean
+sha256 62a820839c601c19b694708ac0da0d6d707abbcb0e5db7e27725e6d0f3e54a91  XiTuran/Tail.lean
+sha256 99f2142e6f5ed96824c1f37f3de7316772cbb9d7a19b52c7fdeee45c54c715fc  controls/StatementPlant.lean
+lean rc=1 (want non-zero); planted=['N3Pos', 'cellFalse0', 'cellFalseD', 'constantsSwapped', 'dN3Wide', 'degreeThree', 'psiAntitone', 'tailFromTenth', 'turanReversed', 'turanShift']; red=['N3Pos', 'cellFalse0', 'cellFalseD', 'constantsSwapped', 'dN3Wide', 'degreeThree', 'psiAntitone', 'tailFromTenth', 'turanReversed', 'turanShift']; error lines=[17, 22, 25, 29, 32, 35, 38, 43, 46, 51]; stray=[]
+controls/StatementPlant.lean:17:2: error: Type mismatch
+controls/StatementPlant.lean:22:55: error: Type mismatch
+controls/StatementPlant.lean:25:49: error: Type mismatch
+controls/StatementPlant.lean:29:2: error: Type mismatch
+controls/StatementPlant.lean:32:75: error: Application type mismatch: The argument
+controls/StatementPlant.lean:35:61: error: Tactic `decide` failed to reduce
+controls/StatementPlant.lean:38:69: error: Tactic `decide` failed to reduce
+controls/StatementPlant.lean:43:2: error: Type mismatch
+controls/StatementPlant.lean:46:75: error: Type mismatch
+controls/StatementPlant.lean:51:2: error: Type mismatch
+STATEMENT PLANT: RED AS PLANTED (10 of 10)
+sha256 1a04e179f5d34b79fc2918c1b3c3e9e98f91b91bd0893393fb5a4e63bc363444  controls/StatementPlantTrue.lean
+self-plant: lean rc=0 errors=0 (want 0 and 0)
+SELF-PLANT: GREEN AS REQUIRED

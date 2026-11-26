@@ -1,0 +1,73 @@
+controls/MontgomeryPrimePlant.lean:12:18: error: Tactic `assumption` failed
+
+⊢ RiemannHypothesis
+controls/MontgomeryPrimePlant.lean:19:2: error: Type mismatch
+  prime_sq_sum_rh hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ {φ : ℝ → ℂ} {a L : ℝ},
+        ContDiff ℝ 2 φ →
+          0 ≤ a →
+            (∀ (v : ℝ), φ v ≠ 0 → |v| ≤ a) →
+              a < L →
+                ‖∑' (n : ℕ), ↑(Λ n * Real.log ↑n / ↑n) * φ (Real.log ↑n - L) -
+                      ((↑L * ∫ (v : ℝ), φ v) + ∫ (v : ℝ), ↑v * φ v)‖ ≤
+                  Ng (WL φ L) * (K + 2 * Real.exp a * Real.exp (-(L / 2)))
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ {φ : ℝ → ℂ} {a L : ℝ},
+        ContDiff ℝ 2 φ →
+          0 ≤ a →
+            (∀ (v : ℝ), φ v ≠ 0 → |v| ≤ a) →
+              a < L →
+                ‖∑' (n : ℕ), ↑(Λ n * Real.log ↑n / ↑n) * φ (Real.log ↑n - L) -
+                      ((↑L * ∫ (v : ℝ), φ v) + ∫ (v : ℝ), ↑v * φ v)‖ ≤
+                  Ng (WL φ L) * (K + Real.exp a * Real.exp (-(L / 2)))
+controls/MontgomeryPrimePlant.lean:26:2: error: Type mismatch
+  prime_sq_sum_rh hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ {φ : ℝ → ℂ} {a L : ℝ},
+        ContDiff ℝ 2 φ →
+          0 ≤ a →
+            (∀ (v : ℝ), φ v ≠ 0 → |v| ≤ a) →
+              a < L →
+                ‖∑' (n : ℕ), ↑(Λ n * Real.log ↑n / ↑n) * φ (Real.log ↑n - L) -
+                      ((↑L * ∫ (v : ℝ), φ v) + ∫ (v : ℝ), ↑v * φ v)‖ ≤
+                  Ng (WL φ L) * (K + 2 * Real.exp a * Real.exp (-(L / 2)))
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ {φ : ℝ → ℂ} {a L : ℝ},
+        ContDiff ℝ 2 φ →
+          0 ≤ a →
+            (∀ (v : ℝ), φ v ≠ 0 → |v| ≤ a) →
+              a < L →
+                ‖∑' (n : ℕ), ↑(Λ n * Real.log ↑n / ↑n) * φ (Real.log ↑n - L) -
+                      ((2 * ↑L * ∫ (v : ℝ), φ v) + ∫ (v : ℝ), ↑v * φ v)‖ ≤
+                  Ng (WL φ L) * (K + 2 * Real.exp a * Real.exp (-(L / 2)))
+controls/MontgomeryPrimePlant.lean:32:2: error: Type mismatch
+  abs_integral_norm_sq_sum_sub_le x hinj hδ hsep
+has type
+  |(∫ (t : ℝ) in ?m.154..?m.155, ‖∑ r, x r * cexp (↑(freq r) * ↑t * I)‖ ^ 2) - (?m.155 - ?m.154) * ∑ r, ‖x r‖ ^ 2| ≤
+    26 * ∑ r, ‖x r‖ ^ 2 / δ r
+but is expected to have type
+  |(∫ (t : ℝ) in a..b, ‖∑ r, x r * cexp (↑(freq r) * ↑t * I)‖ ^ 2) - (b - a) * ∑ r, ‖x r‖ ^ 2| ≤
+    13 * ∑ r, ‖x r‖ ^ 2 / δ r
+controls/MontgomeryPrimePlant.lean:39:2: error: Type mismatch
+  integral_norm_sq_Pm hsupp hM ha hL T₀ T₁
+has type
+  |(∫ (t : ℝ) in T₀..T₁, ‖Pm g L t‖ ^ 2) - (T₁ - T₀) * ∑' (n : ℕ), Λ n ^ 2 / ↑n * ‖g (Real.log ↑n - L)‖ ^ 2| ≤
+    52 * M ^ 2 * (L + a) ^ 2 * Real.exp (L + a)
+but is expected to have type
+  |(∫ (t : ℝ) in T₀..T₁, ‖Pm g L t‖ ^ 2) - (T₁ - T₀) * ∑' (n : ℕ), Λ n ^ 2 / ↑n * ‖g (Real.log ↑n - L)‖ ^ 2| ≤
+    26 * M ^ 2 * (L + a) ^ 2 * Real.exp (L + a)
+controls/MontgomeryPrimePlant.lean:43:2: error: Type mismatch
+  Ng_WL_le hφ hsupp hL
+has type
+  Ng (WL φ L) ≤ Real.exp (-(L / 2)) * (Ng (Aw φ) + L * Ng (Bw φ))
+but is expected to have type
+  Ng (WL φ L) ≤ Real.exp (-L) * (Ng (Aw φ) + L * Ng (Bw φ))

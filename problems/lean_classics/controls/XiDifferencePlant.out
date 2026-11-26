@@ -1,0 +1,52 @@
+controls/XiDifferencePlant.lean:7:100: error: Type mismatch
+  riemannHypothesis_iff_norm_xi_sub_lt
+has type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (s : ℂ), 1 / 2 ≤ s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+controls/XiDifferencePlant.lean:9:100: error: Type mismatch
+  riemannHypothesis_iff_norm_xi_sub_lt
+has type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 ≤ h → ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+controls/XiDifferencePlant.lean:11:100: error: Type mismatch
+  riemannHypothesis_iff_norm_xi_sub_lt
+has type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s + ↑h)‖ < ‖ξ (s - ↑h)‖
+controls/XiDifferencePlant.lean:13:109: error: Type mismatch
+  riemannHypothesis_iff_differenced_zeros
+has type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (c : ℂ), ‖c‖ = 1 → ∀ (s : ℂ), ξ (s + ↑h) = c * ξ (s - ↑h) → s.re = 1 / 2
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (c : ℂ) (s : ℂ), ξ (s + ↑h) = c * ξ (s - ↑h) → s.re = 1 / 2
+controls/XiDifferencePlant.lean:15:95: error: Type mismatch
+  riemannHypothesis_iff_hermiteBiehler
+has type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (z : ℂ), 0 < z.im → ‖(starRingEnd ℂ) (E h ((starRingEnd ℂ) z))‖ < ‖E h z‖
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (h : ℝ), 0 < h → ∀ (z : ℂ), 0 < z.im → ‖E h ((starRingEnd ℂ) z)‖ < ‖E h z‖
+controls/XiDifferencePlant.lean:17:125: error: Application type mismatch: The argument
+  H
+has type
+  ∃ h, 0 < h ∧ ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+but is expected to have type
+  ∀ (ε : ℝ), 0 < ε → ∃ h, 0 < h ∧ h < ε ∧ ∀ (s : ℂ), 1 / 2 < s.re → ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+in the application
+  rh_of_norm_xi_sub_lt H
+controls/XiDifferencePlant.lean:19:75: error: Type mismatch
+  norm_xi_sub_eq_norm_xi_add_of_re_eq_half hs h
+has type
+  ‖ξ (s - ↑h)‖ = ‖ξ (s + ↑h)‖
+but is expected to have type
+  ‖ξ (s - ↑h)‖ < ‖ξ (s + ↑h)‖
+controls/XiDifferencePlant.lean:21:145: error: Application type mismatch: The argument
+  hs
+has type
+  ξ (s + ↑h) + ξ (s - ↑h) = 0
+but is expected to have type
+  ξ (s + ↑h) - ξ (s - ↑h) = 0
+in the application
+  re_eq_half_of_B_eq_zero hRH hh hs

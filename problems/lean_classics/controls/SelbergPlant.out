@@ -1,0 +1,125 @@
+controls/SelbergPlant.lean:9:44: error: Type mismatch
+  selberg_mean_square hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            1 ≤ δ * X →
+              ∫ (x : ℝ) in X..2 * X, (Chebyshev.psi (x + δ * x) - Chebyshev.psi x - δ * x) ^ 2 ≤
+                K * δ * X ^ 2 * Real.log (2 / δ) ^ 2
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            1 ≤ δ * X →
+              ∫ (x : ℝ) in X..2 * X, (Chebyshev.psi (x + δ * x) - Chebyshev.psi x - δ * x) ^ 2 ≤
+                K * δ * X ^ 2 * Real.log (2 / δ)
+controls/SelbergPlant.lean:13:52: error: Type mismatch
+  selberg_mean_square hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            1 ≤ δ * X →
+              ∫ (x : ℝ) in X..2 * X, (Chebyshev.psi (x + δ * x) - Chebyshev.psi x - δ * x) ^ 2 ≤
+                K * δ * X ^ 2 * Real.log (2 / δ) ^ 2
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            1 ≤ δ * X →
+              ∫ (x : ℝ) in X..2 * X, (Chebyshev.psi (x + δ * x) - Chebyshev.psi x - δ * x) ^ 2 ≤
+                K * δ ^ 2 * X ^ 2 * Real.log (2 / δ) ^ 2
+controls/SelbergPlant.lean:17:48: error: Type mismatch
+  selberg_mean_square
+has type
+  RiemannHypothesis →
+    ∃ K,
+      0 ≤ K ∧
+        ∀ (X δ : ℝ),
+          0 < δ →
+            δ ≤ 1 →
+              1 ≤ δ * X →
+                ∫ (x : ℝ) in X..2 * X, (Chebyshev.psi (x + δ * x) - Chebyshev.psi x - δ * x) ^ 2 ≤
+                  K * δ * X ^ 2 * Real.log (2 / δ) ^ 2
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X δ : ℝ),
+        0 < δ →
+          δ ≤ 1 →
+            1 ≤ δ * X →
+              ∫ (x : ℝ) in X..2 * X, (Chebyshev.psi (x + δ * x) - Chebyshev.psi x - δ * x) ^ 2 ≤
+                K * δ * X ^ 2 * Real.log (2 / δ) ^ 2
+controls/SelbergPlant.lean:22:59: error: Type mismatch
+  volume_no_prime_le hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X H : ℝ),
+        1 ≤ X →
+          16 * Real.log (4 * X) ^ 2 ≤ H →
+            H ≤ √X →
+              volume {x | x ∈ Ioc X (2 * X) ∧ ∀ (p : ℕ), Nat.Prime p → ¬(x < ↑p ∧ ↑p ≤ x + H)} ≤
+                ENNReal.ofReal (K * X * Real.log (4 * X) ^ 2 / H)
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X H : ℝ),
+        1 ≤ X →
+          16 * Real.log (4 * X) ^ 2 ≤ H →
+            H ≤ √X →
+              volume {x | x ∈ Ioc X (2 * X) ∧ ∀ (p : ℕ), Nat.Prime p → ¬(x < ↑p ∧ ↑p ≤ x + H)} ≤
+                ENNReal.ofReal (K * X * Real.log (4 * X) / H)
+controls/SelbergPlant.lean:27:63: error: Type mismatch
+  volume_no_prime_le hRH
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X H : ℝ),
+        1 ≤ X →
+          16 * Real.log (4 * X) ^ 2 ≤ H →
+            H ≤ √X →
+              volume {x | x ∈ Ioc X (2 * X) ∧ ∀ (p : ℕ), Nat.Prime p → ¬(x < ↑p ∧ ↑p ≤ x + H)} ≤
+                ENNReal.ofReal (K * X * Real.log (4 * X) ^ 2 / H)
+but is expected to have type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X H : ℝ),
+        1 ≤ X →
+          16 * Real.log (4 * X) ≤ H →
+            H ≤ √X →
+              volume {x | x ∈ Ioc X (2 * X) ∧ ∀ (p : ℕ), Nat.Prime p → ¬(x < ↑p ∧ ↑p ≤ x + H)} ≤
+                ENNReal.ofReal (K * X * Real.log (4 * X) ^ 2 / H)
+controls/SelbergPlant.lean:30:64: error: Type mismatch
+  psi_sub_le hx hxy
+has type
+  Chebyshev.psi y - Chebyshev.psi x ≤ (y - x + 1) * Real.log y
+but is expected to have type
+  Chebyshev.psi y - Chebyshev.psi x ≤ (y - x) * Real.log y
+controls/SelbergPlant.lean:33:53: error: Type mismatch
+  rpow_inv_sub_le hx hxy hyx hn
+has type
+  y ^ (1 / ↑n) - x ^ (1 / ↑n) ≤ 1
+but is expected to have type
+  y ^ (1 / ↑n) - x ^ (1 / ↑n) ≤ 1 / 4
+controls/SelbergPlant.lean:37:2: error: Type mismatch
+  integral_mul_comp_log_le hF hF0 hX
+has type
+  ∫ (x : ℝ) in X..2 * X, x * F (Real.log x) ≤ 4 * X ^ 2 * ∫ (u : ℝ) in Real.log X..Real.log X + 3 / 2, F u
+but is expected to have type
+  ∫ (x : ℝ) in X..2 * X, x * F (Real.log x) ≤ 2 * X ^ 2 * ∫ (u : ℝ) in Real.log X..Real.log X + 3 / 2, F u
+controls/SelbergPlant.lean:40:62: error: Type mismatch
+  (main_bounds hη hpq hpq').left
+has type
+  Real.exp q - Real.exp (p + η) ≤ ∫ (v : ℝ), Real.exp v * Bw p q η v
+but is expected to have type
+  Real.exp q - Real.exp p ≤ ∫ (v : ℝ), Real.exp v * Bw p q η v

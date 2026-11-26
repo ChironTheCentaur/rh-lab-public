@@ -1,0 +1,37 @@
+controls/BagchiReductionPlant.lean:7:398: error: unsolved goals
+f : ℂ → ℂ
+hsupp :
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ c,
+        0 < c ∧
+          ∀ᶠ (N : ℕ) in atTop,
+            ENNReal.ofReal c ≤ (haarTorus (primesLe N)) {x | ∀ (s : ↑{1 / 2}), ‖(DT N {1 / 2} x) s - f ↑s‖ ≤ ε}
+⊢ False
+controls/BagchiReductionPlant.lean:9:87: error: unsolved goals
+h : ZetaSupport 0
+⊢ False
+controls/BagchiReductionPlant.lean:11:330: error: Type mismatch
+  lower_density_D F N hδ hc hsupp
+has type
+  ∀ᶠ (T : ℝ) in atTop,
+    ENNReal.ofReal (c / 4 * T) ≤
+      volume {τ | τ ∈ Icc 0 T ∧ ∀ (s : ↑K), ‖LeanClassics.BohrMean.D N (↑s + ↑τ * I) - F s‖ < δ}
+but is expected to have type
+  ∀ᶠ (T : ℝ) in atTop,
+    ENNReal.ofReal (c * T) ≤ volume {τ | τ ∈ Icc 0 T ∧ ∀ (s : ↑K), ‖LeanClassics.BohrMean.D N (↑s + ↑τ * I) - F s‖ < δ}
+controls/BagchiReductionPlant.lean:13:147: error: Type mismatch
+  φ_le_indicator F hδ g
+has type
+  φ F δ g ≤ {g | ‖g - F‖ < δ}.indicator 1 g
+but is expected to have type
+  φ F δ g ≤ {g | ‖g - F‖ < δ / 2}.indicator 1 g
+controls/BagchiReductionPlant.lean:15:340: error: unsolved goals
+K : Set ℂ
+inst✝ : CompactSpace ↑K
+F : C(↑K, ℂ)
+N : ℕ
+c : ℝ
+hc : 0 < c
+hsupp : ENNReal.ofReal c ≤ (haarTorus (primesLe N)) {x | ∀ (s : ↑K), ‖(DT N K x) s - F s‖ ≤ 0 / 2}
+⊢ False

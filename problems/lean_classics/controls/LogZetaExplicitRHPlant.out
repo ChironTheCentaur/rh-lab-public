@@ -1,0 +1,56 @@
+controls/LogZetaExplicitRHPlant.lean:8:70: error: Type mismatch
+  norm_logDeriv_le_four hz
+has type
+  ‖logDeriv riemannZeta z‖ ≤ 4
+but is expected to have type
+  ‖logDeriv riemannZeta z‖ ≤ 1 / 2
+controls/LogZetaExplicitRHPlant.lean:10:88: error: Application type mismatch: The argument
+  hz
+has type
+  1 ≤ z.re
+but is expected to have type
+  2 ≤ z.re
+in the application
+  norm_logDeriv_le_four hz
+controls/LogZetaExplicitRHPlant.lean:12:91: error: Type mismatch
+  sum_range_le N
+has type
+  ∑ n ∈ Finset.range N, ‖LSeries.term (fun n => ↑(Λ n)) 2 n‖ ≤ 4
+but is expected to have type
+  ∑ n ∈ Finset.range N, ‖LSeries.term (fun n => ↑(Λ n)) 2 n‖ ≤ 1 / 2
+controls/LogZetaExplicitRHPlant.lean:17:2: error: Type mismatch
+  abs_log_norm_zeta_le_explicit hRH hT hσ
+has type
+  |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ 2114 * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  |Real.log ‖riemannZeta (↑σ + ↑T * I)‖| ≤ 2113 * (Real.log T / Real.log (Real.log T))
+controls/LogZetaExplicitRHPlant.lean:22:36: error: Application type mismatch: The argument
+  hT
+has type
+  Real.exp 16 ≤ T
+but is expected to have type
+  Real.exp (Real.exp 16) ≤ T
+in the application
+  @abs_log_norm_zeta_le_explicit hRH T hT
+controls/LogZetaExplicitRHPlant.lean:27:40: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 ≤ σ
+but is expected to have type
+  1 / 2 + 16 / Real.log (Real.log T) ≤ σ
+in the application
+  log_norm_inv_zeta_le_explicit hRH hT hσ
+controls/LogZetaExplicitRHPlant.lean:31:2: error: Type mismatch
+  log_norm_zeta_half_le_explicit hRH hT
+has type
+  Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ 2113 * (Real.log T / Real.log (Real.log T))
+but is expected to have type
+  Real.log ‖riemannZeta (1 / 2 + ↑T * I)‖ ≤ 2112 * (Real.log T / Real.log (Real.log T))
+controls/LogZetaExplicitRHPlant.lean:35:33: error: Application type mismatch: The argument
+  hT
+has type
+  Real.exp (Real.exp 16) ≤ T
+but is expected to have type
+  RiemannHypothesis
+in the application
+  @log_norm_zeta_half_le_explicit hT

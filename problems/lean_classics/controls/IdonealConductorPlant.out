@@ -1,0 +1,28 @@
+controls/IdonealConductorPlant.lean:9:21: error: Type mismatch
+  sq_dvd_of_not_dvd_conductor n hp hpd hpq
+has type
+  p ^ 2 ∣ 4 * n
+but is expected to have type
+  p ^ 3 ∣ 4 * n
+controls/IdonealConductorPlant.lean:12:2: error: Type mismatch
+  sq_dvd_of_not_dvd_conductor n hp hpd
+has type
+  ¬p ∣ (kroneckerChar n).conductor → p ^ 2 ∣ 4 * n
+but is expected to have type
+  p ^ 2 ∣ 4 * n
+controls/IdonealConductorPlant.lean:15:101: error: Application type mismatch: The argument
+  hn
+has type
+  IsIdoneal n
+but is expected to have type
+  IdonealNumericCover
+in the application
+  @idoneal_lt_d0_of_dirichlet' (fun {q} [NeZero q] => H) hD hn
+controls/IdonealConductorPlant.lean:19:43: error: Application type mismatch: The argument
+  hn
+has type
+  IsIdoneal n
+but is expected to have type
+  IdonealSearchCertificate
+in the application
+  @idoneal_mem_list65_of_dirichlet' (fun {q} [NeZero q] => H) hD hN hn

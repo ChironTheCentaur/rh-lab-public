@@ -1,0 +1,70 @@
+controls/DensityExplicitPlant.lean:9:2: error: Type mismatch
+  Nsigma_three_le_explicit hδ hδ' hT
+has type
+  ↑(Nsigma (1 / 2 + δ) 3 T) ≤ Kdens δ * T
+but is expected to have type
+  ↑(Nsigma (1 / 2 + δ) 3 T) ≤ 27 * (500 + 6 / δ) / (4 * δ ^ 2) * T
+controls/DensityExplicitPlant.lean:13:27: error: Application type mismatch: The argument
+  hδ
+has type
+  0 ≤ δ
+but is expected to have type
+  0 < δ
+in the application
+  Nsigma_three_le_explicit hδ
+controls/DensityExplicitPlant.lean:17:23: error: Application type mismatch: The argument
+  hσ
+has type
+  1 / 2 ≤ σ
+but is expected to have type
+  1 / 2 + δ ≤ σ
+in the application
+  @Nsigma_box_le δ σ hδ hδ' hσ
+controls/DensityExplicitPlant.lean:21:2: error: Type mismatch
+  Nsigma_box_le hδ hδ' hσ hT
+has type
+  ↑(Nsigma σ T (2 * T)) ≤ 2 * Kdens δ * T
+but is expected to have type
+  ↑(Nsigma σ T (2 * T)) ≤ Kdens δ * T
+controls/DensityExplicitPlant.lean:24:2: error: Type mismatch
+  Ncount_dyadic_ge hT
+has type
+  T * Real.log T / (4 * π) ≤ ↑(Ncount T (2 * T))
+but is expected to have type
+  T * Real.log T / (2 * π) ≤ ↑(Ncount T (2 * T))
+controls/DensityExplicitPlant.lean:27:19: error: Application type mismatch: The argument
+  hT
+has type
+  rexp 5 ≤ T
+but is expected to have type
+  rexp 10 ≤ T
+in the application
+  Ncount_dyadic_ge hT
+controls/DensityExplicitPlant.lean:32:2: error: Type mismatch
+  Nsigma_box_le_frac hδ hδ' hσ hT
+has type
+  ↑(Nsigma σ T (2 * T)) ≤ 8 * π * Kdens δ / Real.log T * ↑(Ncount T (2 * T))
+but is expected to have type
+  ↑(Nsigma σ T (2 * T)) ≤ 4 * π * Kdens δ / Real.log T * ↑(Ncount T (2 * T))
+controls/DensityExplicitPlant.lean:37:34: error: Application type mismatch: The argument
+  hTK
+has type
+  8 * π * Kdens δ ≤ Real.log T
+but is expected to have type
+  16 * π * Kdens δ ≤ Real.log T
+in the application
+  Nsigma_box_le_half hδ hδ' hσ hT hTK
+controls/DensityExplicitPlant.lean:40:2: error: Type mismatch
+  tsum_rpow_neg_le hs
+has type
+  ∑' (n : ℕ), (↑n + 1) ^ (-s) ≤ s / (s - 1)
+but is expected to have type
+  ∑' (n : ℕ), (↑n + 1) ^ (-s) ≤ 1 / (s - 1)
+controls/DensityExplicitPlant.lean:45:2: error: Type mismatch
+  integral_norm_sq_zeta_le_explicit h₁ hσ hX
+has type
+  ∫ (t : ℝ) in 1..X, ‖riemannZeta (↑σ + ↑t * I)‖ ^ 2 ≤
+    (4 * ∑' (n : ℕ), (↑n + 1) ^ (-(2 * σ₁)) + 416 + 9 + 2 * π * (σ₂ ^ 2 + 1)) * X
+but is expected to have type
+  ∫ (t : ℝ) in 1..X, ‖riemannZeta (↑σ + ↑t * I)‖ ^ 2 ≤
+    (4 * ∑' (n : ℕ), (↑n + 1) ^ (-(2 * σ₁)) + 416 + 8 + 2 * π * (σ₂ ^ 2 + 1)) * X

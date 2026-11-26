@@ -1,0 +1,24 @@
+name = "Speiser"
+version = "0.1.0"
+defaultTargets = ["SpeiserLean", "Speiser"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Pinned to the PrimeNumberTheoremAnd (PNT+) commit SPL1 was built on (problems/rh_transfer/speiser_lean); Mathlib comes
+# from PNT+'s own manifest (v4.33.1).
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+# problems/rh_transfer/speiser_lean/SpeiserLean/SpeiserLean (SPL1, built there on PNT+ 3853b4ba) with the v4.35.0 port
+# edits of port_v435/fix_v435.py (proofs and one import only, plus PNT+'s HadamardLogDerivative vendored);
+# port_v435/verify_port.sh checks the copy equals that script's output byte for byte.
+[[lean_lib]]
+name = "SpeiserLean"
+
+[[lean_lib]]
+name = "Speiser"

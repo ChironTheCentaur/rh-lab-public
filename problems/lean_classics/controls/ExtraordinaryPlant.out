@@ -1,0 +1,37 @@
+controls/ExtraordinaryPlant.lean:9:2: error: Type mismatch
+  robinStatement_iff_forall_isExtraordinary_iff
+has type
+  RobinStatement ↔ ∀ (N : ℕ), IsExtraordinary N ↔ N = 4
+but is expected to have type
+  RobinStatement ↔ ∀ (N : ℕ), IsExtraordinary N ↔ N = 6
+controls/ExtraordinaryPlant.lean:11:31: error: Type mismatch
+  isExtraordinary_four
+has type
+  RobinStatement → IsExtraordinary 4
+but is expected to have type
+  IsExtraordinary 4
+controls/ExtraordinaryPlant.lean:14:59: error: Application type mismatch: The argument
+  hc
+has type
+  c ≤ rexp eulerMascheroniConstant
+but is expected to have type
+  c < rexp eulerMascheroniConstant
+in the application
+  exists_G_gt hn₀ hc1 hc
+controls/ExtraordinaryPlant.lean:16:35: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+controls/ExtraordinaryPlant.lean:18:107: error: Application type mismatch: The argument
+  h7
+has type
+  7 ≤ q
+but is expected to have type
+  11 ≤ q
+in the application
+  eleven_5040 hq h7
+controls/ExtraordinaryPlant.lean:21:2: error: Type mismatch
+  exists_isExtraordinary_of_not_robinStatement hR
+has type
+  ∃ N, 5040 < N ∧ IsExtraordinary N
+but is expected to have type
+  ∃ N ≤ 5040, IsExtraordinary N

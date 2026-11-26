@@ -1,0 +1,89 @@
+controls/ExceptionsPlant.lean:9:39: error: Application type mismatch: The argument
+  le_refl b
+has type
+  b ≤ b
+but is expected to have type
+  b < b
+in the application
+  zeroFreeRight_iff_liCoeffLine_nonneg (le_refl b)
+controls/ExceptionsPlant.lean:12:39: error: Application type mismatch: The argument
+  h
+has type
+  b < a
+but is expected to have type
+  a < b
+in the application
+  zeroFreeRight_iff_liCoeffLine_nonneg h
+controls/ExceptionsPlant.lean:15:2: error: Type mismatch
+  zeroFreeRight_iff_liCoeffLine_nonneg h
+has type
+  ZeroFreeRight b ↔ ∀ (n : ℕ), 1 ≤ n → 0 ≤ liCoeffLine b a n
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (n : ℕ), 1 ≤ n → 0 ≤ liCoeffGen a n
+controls/ExceptionsPlant.lean:18:2: error: Type mismatch
+  liCoeffLine_diag b n
+has type
+  liCoeffLine b b n = 0
+but is expected to have type
+  liCoeffLine b b n = 1
+controls/ExceptionsPlant.lean:21:2: error: Type mismatch
+  zeroFreeRight_one_sub_iff_liCoeffLine_nonneg h
+has type
+  ZeroFreeRight (1 - b) ↔ ∀ (n : ℕ), 1 ≤ n → 0 ≤ liCoeffLine b a n
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (n : ℕ), 1 ≤ n → 0 ≤ liCoeffLine b a n
+controls/ExceptionsPlant.lean:25:2: error: Type mismatch
+  zeroFreeRight_iff_strictAntiOn_norm_xi_left b
+has type
+  ZeroFreeRight b ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Iio (1 - b))
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Iic (1 - b))
+controls/ExceptionsPlant.lean:29:2: error: Type mismatch
+  zeroFreeRight_iff_strictAntiOn_norm_xi_left b
+has type
+  ZeroFreeRight b ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Iio (1 - b))
+but is expected to have type
+  ZeroFreeRight b ↔ ∀ (t : ℝ), StrictAntiOn (fun σ => ‖LeanClassics.Lagarias.ξ (↑σ + ↑t * I)‖) (Set.Iio b)
+controls/ExceptionsPlant.lean:34:2: error: Type mismatch
+  zeroFreeRight_iff_sbm_zeta₁ ha hb hb1
+has type
+  ZeroFreeRight b ↔
+    a / π * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta₁ (↑a + ↑b)‖ - Real.log (a - b + 1)
+but is expected to have type
+  ZeroFreeRight b ↔
+    a / π * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta₁ (↑a + ↑b)‖ + Real.log (a - b + 1)
+controls/ExceptionsPlant.lean:39:2: error: Type mismatch
+  zeroFreeRight_iff_sbm_zeta₁ ha ?m.108
+has type
+  ?m.107 < 1 →
+    (ZeroFreeRight ?m.107 ↔
+      a / π * ∫ (t : ℝ), Real.log ‖riemannZeta (↑?m.107 + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+        Real.log ‖riemannZeta₁ (↑a + ↑?m.107)‖ - Real.log (a - ?m.107 + 1))
+but is expected to have type
+  ZeroFreeRight b ↔
+    a / π * ∫ (t : ℝ), Real.log ‖riemannZeta (↑b + ↑t * I)‖ / (a ^ 2 + t ^ 2) =
+      Real.log ‖riemannZeta₁ (↑a + ↑b)‖ - Real.log (a - b + 1)
+controls/ExceptionsPlant.lean:39:33: error: Application type mismatch: The argument
+  hb1
+has type
+  b < 1
+but is expected to have type
+  1 / 2 ≤ ?m.107
+in the application
+  zeroFreeRight_iff_sbm_zeta₁ ha hb1
+controls/ExceptionsPlant.lean:42:2: error: Type mismatch
+  sbm_zeta₁_rhs_diag
+has type
+  Real.log ‖riemannZeta₁ (↑(1 - ?m.36) + ↑?m.36)‖ - Real.log (1 - ?m.36 - ?m.36 + 1) = -Real.log (2 - 2 * ?m.36)
+but is expected to have type
+  Real.log ‖riemannZeta₁ (↑(1 - b) + ↑b)‖ - Real.log (1 - b - b + 1) = 0
+controls/ExceptionsPlant.lean:46:32: error: Application type mismatch: The argument
+  hre
+has type
+  ∀ (i : ι), 1 / 4 ≤ (z i).re
+but is expected to have type
+  ∀ (i : ι), 1 / 2 ≤ (z i).re
+in the application
+  blSum_nonneg_of_half_le hm hz hre

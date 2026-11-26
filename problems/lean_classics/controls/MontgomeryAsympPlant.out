@@ -1,0 +1,46 @@
+controls/MontgomeryAsympPlant.lean:7:67: error: Type mismatch
+  pow_three_mul_exp_neg_le hL
+has type
+  L ^ 3 * Real.exp (-(L / 2)) ≤ 48
+but is expected to have type
+  L ^ 3 * Real.exp (-(L / 2)) ≤ 24
+controls/MontgomeryAsympPlant.lean:12:82: error: Tactic `assumption` failed
+
+g : ℝ → ℂ
+a : ℝ
+hg : ContDiff ℝ 2 g
+ha : 0 ≤ a
+hsupp : ∀ (v : ℝ), g v ≠ 0 → |v| ≤ a
+⊢ RiemannHypothesis
+controls/MontgomeryAsympPlant.lean:18:50: error: Type mismatch
+  zero_sum_mean_sq_rate hRH hg ha hsupp
+has type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ {L T : ℝ},
+        a + 1 ≤ L →
+          0 < T →
+            |(∫ (t : ℝ) in 0..T, ‖Zr g L t‖ ^ 2) / (T * L) - ∫ (v : ℝ), ‖g v‖ ^ 2| ≤
+              C * (1 / √L + L ^ 2 * Real.exp L / T)
+but is expected to have type
+  ∃ C,
+    0 ≤ C ∧
+      ∀ {L T : ℝ},
+        a + 1 ≤ L →
+          0 < T →
+            |(∫ (t : ℝ) in 0..T, ‖Zr g L t‖ ^ 2) / (T * L) - ∫ (v : ℝ), ‖g v‖ ^ 2| ≤
+              C * (1 / L + L ^ 2 * Real.exp L / T)
+controls/MontgomeryAsympPlant.lean:25:38: error: Type mismatch
+  tendsto_zero_sum_mean_sq hRH hg ha hsupp hL hLT hT
+has type
+  Tendsto (fun i => (∫ (t : ℝ) in 0..Tf i, ‖Zr g (Lf i) t‖ ^ 2) / (Tf i * Lf i)) l (𝓝 (∫ (v : ℝ), ‖g v‖ ^ 2))
+but is expected to have type
+  Tendsto (fun i => (∫ (t : ℝ) in 0..Tf i, ‖Zr g (Lf i) t‖ ^ 2) / (Tf i * Lf i)) l (𝓝 (2 * ∫ (v : ℝ), ‖g v‖ ^ 2))
+controls/MontgomeryAsympPlant.lean:30:84: error: Application type mismatch: The argument
+  h1
+has type
+  α < 2
+but is expected to have type
+  α < 1
+in the application
+  tendsto_zero_sum_mean_sq_alpha hRH hg ha hsupp h0 h1

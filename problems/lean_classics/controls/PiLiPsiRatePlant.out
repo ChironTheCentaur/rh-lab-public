@@ -1,0 +1,30 @@
+controls/PiLiPsiRatePlant.lean:7:76: error: Type mismatch
+  psi_sub_rate_omega_pm.left
+has type
+  ∃ᶠ (n : ℕ) in atTop, ↑n + κc ↑n / 10 * √↑n < Chebyshev.psi ↑n
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, ↑n + κc ↑n * √↑n < Chebyshev.psi ↑n
+controls/PiLiPsiRatePlant.lean:9:81: error: Type mismatch
+  psi_sub_rate_omega_pm.left
+has type
+  ∃ᶠ (n : ℕ) in atTop, ↑n + κc ↑n / 10 * √↑n < Chebyshev.psi ↑n
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, ↑n + κc ↑n / 10 * √↑n < Chebyshev.psi ↑n
+controls/PiLiPsiRatePlant.lean:11:123: error: Type mismatch
+  psi_sub_not_isLittleO_rate
+has type
+  ¬(fun n => Chebyshev.psi ↑n - ↑n) =o[atTop] fun n => √↑n * Real.log (Real.log (Real.log ↑n))
+but is expected to have type
+  ¬(fun n => Chebyshev.psi ↑n - ↑n) =O[atTop] fun n => √↑n * Real.log (Real.log (Real.log ↑n))
+controls/PiLiPsiRatePlant.lean:13:218: error: Type mismatch
+  theta_le_rate_transfer ha hb hθ
+has type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + (5 * (a * κc ↑n + b) + 1) * √↑n / Real.log ↑n
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, ↑n.primeCounting ≤ Li ↑n + 5 * (a * κc ↑n + b) * √↑n / Real.log ↑n
+controls/PiLiPsiRatePlant.lean:15:71: error: Type mismatch
+  theta_sub_rate_omega_pm.right
+has type
+  ∃ᶠ (t : ℝ) in atTop, Chebyshev.theta t < t - κc t / 10 * √t
+but is expected to have type
+  ∃ᶠ (t : ℝ) in atTop, t - κc t / 10 * √t < Chebyshev.theta t

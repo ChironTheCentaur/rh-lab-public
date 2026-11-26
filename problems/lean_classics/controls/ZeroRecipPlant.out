@@ -1,0 +1,96 @@
+controls/ZeroRecipPlant.lean:10:76: error: Type mismatch
+  sum_mult_div_im_eq
+has type
+  ∃ A C T₀,
+    ∀ T ≥ T₀,
+      |∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+              ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im -
+            (log (T / (2 * π)) ^ 2 / (4 * π) + A)| ≤
+        C * log T / T
+but is expected to have type
+  ∃ A C T₀,
+    ∀ T ≥ T₀,
+      |∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+              ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im -
+            (log (T / (2 * π)) ^ 2 / (2 * π) + A)| ≤
+        C * log T / T
+controls/ZeroRecipPlant.lean:15:63: error: Type mismatch
+  sum_mult_div_im_eq
+has type
+  ∃ A C T₀,
+    ∀ T ≥ T₀,
+      |∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+              ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im -
+            (log (T / (2 * π)) ^ 2 / (4 * π) + A)| ≤
+        C * log T / T
+but is expected to have type
+  ∃ A C T₀,
+    ∀ T ≥ T₀,
+      |∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+              ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im -
+            (log (T / (2 * π)) ^ 2 / (4 * π) + A)| ≤
+        C / T
+controls/ZeroRecipPlant.lean:23:2: error: Type mismatch
+  tsum_sub_sum_mult_div_im_sq
+has type
+  ∃ C T₀,
+    ∀ T ≥ T₀,
+      |∑' (ρ : { ρ // riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im }),
+                ↑(analyticOrderAt riemannZeta ↑ρ).toNat / (↑ρ).im ^ 2 -
+              ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im ^ 2 -
+            (log (T / (2 * π)) + 1) / (2 * π * T)| ≤
+        C * log T / T ^ 2
+but is expected to have type
+  ∃ C T₀,
+    ∀ T ≥ T₀,
+      |∑' (ρ : { ρ // riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im }),
+                ↑(analyticOrderAt riemannZeta ↑ρ).toNat / (↑ρ).im ^ 2 -
+              ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im ^ 2 -
+            (log (T / (2 * π)) - 1) / (2 * π * T)| ≤
+        C * log T / T ^ 2
+controls/ZeroRecipPlant.lean:31:2: error: Type mismatch
+  tsum_sub_sum_mult_div_im_sq
+has type
+  ∃ C T₀,
+    ∀ T ≥ T₀,
+      |∑' (ρ : { ρ // riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im }),
+                ↑(analyticOrderAt riemannZeta ↑ρ).toNat / (↑ρ).im ^ 2 -
+              ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im ^ 2 -
+            (log (T / (2 * π)) + 1) / (2 * π * T)| ≤
+        C * log T / T ^ 2
+but is expected to have type
+  ∃ C T₀,
+    ∀ T ≥ T₀,
+      |∑' (ρ : { ρ // riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im }),
+                ↑(analyticOrderAt riemannZeta ↑ρ).toNat / (↑ρ).im ^ 2 -
+              ∑ᶠ (ρ : ℂ) (_ : ρ ∈ {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ ρ.im ≤ T}),
+                ↑(analyticOrderAt riemannZeta ρ).toNat / ρ.im ^ 2 -
+            (log (T / (2 * π)) + 1) / (2 * π * T)| ≤
+        C / T ^ 2
+controls/ZeroRecipPlant.lean:36:73: error: Type mismatch
+  window_sum_eq hcT hφ hφ'
+has type
+  W (fun ρ => ↑(zeroMult ρ) * φ ρ.im) c T = ↑(Ncount c T) * φ T - ∫ (t : ℝ) in c..T, ↑(Ncount c t) * φ' t
+but is expected to have type
+  W (fun ρ => ↑(zeroMult ρ) * φ ρ.im) c T = ↑(Ncount c T) * φ T + ∫ (t : ℝ) in c..T, ↑(Ncount c t) * φ' t
+controls/ZeroRecipPlant.lean:38:84: error: Type mismatch
+  (logTail2 ha).right
+has type
+  ∫ (t : ℝ) in Ioi a, log t / t ^ 2 = (log a + 1) / a
+but is expected to have type
+  ∫ (t : ℝ) in Ioi a, log t / t ^ 2 = log a / a
+controls/ZeroRecipPlant.lean:41:77: error: Type mismatch
+  (logTail3 ha).right
+has type
+  ∫ (t : ℝ) in Ioi a, log t / t ^ 3 = (2 * log a + 1) / (4 * a ^ 2)
+but is expected to have type
+  ∫ (t : ℝ) in Ioi a, log t / t ^ 3 = (2 * log a + 1) / (2 * a ^ 2)
+controls/ZeroRecipPlant.lean:43:60: error: Type mismatch
+  hasDerivAt_H1 ht
+has type
+  HasDerivAt H1 (F t / t ^ 2) t
+but is expected to have type
+  HasDerivAt H1 (F t / t) t

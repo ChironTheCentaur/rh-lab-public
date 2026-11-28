@@ -270,6 +270,7 @@ import LeanClassics.SelbergZero
 import LeanClassics.SelbergGamma
 import LeanClassics.SelbergKernel
 import LeanClassics.Selberg
+import LeanClassics.OppermannRH
 import LeanClassics.ArdaDigamma
 import LeanClassics.DVPExplicit
 import LeanClassics.LogZetaRH
@@ -603,3 +604,15 @@ import LeanClassics.ChebyshevMod4EF
 import LeanClassics.ChebyshevMod4Ingham
 import LeanClassics.ChebyshevMod4Real
 import LeanClassics.ChebyshevMod4Landau
+import LeanClassics.RamanujanSharp
+import LeanClassics.AtlasFranel
+import LeanClassics.AtlasZeroFree
+import LeanClassics.FCRHDefs
+import LeanClassics.FCNyman
+import LeanClassics.FCWeilArch
+import LeanClassics.FCWeilBridge
+import LeanClassics.FCWeil
+import LeanClassics.ZeroSumMeanSquare
+import LeanClassics.ChebyshevMod4MeanSquare
+import LeanClassics.ChebyshevMod4Weighted
+import LeanClassics.FCLi

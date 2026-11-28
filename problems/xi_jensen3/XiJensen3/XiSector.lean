@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* `analyticOrderAt_conj`, adapted from `Zeta23.analyticOrderAt_conj_conj`: from anthropics/zeta-23-lean (https://github.com/anthropics/zeta-23-lean), commit e1a4e6508154ea59f030480661590a9fe3018011,
+  file `zeta23/Zeta23/ZetaReflect.lean`.
+  Copyright (c) 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 import JensenPolya.XiConverse
 import XiJensen3.Xi
 import XiJensen3.Sector

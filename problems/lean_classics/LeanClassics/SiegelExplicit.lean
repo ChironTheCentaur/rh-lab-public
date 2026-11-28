@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* statement text of openai/math theorems: from openai/math (https://github.com/openai/math), commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb,
+  file `lean/ComparatorChallenges/DirichletSevenEighths.lean`.
+  Copyright its authors (openai/math). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 /-
 **An explicit Landau–Siegel gap from a zero-free half-plane for every Dirichlet L-function.**
 

@@ -1,3 +1,9 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: anthropics/zeta-23-lean (https://github.com/anthropics/zeta-23-lean), file `zeta23/Zeta23/FromPNTPlus/EulerMaclaurin.lean`,
+commit e1a4e6508154ea59f030480661590a9fe3018011. Copyright (c) 2026 Anthropic, PBC; the upstream copyright
+and author lines are kept below. Licensed under the Apache License, Version 2.0 (`LICENSE` beside this tree).
+Changed by rh-lab in 2026: ported to Lean v4.35.0 / Mathlib 56a00585 (proof and import edits only; see
+`problems/zeta23_v435/README.md`). -/
 /-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 at commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2), file

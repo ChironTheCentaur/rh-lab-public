@@ -1,0 +1,55 @@
+controls/Erdos50FCPlant.lean:7:101: error: unsolved goals
+f : ℝ → ℝ
+hf : IsDistributionOfPhiRatio f
+⊢ 0 < ?m.24
+controls/Erdos50FCPlant.lean:7:69: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+controls/Erdos50FCPlant.lean:9:77: error: Type mismatch
+  no_deriv_at_totient_ratio f hf hm
+has type
+  ¬∃ y, HasDerivWithinAt f y (Set.Icc 0 1) (↑(φ m) / ↑m)
+but is expected to have type
+  ¬∃ y, HasDerivWithinAt f y (Set.Icc 0 1) (↑(φ m) / ↑m + 1 / 2)
+controls/Erdos50FCPlant.lean:12:83: error: Type mismatch
+  spike f hf hm hε0 hε1 hmY hY ha
+has type
+  (rho Y - 2 / (ε * ↑Y)) / ↑m ≤ f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+but is expected to have type
+  (rho Y - 2 / (ε * ↑Y)) / ↑m ≤ f (↑(φ m) / ↑m * (1 + ε)) - f (↑(φ m) / ↑m)
+controls/Erdos50FCPlant.lean:15:77: error: Type mismatch
+  spike f hf hm hε0 hε1 hmY hY ha
+has type
+  (rho Y - 2 / (ε * ↑Y)) / ↑m ≤ f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+but is expected to have type
+  rho Y - 2 / (ε * ↑Y) ≤ f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+controls/Erdos50FCPlant.lean:18:109: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  a ≥ 1
+  a - b ≥ 1
+where
+ a := ↑m
+ b := ↑Y
+controls/Erdos50FCPlant.lean:20:79: error: Type mismatch
+  erdos_50_on_E
+has type
+  ∀ (f : ℝ → ℝ),
+    IsDistributionOfPhiRatio f →
+      ¬∃ x ∈ Set.Icc 0 1, (∃ m, 0 < m ∧ x = ↑(φ m) / ↑m) ∧ ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x
+but is expected to have type
+  ∀ (f : ℝ → ℝ), IsDistributionOfPhiRatio f → ¬∃ x ∈ Set.Icc 0 1, ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x
+controls/Erdos50FCPlant.lean:23:2: error: Type mismatch
+  sum_sum_inv_le Y M hY
+has type
+  ∑ k ∈ Finset.Ioc 0 M with (bigP Y).Coprime k, ∑ p ∈ k.primeFactors, 1 / ↑p ≤ 2 * ↑M / ↑Y
+but is expected to have type
+  ∑ k ∈ Finset.Ioc 0 M with (bigP Y).Coprime k, ∑ p ∈ k.primeFactors, 1 / ↑p ≤ ↑M / ↑Y
+controls/Erdos50FCPlant.lean:24:86: error: Type mismatch
+  card_coprime_Ico P q
+has type
+  {x ∈ Finset.Ico 1 (1 + q * P) | P.Coprime x}.card = q * φ P
+but is expected to have type
+  {x ∈ Finset.Ico 1 (1 + q * P) | P.Coprime x}.card = q * P

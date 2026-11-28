@@ -1,0 +1,10 @@
+'G1Check.frequently_Li_add_lt_primeCounting_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.frequently_Li_lt_primeCounting_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.frequently_Li_add_sqrt_lt_primeCounting_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.frequently_primeCounting_lt_Li_sub_sqrt_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.frequently_rate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.frequently_rate_lower_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.exists_theta_gt_rate_sq_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.exists_theta_lt_rate_sq_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G1Check.theta_gt_rate_sq_sharp_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

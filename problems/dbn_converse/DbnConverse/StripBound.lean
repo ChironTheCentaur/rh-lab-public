@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the statement text of openai/math's quasi-Riemann hypothesis (via `LeanClassics.QuasiRH`): from openai/math (https://github.com/openai/math), commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb,
+  file `lean/ComparatorChallenges/QuasiRiemannHypothesis.lean`.
+  Copyright its authors (openai/math). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 /-
 **De Bruijn's bound from a zero-free half-plane** (a corollary, not a record).
 

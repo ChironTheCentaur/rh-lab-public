@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the constant `c₀` and statement text, verbatim: from AlexKontorovich/PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit a4fb6989b07e9c76b511807ae93e33e25b820e9b,
+  file `PrimeNumberTheoremAnd/IEANTN/RosserSchoenfeld/RosserSchoenfeldPrime.lean`.
+  Copyright its contributors (the PrimeNumberTheoremAnd project). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 import LeanClassics.RS12
 import LeanClassics.ThetaBudgetS
 

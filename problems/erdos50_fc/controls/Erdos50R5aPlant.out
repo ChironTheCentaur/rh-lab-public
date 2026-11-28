@@ -1,0 +1,60 @@
+controls/Erdos50R5aPlant.lean:6:200: error: Application type mismatch: The argument
+  happrox
+has type
+  ∃ᶠ (m : ℕ) in atTop, |x - ↑(φ m) / ↑m| ≤ C / ↑m
+but is expected to have type
+  ∃ᶠ (m : ℕ) in atTop, |x - ↑(φ m) / ↑m| ≤ ?m.36 / (↑m * Real.log ↑m)
+in the application
+  no_deriv_of_approx f hf happrox
+controls/Erdos50R5aPlant.lean:7:178: error: Application type mismatch: The argument
+  happrox
+has type
+  ∃ᶠ (m : ℕ) in atTop, |x - ↑(φ m) / ↑m| ≤ C / (↑m * Real.log ↑m)
+but is expected to have type
+  IsDistributionOfPhiRatio f
+in the application
+  @no_deriv_of_approx f happrox
+controls/Erdos50R5aPlant.lean:8:205: error: Application type mismatch: The argument
+  happrox
+has type
+  ∃ m, |x - ↑(φ m) / ↑m| ≤ C / (↑m * Real.log ↑m)
+but is expected to have type
+  ∃ᶠ (m : ℕ) in atTop, |x - ↑(φ m) / ↑m| ≤ ?m.38 / (↑m * Real.log ↑m)
+in the application
+  no_deriv_of_approx f hf happrox
+controls/Erdos50R5aPlant.lean:9:154: error: Type mismatch
+  ae_not_approx f hf
+has type
+  ∀ᵐ (x : ℝ), x ∈ Set.Icc 0 1 → ∀ (C : ℝ), ∀ᶠ (m : ℕ) in atTop, C / (↑m * Real.log ↑m) < |x - ↑(φ m) / ↑m|
+but is expected to have type
+  ∀ᵐ (x : ℝ), x ∈ Set.Icc 0 1 → ∀ (C : ℝ) (m : ℕ), C / (↑m * Real.log ↑m) < |x - ↑(φ m) / ↑m|
+controls/Erdos50R5aPlant.lean:10:140: error: Type mismatch
+  ae_not_approx f hf
+has type
+  ∀ᵐ (x : ℝ), x ∈ Set.Icc 0 1 → ∀ (C : ℝ), ∀ᶠ (m : ℕ) in atTop, C / (↑m * Real.log ↑m) < |x - ↑(φ m) / ↑m|
+but is expected to have type
+  ∀ᵐ (x : ℝ), ∀ (C : ℝ), ∀ᶠ (m : ℕ) in atTop, C / (↑m * Real.log ↑m) < |x - ↑(φ m) / ↑m|
+controls/Erdos50R5aPlant.lean:11:135: error: Type mismatch
+  erdos_50_approx
+has type
+  ∀ (f : ℝ → ℝ),
+    IsDistributionOfPhiRatio f →
+      ¬∃ x ∈ Set.Icc 0 1,
+          (∃ C, ∃ᶠ (m : ℕ) in atTop, |x - ↑(φ m) / ↑m| ≤ C / (↑m * Real.log ↑m)) ∧
+            ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x
+but is expected to have type
+  ∀ (f : ℝ → ℝ), IsDistributionOfPhiRatio f → ¬∃ x ∈ Set.Icc 0 1, ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x
+controls/Erdos50R5aPlant.lean:12:200: error: Type mismatch
+  spike_uniform f hf
+has type
+  ∀ᶠ (ε : ℝ) in 𝓝[>] 0,
+    ∀ (m : ℕ), 0 < m → ↑m + 2 ≤ ε⁻¹ ^ 2 → 1 / (4 * CM * Real.log ε⁻¹) / ↑m ≤ f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+but is expected to have type
+  ∀ᶠ (ε : ℝ) in 𝓝[>] 0,
+    ∀ (m : ℕ), 0 < m → ↑m + 2 ≤ ε⁻¹ ^ 2 → 1 / (CM * Real.log ε⁻¹) / ↑m ≤ f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+controls/Erdos50R5aPlant.lean:22:26: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

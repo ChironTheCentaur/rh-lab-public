@@ -1,0 +1,17 @@
+name = "CAInfiniteFC"
+version = "0.1.0"
+defaultTargets = ["CAInfiniteFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Alaoglu-Erdos 1944 (infinitely many colossally abundant numbers) in formal-conjectures' exact wording.
+# Own package so that lean_classics batches are unchanged; Mathlib (and AbundancyUnbounded) come from lean_classics.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "CAInfiniteFC"

@@ -1,0 +1,36 @@
+controls/FCLagariasPlant.lean:9:99: error: Type mismatch
+  lagarias_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 0, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+controls/FCLagariasPlant.lean:11:99: error: Type mismatch
+  lagarias_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) ≤ ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+controls/FCLagariasPlant.lean:13:93: error: Type mismatch
+  lagarias_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + ↑(harmonic n) * log ↑(harmonic n)
+controls/FCLagariasPlant.lean:15:80: error: Type mismatch
+  lagarias_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n)
+controls/FCLagariasPlant.lean:17:99: error: Type mismatch
+  lagarias_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 0) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+controls/FCLagariasPlant.lean:19:87: error: Type mismatch
+  lagarias_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)
+but is expected to have type
+  False ↔ ∀ n > 1, ↑((σ 1) n) < ↑(harmonic n) + rexp ↑(harmonic n) * log ↑(harmonic n)

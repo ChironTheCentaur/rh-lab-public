@@ -1,0 +1,64 @@
+controls/Erdos50R3Plant.lean:7:75: error: Type mismatch
+  residual_dini f hf
+has type
+  ∀ᵇ (x : ℝ), x ∈ Set.Icc 0 1 → ∀ (M : ℕ), ∃ t ∈ Set.Icc 0 1, x < t ∧ t < x + 1 / (↑M + 1) ∧ ↑M < (f t - f x) / (t - x)
+but is expected to have type
+  ∀ᵇ (x : ℝ), ∀ (M : ℕ), ∃ t ∈ Set.Icc 0 1, x < t ∧ t < x + 1 / (↑M + 1) ∧ ↑M < (f t - f x) / (t - x)
+controls/Erdos50R3Plant.lean:9:80: error: Type mismatch
+  residual_no_deriv f hf
+has type
+  ∀ᵇ (x : ℝ), x ∈ Set.Icc 0 1 → ¬∃ y, HasDerivWithinAt f y (Set.Icc 0 1) x
+but is expected to have type
+  ∀ x ∈ Set.Icc 0 1, ¬∃ y, HasDerivWithinAt f y (Set.Icc 0 1) x
+controls/Erdos50R3Plant.lean:11:100: error: Type mismatch
+  residual_dini f hf
+has type
+  ∀ᵇ (x : ℝ), x ∈ Set.Icc 0 1 → ∀ (M : ℕ), ∃ t ∈ Set.Icc 0 1, x < t ∧ t < x + 1 / (↑M + 1) ∧ ↑M < (f t - f x) / (t - x)
+but is expected to have type
+  ∀ᵇ (x : ℝ), x ∈ Set.Icc 0 1 → ∀ (M : ℕ), ∃ t ∈ Set.Icc 0 1, t < x ∧ x < t + 1 / (↑M + 1) ∧ ↑M < (f t - f x) / (t - x)
+controls/Erdos50R3Plant.lean:13:71: error: Type mismatch
+  exists_left_interval f hf hm M
+has type
+  ∃ r > 0, Set.Ioo (↑(φ m) / ↑m - r) (↑(φ m) / ↑m) ⊆ good f M
+but is expected to have type
+  ∃ r > 0, Set.Ioo (↑(φ m) / ↑m) (↑(φ m) / ↑m + r) ⊆ good f M
+controls/Erdos50R3Plant.lean:15:85: error: Type mismatch
+  eventually_left_gt f hf hm K
+has type
+  ∀ᶠ (ε : ℝ) in 𝓝[>] 0, K * ε < f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+but is expected to have type
+  ∀ᶠ (ε : ℝ) in 𝓝[<] 0, K * ε < f (↑(φ m) / ↑m) - f (↑(φ m) / ↑m * (1 - ε))
+controls/Erdos50R3Plant.lean:17:81: error: Type mismatch
+  totient_ratio_dense ha hab hb
+has type
+  ∃ m, 0 < m ∧ a < ↑(φ m) / ↑m ∧ ↑(φ m) / ↑m < b
+but is expected to have type
+  ∃ m, 0 < m ∧ a < ↑(φ m) / ↑m ∧ ↑(φ m) / ↑m < b ∧ Squarefree (φ m)
+controls/Erdos50R3Plant.lean:19:105: error: Application type mismatch: The argument
+  hb
+has type
+  b ≤ 2
+but is expected to have type
+  b ≤ 1
+in the application
+  exists_no_deriv_in f hf ha hab hb
+controls/Erdos50R3Plant.lean:20:84: error: Type mismatch
+  dense_U f hf M
+has type
+  Dense (U f M)
+but is expected to have type
+  Dense (good f M)
+controls/Erdos50R3Plant.lean:21:51: error: Type mismatch
+  isOpen_U f M
+has type
+  IsOpen (U f M)
+but is expected to have type
+  IsOpen (good f M)
+controls/Erdos50R3Plant.lean:23:86: error: Type mismatch
+  erdos_50_residual
+has type
+  ∀ (f : ℝ → ℝ),
+    IsDistributionOfPhiRatio f → ∀ᵇ (x : ℝ), ¬(x ∈ Set.Icc 0 1 ∧ ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x)
+but is expected to have type
+  ∀ (f : ℝ → ℝ),
+    IsDistributionOfPhiRatio f → ∀ (x : ℝ), ¬(x ∈ Set.Icc 0 1 ∧ ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x)

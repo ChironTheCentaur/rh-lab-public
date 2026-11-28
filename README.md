@@ -1,7 +1,7 @@
 # rh-lab
 
 Machine-checked results around the Riemann hypothesis, in Lean 4 with Mathlib. Author: Sky
-([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Snapshot of 2026-11-26.
+([@ChironTheCentaur](https://github.com/ChironTheCentaur)). Snapshot of 2026-11-27.
 
 > **AI disclosure.** The Lean proofs, scripts and this summary were written with AI assistance (Claude, by
 > Anthropic), under the author's direction. A theorem in sections 1 and 2 is listed only because the Lean kernel
@@ -100,6 +100,7 @@ RESTS_ON_GRH versions; the third column names them.
 | #{n ≤ N squarefree} = 6N/π² + O(N^{2/5+ε}) (Axer 1911). Montgomery–Vaughan's 1/3 (1981) is sharper; ours is not the best known | `LeanClassics.SquarefreeRH.card_squarefree_sub_le_of_RH` | `RestsOnGRH.card_squarefree_sub_le_onGRH` | senamakel/conjectures-lean `erdos-969` proves this exponent 2/5 (Axer 1911) and the sharper 1/3 (Montgomery–Vaughan 1981) under RH (GitHub, 2026-11-26). Ours is not the first and not the best |
 | A prime between n^2.9 and (n+1)^2.9 for every n ≥ 1 (the RH argument is Cramér's 1920 method; below n = 9,000,000 one Pocklington certificate per n, checked by the Lean kernel without `native_decide`) | `RhKPowers.exists_prime_between_rpow_of_RH` | not yet built | for k = 3, ryankalfus/rh-mills-cubes-lean (Lean, under RH; on paper Caldwell–Cheng 2005). On paper Visser (arXiv:2610.27830, Theorem 3) proves k = 2.29 under RH, below our 2.9. We claim only a formal proof for a k below 3 |
 | Lindelöf hypothesis ⇒ density hypothesis N(σ, T) = O(T^{2(1−σ)+ε}) (Ingham 1940). Hypothesis: Lindelöf, not RH | `LeanClassics.DensityHyp.densityHypothesis_of_lindelof` | not applicable | none found |
+| Oppermann's and Legendre's conjectures fail for at most O(log³ N) of the n ≤ N (formal-conjectures' `Oppermann.oppermann_conjecture` and `LegendreConjecture.legendre_conjecture` intervals; the proof is Selberg's 1943 almost-all short-interval theorem) | `LeanClassics.OppermannRH.card_not_oppermann_le`, `LeanClassics.OppermannRH.card_not_legendre_le` | not yet built | senamakel/conjectures-lean `legendre-exceptions-rh` proves the same bound (and for Andrica and Brocard). Ours is not the first |
 | Partial Li criterion: if every zero with \|Im ρ\| ≤ 3000175332800 is on the critical line, then λₙ > 0 for 1 ≤ n ≤ 9.5269·10²⁶. The hypothesis is a computation (Platt–Trudgian) not proved in Lean; the half-plane input is GTimG/QuasiRiemannTracker's. Superseded under full RH by Li for all n | `LeanClassics.QuasiRHTrkUncond.liCoeff_pos_of_RH_H_trkW` (checked in the private repository; its package is not in this release) | not applicable | none found |
 | Connes' finite-window Weil matrix QW_λ^N is positive semidefinite for every window and every N, and its least Rayleigh quotient ε(L, N) converges as N → ∞ (Connes and coauthors' finite-window form of Weil positivity) | `LeanClassics.ConnesQW.QW_posSemidef_of_RH'`, `LeanClassics.ConnesQW.tendsto_eps_of_RH` | `RestsOnGRH.QW_posSemidef_onGRH'`, `RestsOnGRH.tendsto_eps_onGRH` | none found |
 | Connes–van Suijlekom: their convergence statement (open) implies RH. Here the hypothesis is the convergence statement, not RH | `ConnesCvS.riemannHypothesis_of_cvsConvergence` | not applicable | none found |
@@ -179,8 +180,7 @@ libraries, which the same Lean kernel checks.
 
 In progress, not results yet: Euler's idoneal list complete with no hypothesis (long check still running; not
 unique: LW56e2/Idoneal-Completeness proved the formal-conjectures statement on 2026-11-16); the mod-4 prime race
-(its first rung, the definitions and the passage to L(s, χ₄), has landed); under RH, Oppermann's and Legendre's conjectures fail
-for at most O(log³ N) of n ≤ N. Nothing in this list is claimed until it passes its scripted check and lands.
+(its first rung, the definitions and the passage to L(s, χ₄), has landed). Nothing in this list is claimed until it passes its scripted check and lands.
 
 Each package is a Lake project with pinned Lean and Mathlib. For `problems/lean_classics`:
 
@@ -191,7 +191,7 @@ bash audit.sh            # must print AUDIT PASS: every audited theorem uses onl
 bash audit.sh --plant    # control: a planted sorry, must print AUDIT FAIL
 ```
 
-The other packages (`problems/dbn_converse`, `problems/connes_cvs`, `problems/mills_uncond`, `problems/speiser_iff`, `problems/nicolas_rh`, `problems/jensen_polya`, `problems/xi_turan`, `problems/xi_jensen3`, `problems/xi_jensen_large`, `problems/rests_on_grh`, `problems/littlewood_fc`, `problems/rh_kpowers`; `problems/graph_classics` keeps its audit in `audit/`) each have an `AxiomAudit.lean` and planted
+The other packages (`problems/dbn_converse`, `problems/connes_cvs`, `problems/mills_uncond`, `problems/speiser_iff`, `problems/nicolas_rh`, `problems/jensen_polya`, `problems/xi_turan`, `problems/xi_jensen3`, `problems/xi_jensen_large`, `problems/rests_on_grh`, `problems/littlewood_fc`, `problems/rh_kpowers`, `problems/hardy_omega_fc`, `problems/zeta_moments_fc`, `problems/ca_infinite_fc`, `problems/erdos890_omega_fc`, `problems/evelyn_linfoot_fc`, `problems/partitions_jensen`, `problems/washington_yang`, `problems/fc_robin_lagarias`, `problems/erdos50_fc`, `problems/ball_rivoal_fc`, `problems/powerful_fc`, `problems/ca_ratios_fc`, `problems/refactorable_fc`, `problems/sumner_fc`, `problems/fishburn_shepp`, `problems/rests_on_grh_pkgs`, `problems/rests_on_grh_robin`; `problems/graph_classics` keeps its audit in `audit/`) each have an `AxiomAudit.lean` and planted
 controls. The run records of the scripted checks that merged them are kept privately. Audits read the `#print axioms` output, not
 Lean's exit code, because Lean exits 0 on a theorem that depends on `sorry`. To check every package in one run, use `python3 verify.py` at the repository root: it builds each package, runs
 its `AxiomAudit.lean` and its planted control, and writes `VERIFY_RESULT.json`.
@@ -226,6 +226,40 @@ Also added: the records behind the Mills row in section 1, so they can be cited.
 `problems/mills_uncond/verdicts/` and the second-kernel replay (nanoda and con-leche, with planted exports rejected) in
 `problems/mills_uncond/second_kernel/VERDICT.md`. Local paths in these records are replaced by placeholders.
 
+## 8. Added in the fourth snapshot
+
+Packages and results added after the third snapshot, with the same three labels. Each row is a formal proof of a result already on paper, one direction or a step of one, or a restatement in another library's exact wording; each row says which. None of it is new mathematics. "None found" has the limits of section 6; each package README has its own incumbent table.
+
+| result | Lean name | package | label | elsewhere (formal) |
+|---|---|---|---|---|
+| Gauss circle problem in formal-conjectures' exact wording: the lattice-point error is not o(√r (log r)^{1/4}) (Hardy 1915 type Ω result; FC's `GaussCircleProblem.error_not_isLittleO`, there with proof `sorry`) | `GaussCircleProblem.error_not_isLittleO` | `problems/hardy_omega_fc` | unconditional | `sorry` statement only; none found |
+| Dirichlet divisor problem in formal-conjectures' exact wording (`DirichletDivisorProblem`, there with proof `sorry`): Hardy's Ω(x^{1/4}) (Hardy 1916; the error term is not o(x^{1/4})) and Dirichlet's O(√x). The route to Hardy's theorem goes through a mean value of ζ(s)²/s, not Voronoi's formula | `DirichletDivisorProblem.divisor_error_hardy`, `DirichletDivisorProblem.divisor_error_dirichlet` | `problems/hardy_omega_fc` | unconditional | `sorry` statements only; none found |
+| Hardy–Littlewood 1918, the mean square of ζ on the critical line is asymptotic to log T, in formal-conjectures' exact wording (`RiemannZetaMoments.moment_isEquiv₁`, there with proof `sorry`) | `RiemannZetaMoments.moment_isEquiv₁` | `problems/zeta_moments_fc` | unconditional | `sorry` statement only; none found |
+| Infinitely many colossally abundant numbers (Alaoglu–Erdős 1944), in formal-conjectures' wording | `CAInfiniteFC.infinite_colossallyAbundant` | `problems/ca_infinite_fc` | unconditional | `sorry` statement only; none found |
+| limsup ω(n) log log n / log n = 1 (Hardy–Ramanujan 1917), formal-conjectures' Erdős problem 890 variant `omega_limsup` | `Erdos890OmegaFC.erdos_890.variants.omega_limsup` | `problems/erdos890_omega_fc` | unconditional | `sorry` statement only; none found |
+| Evelyn–Linfoot 1931: the squarefree counting error is not o(x^{1/4}), formal-conjectures' Erdős problem 969 variant `evelyn_linfoot` | `Erdos969.erdos_969.variants.evelyn_linfoot` | `problems/evelyn_linfoot_fc` | unconditional | `sorry` statement only; none found |
+| Jensen polynomials of the r-colored partition numbers are hyperbolic for all large n (Bal–Haraldson–Males–Thompson, INTEGERS 25 (2025) A36), in facebookresearch/atlas-lean's exact wording | `PartitionsJensen.eventually_jensen_hyperbolic_coloredPartitions` | `problems/partitions_jensen` | unconditional | atlas-lean lists it as `theorem_wanted`, not proved; none found |
+| The same for partitions into parts ≡ a (mod p) (Bal–Haraldson–Males–Thompson), in atlas-lean's exact wording | `PartitionsJensen.eventually_jensen_hyperbolic_partitions_parts_mod` | `problems/partitions_jensen` | unconditional | atlas-lean lists it as `theorem_wanted`, not proved; none found |
+| Washington–Yang (arXiv:2008.04787, Theorem 1.2): RH holds if and only if σ(n) < (e^γ/2) n log log n for every odd n ≥ c₀ (their constant, as a product of prime powers). An equivalence with RH: neither side is proved. The direction "inequality ⇒ RH" is unconditional; "RH ⇒ inequality" uses RH only above an explicit log n and is unconditional below it (ranges in the package README) | `WashingtonYang.riemannHypothesis_iff_statement`, `WashingtonYang.riemannHypothesis_iff_statementWeak` | `problems/washington_yang` | unconditional (an equivalence with RH) | none found |
+| The Beurling–Nyman and Weil criteria in formal-conjectures' exact wording (their `beurling_nyman_criterion` and `weil_positivity_criterion`, there with proof `sorry`); our own forms are in section 1b | `LeanClassics.FCRH.RiemannHypothesis.beurling_nyman_criterion`, `LeanClassics.FCRH.RiemannHypothesis.weil_positivity_criterion` | `problems/lean_classics` | unconditional | `sorry` statements only; none found |
+| Li's criterion in formal-conjectures' exact wording (`li_criterion`, there with proof `sorry`; FC's `lambda` sums over the zeros with Im ρ > 0, each once, weight 2), both directions | `LeanClassics.FCRH.RiemannHypothesis.li_criterion` | `problems/lean_classics` | unconditional (an equivalence) | senamakel/li-criterion-rh proves RH ⇒ positivity for FC's text; Vilin97/lean-pool proves a Li ↔ for its own λₙ. For the converse with FC's `lambda`: none found |
+| Robin's and Lagarias' criteria in formal-conjectures' exact wording (`robin_criterion`, `lagarias_criterion`, there with proof `sorry`; FC's Lagarias form is strict for n > 1) | `LeanClassics.FCRH.RiemannHypothesis.robin_criterion`, `LeanClassics.FCRH.RiemannHypothesis.lagarias_criterion` | `problems/fc_robin_lagarias` | unconditional (equivalences) | kimihiro64/Robin1984 proves Robin's criterion and Lagarias' ≤ form, both directions; ours is a bridge to FC's text, plus the strict forward direction of Lagarias |
+| Franel–Landau (RH ⇔ an O(N^{−1+ε}) bound on the Farey discrepancy sum), in atlas-lean's exact wording (`franel_landau`, with atlas' Farey definitions copied verbatim) | `LeanClassics.AtlasFranel.franel_landau` | `problems/lean_classics` | unconditional (an equivalence) | atlas-lean: statement only; none found |
+| The classical zero-free region of ζ, in atlas-lean's exact wording | `LeanClassics.AtlasZeroFree.riemannZeta_ne_zero_of_classical_zero_free_region` | `problems/lean_classics` | unconditional | proved before us: math-inc/strongpnt `ZetaZeroFree_p`, mizar/PseudoPrimeLean `exists_zeroFree_all_heights`. Ours is an adapter to atlas' wording, not a first |
+| Ramanujan's inequality π(x)² < (e x / log x) π(x/e) for all x beyond an explicit threshold (in the theorem statement), from a 7/8-type bound on θ(x) − x alone | `LeanClassics.RamanujanSharp.ramanujan_of_theta78`, `LeanClassics.RamanujanSharp.ramanujan_oai` | `problems/lean_classics` | conditional (the θ bound, or openai/math's quasi-RH half-plane and a no-low-zeros hypothesis, are arguments) | NOT CHECKED for this drop |
+| Erdős problem 50's solved variant in formal-conjectures' exact wording: `erdos_50_singular` (there research solved, proof `sorry`) | `Erdos50.Sing.erdos_50_singular` | `problems/erdos50_fc` | unconditional | `sorry` statement only; none found |
+| **A step, not the problem.** Erdős problem 50 (formal-conjectures' wording, open) asks that the distribution function f of φ(n)/n have no finite positive derivative anywhere in [0, 1]. Proved here only at the points x = φ(m)/m. Erdős problem 50 itself is NOT solved | `Erdos50.AtE.erdos_50_on_E`, `Erdos50.AtE.no_deriv_at_totient_ratio` | `problems/erdos50_fc` | unconditional | none found |
+| Rivoal 2000 / Ball–Rivoal: infinitely many ζ(2n+1) are irrational, formal-conjectures' exact wording (`RiemannZetaValues.infinite_irrational_at_odd`, there research solved, proof `sorry`), by Sprang's route | `RiemannZetaValues.infinite_irrational_at_odd` | `problems/ball_rivoal_fc` | unconditional | none found (rjwalters/lean-genius states it as an `axiom`, not a proof) |
+| Erdős–Szekeres 1935: the count of powerful numbers up to x is (ζ(3/2)/ζ(3)) x^{1/2} + O(x^{1/3}), formal-conjectures' exact wording | `PowerfulNumbersDensity.asymptotic_erdos_szekeres` | `problems/powerful_fc` | unconditional | `sorry` statement only; none found |
+| Bateman–Grosswald 1958: the same count with the x^{1/3} term and error O(x^{1/6}), formal-conjectures' exact wording | `PowerfulNumbersDensity.asymptotic_bateman_grosswald` | `problems/powerful_fc` | unconditional | `sorry` statement only; none found |
+| formal-conjectures' `error_term_improvement` for powerful numbers, proved under RH (RH is an argument) | `PowerfulNumbersDensity.error_term_improvement_of_RH` | `problems/powerful_fc` | conditional | `sorry` statement only; none found |
+| Alaoglu–Erdős 1944 on colossally abundant numbers, formal-conjectures' exact wording: consecutive ratios are a prime or a product of two primes, and at most four numbers maximise σ(n)/n^{1+ε} for a given ε (both use the six exponentials theorem, vendored from carlok/six-exponentials-lean) | `CARatiosFC.alaoglu_erdos_prime_or_semiprime_ratio`, `CARatiosFC.encard_colossallyAbundant_maximizers_le_four` | `problems/ca_ratios_fc` | unconditional | `sorry` statements only; none found |
+| Refactorable numbers, three formal-conjectures statements in their exact wording: Zelinsky's Conjecture 32 (every refactorable n₀ has larger refactorable numbers in each residue class mod m; FC lists it as open), density zero (Kennedy–Cooper 1990), and no three consecutive (Zelinsky 2002, via Ljunggren's theorem, also proved here) | `RefactorableFC.zelinsky_refactorable_progression_conjecture`, `RefactorableFC.refactorable_hasDensity_zero`, `RefactorableFC.no_three_consecutive_refactorable` | `problems/refactorable_fc` | unconditional | Conjecture 32: GuillaumeBAUD-coder/open-math-agents has an earlier proof in an open pull request (number 483), so ours is second. The other two: none found |
+| El Sahili 2004: every tournament on 3n − 3 vertices contains every oriented tree on n ≥ 2 vertices (formal-conjectures' `sumner_conjecture.variants.el_sahili`; Sumner's conjecture itself, 2n − 2, is NOT proved here) | `SumnerUniversalTournamentConjecture.sumner_conjecture.variants.el_sahili` | `problems/sumner_fc` | unconditional | `sorry` statement only; open-math-agents proves a different (`sharp`) variant |
+| The Fishburn–Shepp (XYZ) inequality for linear extensions of a finite poset (Shepp 1982; the TODO in Mathlib's FourFunctions.lean) | `FishburnShepp.fishburn_shepp` | `problems/fishburn_shepp` | unconditional | none found |
+| The conditional theorems of `problems/debruijn_newman`, `problems/dbn_converse`, `problems/speiser` and `problems/rh_kpowers` applied to grh-lean's RH (de Bruijn–Newman Λ = 0, ζ' ≠ 0 left of the line, primes between consecutive powers, ...) | `RestsOnGRH.deBruijnNewmanConstant_eq_zero_onGRH` and the rest in the package table | `problems/rests_on_grh_pkgs` | RESTS_ON_GRH | see section 2 for each source theorem |
+| Washington–Yang, Robin, Lagarias, Nicolas and Solé–Planat statements applied to grh-lean's RH | `RestsOnGRHRobin.washingtonYang_onGRH`, `RestsOnGRHRobin.robinStatement_onGRH` and the rest in the package | `problems/rests_on_grh_robin` | RESTS_ON_GRH | see the package README |
+
 ## License
 
 The original work here is licensed under the [Apache License 2.0](LICENSE). Third-party files keep their own
@@ -240,7 +274,7 @@ Use GitHub's "Cite this repository" button (from [`CITATION.cff`](CITATION.cff))
   author  = {Niedzielski, Skyler},
   title   = {rh-lab: machine-checked results around the Riemann hypothesis},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.4.0},
   url     = {https://github.com/ChironTheCentaur/rh-lab-public}
 }
 ```

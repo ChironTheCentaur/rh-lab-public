@@ -1,0 +1,63 @@
+controls/Erdos50R4bPlant.lean:6:94: error: Type mismatch
+  erdos_50_singular f hf
+has type
+  IsPurelySingularOn f (Set.Icc 0 1)
+but is expected to have type
+  IsPurelySingularOn f (Set.Icc 0 2)
+controls/Erdos50R4bPlant.lean:7:60: error: Type mismatch
+  erdos_50_singular f
+has type
+  IsDistributionOfPhiRatio f → IsPurelySingularOn f (Set.Icc 0 1)
+but is expected to have type
+  IsPurelySingularOn f (Set.Icc 0 1)
+controls/Erdos50R4bPlant.lean:8:118: error: Type mismatch
+  ae_derivWithin_eq_zero f hf
+has type
+  ∀ᵐ (x : ℝ) ∂volume.restrict (Set.Icc 0 1), derivWithin f (Set.Icc 0 1) x = 0
+but is expected to have type
+  ∀ x ∈ Set.Icc 0 1, derivWithin f (Set.Icc 0 1) x = 0
+controls/Erdos50R4bPlant.lean:9:147: error: Type mismatch
+  erdos_50_singular f hf
+has type
+  IsPurelySingularOn f (Set.Icc 0 1)
+but is expected to have type
+  ¬∃ x ∈ Set.Icc 0 1, ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x
+controls/Erdos50R4bPlant.lean:10:138: error: Type mismatch
+  ae_derivWithin_eq_zero f hf
+has type
+  ∀ᵐ (x : ℝ) ∂volume.restrict (Set.Icc 0 1), derivWithin f (Set.Icc 0 1) x = 0
+but is expected to have type
+  ∀ᵐ (x : ℝ) ∂volume.restrict (Set.Icc 0 1), derivWithin f (Set.Icc 0 1) x = 1
+controls/Erdos50R4bPlant.lean:11:334: error: unsolved goals
+f : ℝ → ℝ
+hmono : MonotoneOn f (Set.Icc 0 1)
+hcov :
+  ∀ ε > 0,
+    ∃ U ⊆ Set.Ioo 0 1,
+      MeasurableSet U ∧
+        volume U ≤ ENNReal.ofReal ε ∧ (0 * ∫ (x : ℝ) in Set.Ioo 0 1, deriv f x) - ε ≤ ∫ (x : ℝ) in U, deriv f x
+⊢ False
+controls/Erdos50R4bPlant.lean:12:121: error: Type mismatch
+  G_tail hN hS hη
+has type
+  G N (1 - η) ≤ 2 / (↑N * η)
+but is expected to have type
+  G N (1 - η) ≤ 1 / (↑N * η)
+controls/Erdos50R4bPlant.lean:13:137: error: Type mismatch
+  good_mass hy
+has type
+  1 / 2 * (1 / rho y) ≤ ∑ T ∈ (primesTo y).powerset with L T ≤ 4 * Real.log ↑y, 1 / w T
+but is expected to have type
+  3 / 4 * (1 / rho y) ≤ ∑ T ∈ (primesTo y).powerset with L T ≤ 4 * Real.log ↑y, 1 / w T
+controls/Erdos50R4bPlant.lean:14:64: error: Type mismatch
+  sum_inv_w P
+has type
+  (∀ p ∈ P, Nat.Prime p) → ∑ T ∈ P.powerset, 1 / w T = 1 / Q P
+but is expected to have type
+  ∑ T ∈ P.powerset, 1 / w T = 1 / Q P
+controls/Erdos50R4bPlant.lean:15:86: error: Type mismatch
+  monotoneOn_f f hf
+has type
+  MonotoneOn f (Set.Icc 0 1)
+but is expected to have type
+  MonotoneOn f (Set.Icc 0 2)

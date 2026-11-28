@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the whole file, with two proof edits: from AlexKontorovich/PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit 127b50e33f6033e2147921167a117af96d9ba4ea,
+  file `PrimeNumberTheoremAnd/IEANTN/HadamardLogDerivative.lean`.
+  Copyright its contributors (the PrimeNumberTheoremAnd project). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 /- VENDORED from PrimeNumberTheoremAnd (github.com/AlexKontorovich/PrimeNumberTheoremAnd, Apache-2.0),
    file PrimeNumberTheoremAnd/IEANTN/HadamardLogDerivative.lean at commit 127b50e33f6033e2147921167a117af96d9ba4ea.
    PNT+'s root module does not import this file, so PNT+ itself never builds it, and at that commit it does not

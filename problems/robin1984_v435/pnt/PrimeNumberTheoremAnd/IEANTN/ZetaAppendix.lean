@@ -1,3 +1,8 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: file `PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean` of AlexKontorovich/PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit 127b50e33f6033e2147921167a117af96d9ba4ea.
+Copyright: its authors; the upstream copyright and author lines, where the file has them, are kept below.
+Licensed under the Apache License, Version 2.0 (`problems/robin1984_v435/pnt/LICENSE.PrimeNumberTheoremAnd`).
+Changed by rh-lab in 2026: proof edits in `fix_v435.py`. -/
 import Architect
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Order.Ring.Star

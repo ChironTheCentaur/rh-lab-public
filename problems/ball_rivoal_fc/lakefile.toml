@@ -1,0 +1,25 @@
+name = "BallRivoalFC"
+version = "0.1.0"
+defaultTargets = ["BallRivoalFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# formal-conjectures RiemannZetaValues.infinite_irrational_at_odd (Rivoal / Ball–Rivoal), by Sprang's elementary route.
+# Rung 1 needs Mathlib only; same Mathlib pin as lean_classics (56a00585). Later rungs add LeanClassics (for ψ ~ x).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# Rung R5: d_n ≤ e^{(1+ε)n} needs ψ(x) ~ x (Mathlib's Chebyshev bound ψ ≤ log 4·x + O(√x log x) gives only
+# d_n ≤ 4^{n+o(n)}, and Sprang §3 needs C < 4). Source: LeanClassics.PNT.psi_isEquivalent (zeta23's vendored
+# PNT+ MediumPNT), same Lean and Mathlib pins. Only BallRivoalFC.DnGrowth imports it.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "BallRivoalFC"

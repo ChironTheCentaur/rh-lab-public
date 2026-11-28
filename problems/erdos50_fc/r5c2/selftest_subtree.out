@@ -1,0 +1,24 @@
+case js=6 je=10 M=0 tau=0.3: roots alive at end 4, certified g=1 roots 4, g=1.5 roots 1, hazard keys 8
+case js=6 je=10 M=0 tau=0.7: roots alive at end 4, certified g=1 roots 4, g=1.5 roots 3, hazard keys 8
+case js=6 je=9 M=1 tau=0.3: roots alive at end 0, certified g=1 roots 0, g=1.5 roots 0, hazard keys 2
+case js=6 je=9 M=1 tau=0.7: roots alive at end 3, certified g=1 roots 3, g=1.5 roots 3, hazard keys 6
+case js=6 je=8 M=2 tau=0.3: roots alive at end 0, certified g=1 roots 0, g=1.5 roots 0, hazard keys 0
+case js=6 je=8 M=2 tau=0.7: roots alive at end 2, certified g=1 roots 2, g=1.5 roots 2, hazard keys 4
+case js=7 je=10 M=0 tau=0.3: roots alive at end 12, certified g=1 roots 12, g=1.5 roots 5, hazard keys 7
+case js=7 je=10 M=0 tau=0.7: roots alive at end 13, certified g=1 roots 13, g=1.5 roots 13, hazard keys 10
+case js=7 je=9 M=1 tau=0.3: roots alive at end 6, certified g=1 roots 5, g=1.5 roots 2, hazard keys 4
+case js=7 je=9 M=1 tau=0.7: roots alive at end 11, certified g=1 roots 11, g=1.5 roots 11, hazard keys 4
+case js=7 je=8 M=2 tau=0.3: roots alive at end 2, certified g=1 roots 2, g=1.5 roots 2, hazard keys 2
+case js=7 je=8 M=2 tau=0.7: roots alive at end 11, certified g=1 roots 11, g=1.5 roots 10, hazard keys 2
+case js=6 je=9 M=3 tau=0.7: roots alive at end 1, certified g=1 roots 0, g=1.5 roots 0, hazard keys 5
+case js=6 je=9 M=3 tau=3/sqrt(j): roots alive at end 1, certified g=1 roots 1, g=1.5 roots 0, hazard keys 5
+case js=6 je=8 M=4 tau=0.7: roots alive at end 0, certified g=1 roots 0, g=1.5 roots 0, hazard keys 1
+case js=6 je=8 M=4 tau=3/sqrt(j): roots alive at end 1, certified g=1 roots 1, g=1.5 roots 0, hazard keys 2
+case js=7 je=10 M=0 tau=3/sqrt(j): roots alive at end 14, certified g=1 roots 13, g=1.5 roots 13, hazard keys 10
+case js=7 je=9 M=1 tau=3/sqrt(j): roots alive at end 12, certified g=1 roots 12, g=1.5 roots 12, hazard keys 6
+case js=7 je=8 M=2 tau=3/sqrt(j): roots alive at end 12, certified g=1 roots 12, g=1.5 roots 11, hazard keys 3
+plant P1 root off by one caught in 18 of 19 cases
+plant P2 band rounding caught in 19 of 19 cases
+plant P3 child 2k twice caught in 11 of 19 cases
+plant P4 verdict swapped caught in 14 of 19 cases
+SELFTEST PASS

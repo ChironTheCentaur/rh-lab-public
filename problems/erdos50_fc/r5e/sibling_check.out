@@ -1,0 +1,27 @@
+# R5e sibling check: j=32 h=2^-32 L=1 theta=0.72 sample=40000 of 2611259 candidate-range m (seed 20261127)
+# r = h P(m)^2/log P(m); cells = candidate cells of sampled m; inJ = fraction with a top sibling in J;
+# meanN = mean number of top siblings in N_j(J) (3 cells)
+r bin             cells      inJ    meanN
+[0,0.03)         228023    0.002    0.005
+[0.03,0.1)        18125    0.053    0.157
+[0.1,0.3)         14885    0.175    0.534
+[0.3,1)           12115    0.470    1.677
+[1,3)              8895    0.862    5.260
+[3,10)             7247    0.997   16.778
+[10,inf)           6961    1.000   83.275
+m with cells 32884; cells 296251; Lambda-weighted fraction of cells with a top sibling in J: 0.106
+C1 per-m bound: violations 0 of 32884, worst lhs/bound 0.3533
+cells with P^2 d_m > 1: fraction 0.415;  cells with P^2 d_m <= 1: 173282, fraction with a top sibling in N_j: 0.0000
+C2 per-m total for P^2 d_m <= 1: max 0 (bound 14), violations 0
+# Dickman transfer: x, alpha, fraction of squarefree m with phi(m) in (x/2,x] and P(m) > x^alpha, log(1/alpha)
+  262144 0.55 0.7268 0.5978
+  262144 0.60 0.6413 0.5108
+  262144 0.70 0.4878 0.3567
+  262144 0.80 0.3534 0.2231
+  262144 0.90 0.2377 0.1054
+ 2097152 0.55 0.7092 0.5978
+ 2097152 0.60 0.6234 0.5108
+ 2097152 0.70 0.4693 0.3567
+ 2097152 0.80 0.3381 0.2231
+ 2097152 0.90 0.2192 0.1054
+SIBCHECK PASS

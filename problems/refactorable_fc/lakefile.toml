@@ -1,0 +1,16 @@
+name = "RefactorableFC"
+version = "0.1.0"
+defaultTargets = ["RefactorableFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# formal-conjectures RefactorableNumber statements (Zelinsky Conj. 32, Kennedy–Cooper density 0) in FC wording.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "RefactorableFC"

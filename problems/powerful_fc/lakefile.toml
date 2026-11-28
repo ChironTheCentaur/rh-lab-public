@@ -1,0 +1,17 @@
+name = "PowerfulFC"
+version = "0.1.0"
+defaultTargets = ["PowerfulFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# FC PowerfulNumbersDensity (Erdős–Szekeres, Bateman–Grosswald) in formal-conjectures' exact wording.
+# Own package so that lean_classics batches are unchanged; Mathlib comes from lean_classics.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "PowerfulFC"

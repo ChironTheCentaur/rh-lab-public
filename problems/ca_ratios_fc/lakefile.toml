@@ -1,0 +1,21 @@
+name = "CARatiosFC"
+version = "0.1.0"
+defaultTargets = ["SixExponentials", "CARatiosFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Alaoglu-Erdos 1944 + six exponentials: consecutive colossally abundant ratios and the four-maximizer bound,
+# in formal-conjectures' exact wording. Own package; Mathlib comes from lean_classics (same pin as the vendored
+# six exponentials development, carlok/six-exponentials-lean b42d65be, see vendor/SOURCE.txt).
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "SixExponentials"
+
+[[lean_lib]]
+name = "CARatiosFC"

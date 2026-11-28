@@ -1,3 +1,8 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: file `Robin1984/Mathlib/MeasureTheory/Integral/IntervalIntegral/TailReweight.lean` of kimihiro64/Robin1984 (https://github.com/kimihiro64/Robin1984), commit acab1a31f31e0499518a4416b63281e0b4838f9c.
+Copyright: its authors; the upstream copyright and author lines, where the file has them, are kept below.
+Licensed under the Apache License, Version 2.0 (`problems/robin1984_v435/LICENSE.Robin1984`).
+Changed by rh-lab in 2026: ported to Lean v4.35.0 / Mathlib 56a00585 by the proof edit in `fix_v435.py`. -/
 /-
 Copyright (c) 2026 Jonas Whidden. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

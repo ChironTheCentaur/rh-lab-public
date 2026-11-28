@@ -1,0 +1,22 @@
+e^-gamma            = 0.561459483567
+1 - e^-gamma        = 0.438540516433
+zeta2 zeta3/zeta6   = 1.94359643682 (classical: #{m: phi(m) <= x} ~ this * x)
+3 * that * e^-gamma = 3.27375195504
+
+Model hazard scale H = 3*2^M/(tau*j) (unknown O(1) factor 1/L') vs certified pooled hazard of the BAND-CERTIFIED
+certified-alive parents (n of N: N = all certified-alive parents at levels js..je-1), rows sorted by H:
+| M | tau | H at j=20 | j where H = 1/2 | phi pooled hazard, certified enclosure | mix pooled hazard |
+|---|---|---|---|---|---|
+| 0 | 1.0 | 0.15 | 6 | [0.04, 0.12] (n=10999 of 12823) | [0.01, 0.01] (n=19906 of 19927) |
+| 0 | 0.5 | 0.30 | 12 | [0.11, 0.37] (n=4215 of 4680) | [0.02, 0.02] (n=17850 of 17854) |
+| 0 | 1.5/sqrt(j) | 0.45 | 16 | [0.23, 0.51] (n=1758 of 1862) | [0.03, 0.04] (n=16307 of 16307) |
+| 2 | 1.0 | 0.60 | 24 | [0.17, 0.29] (n=1801 of 1851) | [0.03, 0.03] (n=4339 of 4339) |
+| 2 | 0.5 | 1.20 | 48 | [0.35, 0.59] (n=363 of 369) | [0.05, 0.06] (n=3560 of 3560) |
+| 2 | 1.5/sqrt(j) | 1.79 | 256 | [0.65, 0.83] (n=87 of 88) | [0.09, 0.10] (n=3089 of 3089) |
+| 4 | 1.0 | 2.40 | 96 | [0.47, 0.60] (n=165 of 166) | [0.07, 0.07] (n=724 of 724) |
+| 4 | 0.5 | 4.80 | 192 | [0.90, 1.00] (n=5 of 5) | [0.13, 0.16] (n=539 of 539) |
+| 4 | 1.5/sqrt(j) | 7.16 | 4096 | no parents (N=0) | [0.21, 0.23] (n=430 of 430) |
+
+Certified inversions of the H order (H_a < H_b but hazard_a certified > hazard_b: lo_a > hi_b):
+  phi: M=2 tau=1.5/sqrt(j) (H=1.79) [0.649, 0.828]  >  M=4 tau=1.0 (H=2.40) [0.467, 0.603]
+  mix: M=2 tau=1.5/sqrt(j) (H=1.79) [0.085, 0.100]  >  M=4 tau=1.0 (H=2.40) [0.069, 0.074]

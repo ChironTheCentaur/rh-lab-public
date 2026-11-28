@@ -1,0 +1,7 @@
+/home/user/jobs/g1/check/G1Plant.lean:38:2: error: Type mismatch
+  frequently_rate
+has type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n + κc ↑n * √↑n / Real.log ↑n < ↑n.primeCounting
+but is expected to have type
+  ∃ᶠ (n : ℕ) in atTop, Li ↑n + κc ↑n * √↑n / Real.log ↑n > ↑n.primeCounting
+rc=1

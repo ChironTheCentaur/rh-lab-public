@@ -1,0 +1,34 @@
+controls/AtlasBridgePlant.lean:9:84: error: Type mismatch
+  franel_landau
+has type
+  RiemannHypothesis ↔
+    ∀ (ε : ℝ),
+      0 < ε →
+        (fun N => ∑ k, (↑((Farey.fareySeq N).get k) - ↑↑k / ↑((Farey.fareySeq N).length - 1)) ^ 2) =O[Filter.atTop]
+          fun N => ↑N ^ (-1 + ε)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ (ε : ℝ), 0 < ε → (fun N => atlasSum N) =O[Filter.atTop] fun N => ↑N ^ (-2 + ε)
+controls/AtlasBridgePlant.lean:11:62: error: Type mismatch
+  atlasSum_eq_D2 N
+has type
+  atlasSum N = LeanClassics.Farey.D2 N
+but is expected to have type
+  atlasSum N = LeanClassics.Farey.D2 N + 1
+controls/AtlasBridgePlant.lean:13:86: error: Type mismatch
+  card_fareyFinset hN
+has type
+  (Farey.fareyFinset N).card = LeanClassics.Farey.Φ N + 1
+but is expected to have type
+  (Farey.fareyFinset N).card = LeanClassics.Farey.Φ N
+controls/AtlasBridgePlant.lean:16:2: error: Type mismatch
+  riemannZeta_ne_zero_of_classical_zero_free_region
+has type
+  ∃ c, 0 < c ∧ ∀ (s : ℂ), s ≠ 1 → 1 - c / Real.log (2 + |s.im|) < s.re → riemannZeta s ≠ 0
+but is expected to have type
+  ∀ (s : ℂ), s ≠ 1 → 1 - 1 / Real.log (2 + |s.im|) < s.re → riemannZeta s ≠ 0
+controls/AtlasBridgePlant.lean:19:2: error: Type mismatch
+  riemannZeta_ne_zero_of_classical_zero_free_region
+has type
+  ∃ c, 0 < c ∧ ∀ (s : ℂ), s ≠ 1 → 1 - c / Real.log (2 + |s.im|) < s.re → riemannZeta s ≠ 0
+but is expected to have type
+  ∃ c, 0 < c ∧ ∀ (s : ℂ), 1 - c / Real.log (2 + |s.im|) < s.re → riemannZeta s ≠ 0

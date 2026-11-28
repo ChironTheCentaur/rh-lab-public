@@ -1,0 +1,38 @@
+# R5g level census: j, L = 1, theta = 0.72; fractions are over candidate pairs (m, J)
+## j=20 h=2^-20 X0=1697 candidates m=1345 pairs=7118
+S_j(1) pairs 6116 (fraction 0.8592 of pairs)
+among S_j(1) pairs: max_{q<P} r_q > 1: 0.1239   > 5: 0.0000   omega(m)=1 (no lower level): 0.1171
+  argmax at the 2-th largest prime (r > 1): 0.1189
+  argmax at the 3-th largest prime (r > 1): 0.0051
+  argmax at the 4-th largest prime (r > 1): 0.0000
+  argmax at the 5-th largest prime (r > 1): 0.0000
+  argmax at the >= 6-th largest prime (r > 1): 0.0000
+C1 sympy triples equal: True (subsample 1345, ranks compared 230, mismatching m 0);  C2 cell sets equal: True (7118 vs 7118);  C3 top-level identity max rel err 6.7e-16
+## j=24 h=2^-24 X0=18531 candidates m=15071 pairs=97889
+S_j(1) pairs 65921 (fraction 0.6734 of pairs)
+among S_j(1) pairs: max_{q<P} r_q > 1: 0.1047   > 5: 0.0000   omega(m)=1 (no lower level): 0.0076
+  argmax at the 2-th largest prime (r > 1): 0.0470
+  argmax at the 3-th largest prime (r > 1): 0.0578
+  argmax at the 4-th largest prime (r > 1): 0.0000
+  argmax at the 5-th largest prime (r > 1): 0.0000
+  argmax at the >= 6-th largest prime (r > 1): 0.0000
+C1 sympy triples equal: True (subsample 3000, ranks compared 732, mismatching m 0);  C2 cell sets equal: True (13253 vs 13253);  C3 top-level identity max rel err 6.7e-16
+## j=28 h=2^-28 X0=215154 candidates m=176768 pairs=1366481
+S_j(1) pairs 851210 (fraction 0.6229 of pairs)
+among S_j(1) pairs: max_{q<P} r_q > 1: 0.2511   > 5: 0.0000   omega(m)=1 (no lower level): 0.0000
+  argmax at the 2-th largest prime (r > 1): 0.2053
+  argmax at the 3-th largest prime (r > 1): 0.0451
+  argmax at the 4-th largest prime (r > 1): 0.0007
+  argmax at the 5-th largest prime (r > 1): 0.0000
+  argmax at the >= 6-th largest prime (r > 1): 0.0000
+C1 sympy triples equal: True (subsample 3000, ranks compared 891, mismatching m 0);  C2 cell sets equal: True (15710 vs 15710);  C3 top-level identity max rel err 7.8e-16
+## j=32 h=2^-32 X0=2611403 candidates m=2148817 pairs=19385766
+S_j(1) pairs 11584379 (fraction 0.5976 of pairs)
+among S_j(1) pairs: max_{q<P} r_q > 1: 0.3462   > 5: 0.0035   omega(m)=1 (no lower level): 0.0000
+  argmax at the 2-th largest prime (r > 1): 0.3306
+  argmax at the 3-th largest prime (r > 1): 0.0053
+  argmax at the 4-th largest prime (r > 1): 0.0103
+  argmax at the 5-th largest prime (r > 1): 0.0000
+  argmax at the >= 6-th largest prime (r > 1): 0.0000
+C1 sympy triples equal: True (subsample 3000, ranks compared 999, mismatching m 0);  C2 cell sets equal: True (18061 vs 18061);  C3 top-level identity max rel err 8.9e-16
+LEVCHECK PASS

@@ -1,0 +1,17 @@
+name = "Erdos890OmegaFC"
+version = "0.1.0"
+defaultTargets = ["Erdos890OmegaFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Erdős 890 variant omega_limsup (limsup ω(n) log log n / log n = 1) in formal-conjectures' exact wording.
+# Own package so that lean_classics batches are unchanged; Mathlib (and RobinMertensExplicit) come from lean_classics.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "Erdos890OmegaFC"

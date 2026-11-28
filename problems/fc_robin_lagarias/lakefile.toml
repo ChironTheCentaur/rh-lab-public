@@ -1,0 +1,22 @@
+name = "FCRobinLagarias"
+version = "0.1.0"
+defaultTargets = ["FCRobinLagarias"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Robin1984 (kimihiro64/Robin1984 acab1a3 ported to Lean v4.35.0 / Mathlib 56a00585): Robin's criterion, both directions.
+[[require]]
+name = "Robin1984V435"
+path = "../robin1984_v435"
+
+# LeanClassics (same Lean / Mathlib / leancert pins): formal-conjectures definitions copied verbatim (FCRHDefs),
+# Robin.lean (Lagarias from Robin, pointwise) and RobinFinite (small n), for the Lagarias rungs.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "FCRobinLagarias"

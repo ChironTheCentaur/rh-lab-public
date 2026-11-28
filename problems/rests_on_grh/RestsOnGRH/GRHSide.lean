@@ -57,11 +57,4 @@ theorem norm_LFunction_one_ge_rpow_of_oai_onGRH {q : ℕ} [NeZero q]
     LeanClassics.SiegelEffective.Csieg (7 / 8) (1 / 4) ε * (q : ℝ) ^ (-ε) ≤ ‖χ.LFunction 1‖ :=
   LeanClassics.SiegelEffective.norm_LFunction_one_ge_rpow_of_oai oaiDirichletSevenEighths_onGRH hχ hε
 
-/-- Siegel's ∃-form, resting on grh-lean (witness `Csieg (7/8) (1/4) ε`). -/
-theorem exists_siegel_constant_onGRH {ε : ℝ} (hε : 0 < ε) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
-      C * (q : ℝ) ^ (-ε) ≤ ‖χ.LFunction 1‖ :=
-  ⟨_, LeanClassics.SiegelEffective.Csieg_pos _ _ _, fun _ _ _ hχ =>
-    norm_LFunction_one_ge_rpow_of_oai_onGRH hχ hε⟩
-
 end RestsOnGRH

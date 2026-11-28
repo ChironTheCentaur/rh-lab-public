@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* definitions and the statement of `sytCount_mul_prod_hookLength`, verbatim: from facebookresearch/atlas-lean (https://github.com/facebookresearch/atlas-lean), commit 5e526a1dd744fe262b3de56823352171328f275d,
+  files `WantedExt/Combinatorics/YoungTableaux/HookLengthWanted.lean`, `MathlibExt/Combinatorics/SymmetricFunctionsYoungTableaux.lean`, `MathlibExt/Combinatorics/YoungTableaux/HookLength.lean`.
+  Copyright (c) Meta Platforms, Inc. and affiliates. Licensed under atlas-lean's LICENSE, the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 import GraphClassics.HookLength
 import Mathlib.SetTheory.Cardinal.Finite
 

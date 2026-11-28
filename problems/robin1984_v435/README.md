@@ -18,7 +18,9 @@ our own still on 4.33.1, and they were there only because Robin1984 was.
    the fork added. Both LICENSE files are kept.
 2. `python3 -I fix_v435.py DIR`: 12 counted rules in 7 files, all inside proofs or import lines, plus 13 comment-only
    rules that mark PNT+'s own placeholder `sorry` lines for the no-sorry guard (see the build-log note below). Each rule must hit
-   exactly its count, or nothing is written. The docstring lists them; in short: two missing Mathlib imports
+   exactly its count, or nothing is written. One regex rule (`RE_RULES`, 2026-11-26) renames the fork's root-level
+   `nabla` in `Wiener.lean` to `wienerNabla` (26 whole-word hits, all in that file): grh-lean (`Main`'s closure) declares
+   a different root-level `nabla`, so without the rename no module can import both Robin1984 and grh-lean. The docstring lists them; in short: two missing Mathlib imports
    (`exchange_radius`, `AnalyticAt.re_ofReal`), a trailing `simp` with no goal left, a `simp` that no longer closes a
    `tsum` real-part goal, the
    `NullMeasurableSet` indicator lemma, one lambda binder type, `linear_combination'` (gone from Mathlib) at two sites,

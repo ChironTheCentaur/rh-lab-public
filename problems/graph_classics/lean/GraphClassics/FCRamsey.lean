@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* two definitions and four statements, verbatim: from google-deepmind/formal-conjectures (https://github.com/google-deepmind/formal-conjectures), commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53,
+  files `FormalConjectures/Wikipedia/RamseyNumbers.lean`, `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean`.
+  Copyright 2025-2026 The Formal Conjectures Authors (Google DeepMind). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 import GraphClassics.Ramsey
 import GraphClassics.SmallRamsey
 import Mathlib.Combinatorics.SimpleGraph.Copy

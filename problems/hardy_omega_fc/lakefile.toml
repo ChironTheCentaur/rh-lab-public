@@ -1,0 +1,18 @@
+name = "HardyOmegaFC"
+version = "0.1.0"
+defaultTargets = ["HardyOmegaFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Hardy (1916): the Dirichlet divisor error is not o(x^{1/4}), in formal-conjectures' exact wording
+# (`DirichletDivisorProblem.divisor_error_hardy`). Own package so that lean_classics batches are unchanged;
+# Mathlib and the rest come from lean_classics (its Mathlib and Zeta23 pins).
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "HardyOmegaFC"

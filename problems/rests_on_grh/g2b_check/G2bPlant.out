@@ -1,0 +1,13 @@
+G2bPlant.lean:10:2: error: Type mismatch
+  RhSiegel.exists_siegel_constant hε
+has type
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+        χ ≠ 1 → C * ↑q ^ (-ε) ≤ ‖DirichletCharacter.LFunction χ 1‖
+but is expected to have type
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+        χ ≠ 1 → C * ↑q ^ (-ε) ≥ ‖DirichletCharacter.LFunction χ 1‖
+rc=1

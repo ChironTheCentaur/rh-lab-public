@@ -1,0 +1,3 @@
+real: 14554 (poset, x, y, z) cases n<=N=4; violations 0; reversed inequality false in 2042
+planted (B event flipped to sigma(x) > sigma(z)): violations 2042
+PASS

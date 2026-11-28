@@ -25,15 +25,6 @@
 'RestsOnGRH.zeta_one_line_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.Nsigma_eq_zero_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.card_squarefree_sub_le_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.frequently_Li_add_lt_primeCounting_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.frequently_Li_lt_primeCounting_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.frequently_Li_add_sqrt_lt_primeCounting_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.frequently_primeCounting_lt_Li_sub_sqrt_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.frequently_rate_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.frequently_rate_lower_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.exists_theta_gt_rate_sq_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.exists_theta_lt_rate_sq_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.theta_gt_rate_sq_sharp_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.nymanWeighted_exponent_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.nyman_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.volchkovIntegral_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,11 +42,10 @@
 'RestsOnGRH.psiAP_le_of_oai_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.lZeroFreeRight_of_oai_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RestsOnGRH.norm_LFunction_one_ge_rpow_of_oai_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RestsOnGRH.exists_siegel_constant_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-AUDIT PASS: 54 declarations, axioms a subset of [propext, Classical.choice, Quot.sound]
+AUDIT PASS: 44 declarations, axioms a subset of [propext, Classical.choice, Quot.sound]
 d7995a988ec337bdcdce13c74b10d5ccdfe4fb9237df25e83566a2a6e9e6c194  RestsOnGRH/Basic.lean
-5967971fecbca8b8c0c49cd34b8e2052a669b2e39e71b5b569b7a48873f94a9d  RestsOnGRH/GRHSide.lean
-0edc8de968fef50fad263adac8f4c79e20481869343f00bbefe3269d99c26fa5  RestsOnGRH/SectionA.lean
+c89d47b1f7a930be9592287a7e17caf4c31c4131bac503300fa0f88db7cdfcd6  RestsOnGRH/GRHSide.lean
+3242c60a179be03f4bb356514671d314d86b4a1e20186dfc892e7865fd718130  RestsOnGRH/SectionA.lean
 76654860845b638699628611c50aec68827de4e7de3dbb98d5a6bfd4adfe83ef  RestsOnGRH/SectionB.lean
 5e1b1497673ff7d2ae4e4f9ca971c86c1419fcd11c5c1277443cf9f36a2c155f  RestsOnGRH.lean
 eea52853ac76a1345b002b5d83ce6bcb360eadb7cda789cb8927ab78c03a2fab  lake-manifest.json

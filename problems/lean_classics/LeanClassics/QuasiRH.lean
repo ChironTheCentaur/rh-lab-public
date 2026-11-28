@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the statement text of `OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re`: from openai/math (https://github.com/openai/math), commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb,
+  file `lean/ComparatorChallenges/QuasiRiemannHypothesis.lean`.
+  Copyright its authors (openai/math). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 /-
 **Corollaries of a zero-free half-plane, at b = 7/8 and at Liu's B_new.**
 

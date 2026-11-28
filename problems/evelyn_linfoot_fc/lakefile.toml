@@ -1,0 +1,17 @@
+name = "EvelynLinfootFC"
+version = "0.1.0"
+defaultTargets = ["EvelynLinfootFC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Evelyn–Linfoot 1931 (E(x) = Q(x) − 6x/π² is not o(x^{1/4})) in formal-conjectures' exact wording
+# (Erdos969.erdos_969.variants.evelyn_linfoot). Own package so that lean_classics batches are unchanged.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "EvelynLinfootFC"

@@ -1,0 +1,1 @@
+facebookresearch/atlas-lean fa0c80339f814f6d7e0018b1692f003bce57cb86 WantedExt/Combinatorics/Enumerative/JensenPolynomialsWrightCircleWanted.lean sha256 50c0021c38df794354ede8ea556679107e04b7abe89aa9486c54f3a68869b6d3

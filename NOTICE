@@ -15,8 +15,29 @@ licenses and copyright notices, which are kept next to them. They are not relice
 * Sidon (TomasOrtega), Apache-2.0: a Lake dependency of problems/mills_uncond, fetched at build time, not included.
 * Frontier (Apache-2.0) and Teal (MIT, Copyright (c) 2026 Thomas Lince): problems/af_lean/**/Vendor/.
 * openai-zeta-proof-check (MIT, Copyright (c) 2026 Dave Goldblatt): problems/qrh1/raw/t7/goldblatt/.
+* six-exponentials-lean (Carlo Perassi, carlok/six-exponentials-lean @ b42d65be), Apache-2.0:
+  problems/ca_ratios_fc/SixExponentials* (vendor/LICENSE.six-exponentials, vendor/SOURCE.txt).
+* formal-conjectures (The Formal Conjectures Authors, Google DeepMind), Apache-2.0: statements and definitions
+  copied verbatim into the *_fc packages and others, marked in each file's header.
+* atlas-lean (facebookresearch/atlas-lean, Copyright (c) Meta Platforms, Inc. and affiliates), Apache-2.0 (its
+  LICENSE also states that the codebase is not intended for use to train, fine-tune, distill, evaluate, or otherwise
+  develop ML models): definitions and statements copied verbatim into problems/partitions_jensen,
+  problems/graph_classics and problems/lean_classics (AtlasFranel, AtlasZeroFree), each file naming source and commit.
+* DrMurphyIsIn/Arda, Apache-2.0: problems/speiser/SpeiserLean/Vendor/ArdaDlvpTheta.lean and
+  problems/lean_classics/LeanClassics/ArdaDigamma.lean (verbatim), problems/lean_classics/LeanClassics/DHEMZeta*.lean
+  (ported), each file naming source and commit.
+* openai/math, Apache-2.0: statement text in problems/lean_classics/LeanClassics/QuasiRH.lean and SiegelExplicit.lean
+  and problems/dbn_converse/DbnConverse/StripBound.lean.
+* PrimeNumberTheoremAnd excerpts (definitions, statements and proofs, each file naming source and commit) in
+  problems/lean_classics (PNTPlus*, Ramanujan*), problems/dbn_converse and problems/speiser/SpeiserLean/Vendor/.
+* diaz-modulus-lean (carlok), Apache-2.0: carried inside the six-exponentials-lean copy (SXDefs.lean says so).
 * Mathlib and the Lean toolchain packages (Apache-2.0; Cli is MIT) are fetched at build time, not included,
   except excerpts under problems/mathlib_upstream/ and problems/qrh1/raw/mathlib/, which keep Mathlib's license.
 * Files saved for audit or comparison under */raw/, */incumbents/ and rh/work/ (for example copies of
   openai/math and other public repositories, and API responses) belong to their authors. They are kept as
   records of what was checked, not offered under LICENSE.
+
+Files copied from another repository are marked as follows. A file we changed carries an "rh-lab modification
+notice" (Apache-2.0 section 4(b)) naming its source file, repository, commit and licence; a byte-identical copy keeps
+its own header, and its package README names the source repository and commit. A file of ours that contains another repository's text
+carries an "rh-lab attribution notice" naming the source file, repository, commit, copyright holder and licence.

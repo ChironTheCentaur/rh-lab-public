@@ -1,0 +1,15 @@
+# R5f constants (mpmath, dps=30); theta from r5d/constants_r5d.out; c_top, own_frac recomputed, equal to r5e/constants_r5e.out
+theta            0.72
+beta_coef        2.2543
+jR_L1            2.123
+jR_L1_int        3
+propR_k3         34
+c_top            3.7098
+c_top34          126.13
+c_top34_own      411.1
+loglog2          -0.3665
+j_half           6974
+propR_j32        39.8
+U_K8             4
+E_cut            0.20
+markov           5

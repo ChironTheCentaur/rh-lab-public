@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the proof of `localCountChi_uniform_proof`, copied with its constant named: from anthropics/zeta-23-lean (https://github.com/anthropics/zeta-23-lean), commit e1a4e6508154ea59f030480661590a9fe3018011,
+  file `zeta23/Zeta23/ThmE/LocalCountChi.lean`.
+  Copyright (c) 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 /-
 **Named constants for the explicit Siegel-Walfisz chain (Siegel–Walfisz from a Dirichlet half-plane).** The ∃-constants of
 `SiegelWalfiszUniform.psiChi_le_uniform` (rung 2) and `SiegelWalfiszAP.psiAP_le` (rung 3) as numerals.

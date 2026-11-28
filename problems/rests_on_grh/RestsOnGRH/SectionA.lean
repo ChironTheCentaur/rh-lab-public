@@ -7,6 +7,12 @@ import Main
 
 Each theorem applies a LeanClassics `RiemannHypothesis → X` theorem to grh-lean's `riemannHypothesis`. Statements
 are copied from the conditional theorems with `hRH` removed; hypotheses other than RH (e.g. `ELI2`) are kept.
+
+Retired 2026-11-26 (G1): the nine π-vs-Li and Littlewood θ wrappers (`frequently_Li_add_lt_primeCounting`,
+`frequently_Li_lt_primeCounting`, `frequently_Li_add_sqrt_lt_primeCounting`, `frequently_primeCounting_lt_Li_sub_sqrt`,
+`frequently_rate`, `frequently_rate_lower`, `exists_theta_gt_rate_sq`, `exists_theta_lt_rate_sq`,
+`theta_gt_rate_sq_sharp`, each `_onGRH`). LeanClassics proves each statement without RH (RH / ¬RH split), so they never
+needed grh-lean; see the "Superseded" table in the package README.
 -/
 
 open Filter Topology Asymptotics Complex
@@ -146,75 +152,6 @@ theorem card_squarefree_sub_le_onGRH :
       |((((Ioc 0 N).filter Squarefree).card : ℕ) : ℝ) - 6 * N / π ^ 2| ≤
         C * (N : ℝ) ^ ((2 : ℝ) / 5 + ε) :=
   LeanClassics.SquarefreeRH.card_squarefree_sub_le_of_RH riemannHypothesis
-end
-
-section
-open LeanClassics.PiLiIngham
-open LeanClassics.PiLiOmegaPM (Li)
-theorem frequently_Li_add_lt_primeCounting_onGRH (a : ℝ) :
-    ∃ᶠ n : ℕ in atTop, Li n + a < Nat.primeCounting n :=
-  LeanClassics.PiLiIngham.frequently_Li_add_lt_primeCounting_of_RH riemannHypothesis a
-
-theorem frequently_Li_lt_primeCounting_onGRH :
-    ∃ᶠ n : ℕ in atTop, Li n < Nat.primeCounting n :=
-  LeanClassics.PiLiIngham.frequently_Li_lt_primeCounting_of_RH riemannHypothesis
-end
-
-section
-open LeanClassics.PiLiSqrt
-open LeanClassics.PiLiOmegaPM (Li)
-theorem frequently_Li_add_sqrt_lt_primeCounting_onGRH (K : ℝ) :
-    ∃ᶠ n : ℕ in atTop, Li n + K * √(n : ℝ) / Real.log n < Nat.primeCounting n :=
-  LeanClassics.PiLiSqrt.frequently_Li_add_sqrt_lt_primeCounting_of_RH riemannHypothesis K
-
-theorem frequently_primeCounting_lt_Li_sub_sqrt_onGRH (K : ℝ) :
-    ∃ᶠ n : ℕ in atTop, (Nat.primeCounting n : ℝ) < Li n - K * √(n : ℝ) / Real.log n :=
-  LeanClassics.PiLiSqrt.frequently_primeCounting_lt_Li_sub_sqrt_of_RH riemannHypothesis K
-end
-
-section
-open LeanClassics.PiLiRate
-open LeanClassics.PiLiOmegaPM (Li)
-theorem frequently_rate_onGRH :
-    ∃ᶠ n : ℕ in atTop, Li n + κc n * √(n : ℝ) / Real.log n < Nat.primeCounting n :=
-  LeanClassics.PiLiRate.frequently_rate_of_RH riemannHypothesis
-end
-
-section
-open LeanClassics.PiLiRateLower
-open LeanClassics.PiLiOmegaPM (Li)
-open LeanClassics.PiLiRate (κc)
-theorem frequently_rate_lower_onGRH :
-    ∃ᶠ n : ℕ in atTop, (Nat.primeCounting n : ℝ) < Li n - κc n * √(n : ℝ) / Real.log n :=
-  LeanClassics.PiLiRateLower.frequently_rate_lower_of_RH riemannHypothesis
-end
-
-section
-open LeanClassics.LittlewoodELI LeanClassics.LittlewoodELI2
-open LeanClassics.LittlewoodBigO (lll)
-/-- Keeps Littlewood's `ELI2` hypothesis: only RH is discharged. -/
-theorem exists_theta_gt_rate_sq_onGRH (hE : ELI2) :
-    ∃ c : ℝ, 0 < c ∧ ∃ᶠ t : ℝ in atTop, t + c * lll t ^ 2 * √t < Chebyshev.theta t :=
-  LeanClassics.LittlewoodELI2.exists_theta_gt_rate_sq_of_RH riemannHypothesis hE
-end
-
-section
-open LeanClassics.LittlewoodELI LeanClassics.LittlewoodELI2 LeanClassics.LittlewoodELI3
-open LeanClassics.LittlewoodBigO (lll)
-/-- Keeps Littlewood's `ELI2` hypothesis: only RH is discharged. -/
-theorem exists_theta_lt_rate_sq_onGRH (hE : ELI2) :
-    ∃ c : ℝ, 0 < c ∧ ∃ᶠ t : ℝ in atTop, Chebyshev.theta t < t - c * lll t ^ 2 * √t :=
-  LeanClassics.LittlewoodELI3.exists_theta_lt_rate_sq_of_RH riemannHypothesis hE
-end
-
-section
-open LeanClassics.LittlewoodELI LeanClassics.LittlewoodELI2 LeanClassics.SharpLittlewood Real
-open LeanClassics.LittlewoodBigO (lll)
-/-- Keeps the `ELI2At A` hypothesis: only RH is discharged. -/
-theorem theta_gt_rate_sq_sharp_onGRH {A : ℕ} (hE : ELI2At A) {c : ℝ}
-    (hc0 : 0 ≤ c) (hc : c < 1 / (4 * π * ((max A 2 : ℕ) : ℝ) ^ 2)) :
-    ∃ᶠ t : ℝ in atTop, t + c * lll t ^ 2 * √t < Chebyshev.theta t :=
-  LeanClassics.SharpLittlewood.theta_gt_rate_sq_sharp_of_RH riemannHypothesis hE hc0 hc
 end
 
 section

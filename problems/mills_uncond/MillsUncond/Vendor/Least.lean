@@ -1,3 +1,9 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: file `GRHCorollaries/Mills/Least.lean` of ryankalfus/rh-mills-cubes-lean
+(https://github.com/ryankalfus/rh-mills-cubes-lean), commit 68bb40d9442e4730e0efa341e190650993a60ef3.
+Copyright 2026 the authors of that repository
+(github.com/ryankalfus). Licensed under the Apache License, Version 2.0 (`LICENSE-ryankalfus` beside this file).
+Changed by rh-lab in 2026: import paths only (`GRHCorollaries.Mills.*` -> `MillsUncond.Vendor.*`). -/
 module
 
 public import MillsUncond.Vendor.Defs

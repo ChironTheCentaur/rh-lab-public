@@ -41,6 +41,7 @@ Note this is a different Mathlib from the RH map's `49fd9dee`.
 | ζ < 0 on (0,1) | `LeanClassics.RealZeros.riemannZeta_re_neg_of_mem_Ioo`, `..._ne_zero_of_mem_Ioo` | `0 < σ < 1 → (riemannZeta σ).re < 0`, hence `riemannZeta σ ≠ 0` |
 | de la Vallée Poussin zero-free region (1899) | `LeanClassics.DVP.riemannZeta_ne_zero_of_dvp_region` | `∃ c > 0, ∀ s, 1 ≤ \|Im s\| → 1 − c/log(\|Im s\| + 2) ≤ Re s → ζ s ≠ 0` |
 | de la Vallée Poussin's region with explicit constants (two statements), and the explicit 3-4-1 inequality behind them | `LeanClassics.DVPExplicit.riemannZeta_ne_zero_of_explicit_region`, `riemannZeta_ne_zero_of_explicit_region_large`, `four_div_le` | `1 ≤ \|Im s\| → 1 − 1/(150 · log(\|Im s\| + 2)) ≤ Re s → ζ s ≠ 0`; `exp 16 ≤ \|Im s\| → 1 − 1/(40 · log \|Im s\|) ≤ Re s → ζ s ≠ 0`; for a nontrivial zero β + iγ with \|γ\| ≥ 1 and 1 < σ ≤ 1 + 1/20, `4/(σ − β) ≤ 3/(σ − 1) + 2 log(\|γ\| + 6) + log(2\|γ\| + 6)/2 + 19/4` |
+| Classical zero-free region in atlas-lean's wording (`ZetaClassicalZeroFreeRegionWanted`, atlas-lean 50dd620b, statement copied word for word, checked by `scripts/atlas_defs.py`); `DVPExplicit` for \|Im s\| ≥ 1 plus zeta23's `ZetaNoZerosInBox 1` for \|Im s\| < 1. Incumbents: math-inc/strongpnt `ZetaZeroFree_p`, mizar/PseudoPrimeLean `exists_zeroFree_all_heights` (log² form) | `LeanClassics.AtlasZeroFree.riemannZeta_ne_zero_of_classical_zero_free_region` | `∃ c : ℝ, 0 < c ∧ ∀ s : ℂ, s ≠ 1 → 1 − c / log (2 + \|Im s\|) < Re s → riemannZeta s ≠ 0` |
 | Lindelöf's convexity bound (1908) | `LeanClassics.Lindelof.riemannZeta_convexity_bound`, `riemannZeta_half_convexity_bound` | `∃ C, ∀ σ t, 0 ≤ σ → σ ≤ 1 → 3 ≤ \|t\| → ‖ζ (σ + t·I)‖ ≤ C·\|t\|^((1−σ)/2)·log\|t\|`; on the line, `‖ζ (1/2 + t·I)‖ ≤ C·\|t\|^(1/4)·log\|t\|` |
 | Lagarias's criterion (1999), both directions | `LeanClassics.Lagarias.riemannHypothesis_iff_re_logDeriv_xi_pos` | `RiemannHypothesis ↔ ∀ s, 1/2 < Re s → ξ s ≠ 0 → 0 < Re (logDeriv ξ s)`, ξ s = s(s−1)/2·`completedRiemannZeta₀` s + 1/2 |
 | Amoroso's criterion, both directions: RH ⇔ h̃(F_N) = O(N^(1/2+ε)) for every ε > 0, F_N = ∏_{n≤N} Φ_n, h̃(F) = (1/2π)∫_{−π}^{π} log⁺\|F_N(e^{iθ})\| dθ; with \|M(N)\| ≤ 4 h̃(F_N) for every N and \|M(n)\| ≤ C n^a (1/2 < a ≤ 1) ⇒ h̃(F_N) ≤ B N^a (three statements) | `LeanClassics.Amoroso.riemannHypothesis_iff_amoroso`, `abs_M_le_four_mul_height`, `height_F_le` | `RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → (fun N : ℕ => height (F N)) =O[atTop] fun N : ℕ => (N : ℝ) ^ ((1 : ℝ) / 2 + ε)`, `F N = ∏ n ∈ Finset.Icc 1 N, Polynomial.cyclotomic n ℂ`, `height P = (2 * π)⁻¹ * ∫ θ in (-π)..π, Real.posLog ‖P.eval (exp (θ * I))‖`; `\|M N\| ≤ 4 * height (F N)`, M the Mertens function (real-valued) |
@@ -195,6 +196,7 @@ Note this is a different Mathlib from the RH map's `49fd9dee`.
 | Liouville's series: ∑ λ(n)/n^s = ζ(2s)/ζ(s) for Re s > 1; RH ⇔ ∑_{n ≥ 1} λ(n)/n^s converges to ζ(2s)/ζ(s) for every s with Re s > 1/2, s ≠ 1 (three statements) | `LeanClassics.LiouvilleLSeries.LSeries_liouville`, `tendsto_liouville_series_of_riemannHypothesis`, `riemannHypothesis_iff_tendsto_liouville_series` | `1 < s.re → LSeries (fun n => (liouville n : ℂ)) s = riemannZeta (2 * s) / riemannZeta s`; `RiemannHypothesis → 1/2 < s.re → s ≠ 1 → Tendsto (N ↦ ∑ n ∈ Finset.Icc 1 N, (liouville n : ℂ) / (n : ℂ)^s) atTop (𝓝 (riemannZeta (2 * s) / riemannZeta s))`; `RiemannHypothesis ↔ ∀ s : ℂ, 1/2 < s.re → s ≠ 1 → Tendsto (…same…)` |
 | RH ⇔ ℓ(N) = ∑_{n ≤ N} λ(n)/n = O(N^{−1/2+ε}) for every ε > 0 (two statements) | `LeanClassics.LiouvilleDivN.sum_liouville_div_isBigO_of_riemannHypothesis`, `riemannHypothesis_iff_sum_liouville_div_isBigO` | `RiemannHypothesis → 0 < ε → ell =O[atTop] (N ↦ (N : ℝ)^(−1/2+ε))`; `RiemannHypothesis ↔ ∀ ε > 0, (N ↦ ∑ n ∈ Finset.Icc 1 N, (liouville n : ℝ) / n) =O[atTop] (N ↦ (N : ℝ)^(−1/2+ε))`. `ell N = ∑ n ∈ Finset.Icc 1 N, (liouville n : ℝ) / n` |
 | Franel's and Landau's criteria (1924), both ways; ∫₀¹ {mx}{nx} dx = 1/4 + gcd(m,n)²/(12mn) (five statements) | `LeanClassics.Franel.integral_fract_mul_fract`, `franel_bound_of_riemannHypothesis`, `landau_bound_of_riemannHypothesis`, `riemannHypothesis_iff_franel_bound`, `riemannHypothesis_iff_landau_bound` | `0 < m → 0 < n → ∫ y in 0..1, Int.fract (m*y) * Int.fract (n*y) = 1/4 + (Nat.gcd m n)^2/(12*m*n)`; `RiemannHypothesis → ∀ ε : ℝ, 0 < ε → (N ↦ Farey.D2 N) =O[atTop] (N ↦ N^(−1+ε))`; `RiemannHypothesis → ∀ ε > 0, (N ↦ Farey.D N) =O[atTop] (N ↦ N^(1/2+ε))`; `RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → (N ↦ Farey.D2 N) =O[atTop] (N ↦ N^(−1+ε))`; `RiemannHypothesis ↔ ∀ ε > 0, (N ↦ Farey.D N) =O[atTop] (N ↦ N^(1/2+ε))`. `D`, `D2` as in `Farey` above |
+| Franel–Landau in atlas-lean's wording (`franel_landau`, atlas-lean 50dd620b): atlas' `Farey.fareyFinset`, `Farey.fareySeq` copied verbatim (checked by `scripts/atlas_defs.py`); atlas' sum ∑_{k<L} (F_N(k) − k/(L−1))² equals `Farey.D2 N` for every N (atlas' sequence is 0 followed by ours) (three statements) | `LeanClassics.AtlasFranel.card_fareyFinset`, `atlasSum_eq_D2`, `franel_landau` | `1 ≤ N → (fareyFinset N).card = Φ N + 1`; `atlasSum N = Farey.D2 N`; `RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → (N ↦ ∑ k : Fin (fareySeq N).length, (((fareySeq N).get k : ℝ) − k/((fareySeq N).length − 1))²) =O[atTop] (N ↦ N^(−1+ε))`. No incumbent found (code search 2026-11-26) |
 | Riesz's criterion (1916), both ways: RH ⇔ R(x) = ∑_{k≥1} (−1)^{k+1} x^k/((k−1)! ζ(2k)) = O(x^{1/4+ε}) for every ε > 0; R(x) = x ∑ μ(n)/n² e^{−x/n²}; ∫₀^∞ R(x) x^{−s−1} dx = Γ(1−s)/ζ(2s) for 1/2 < Re s < 1 (five statements) | `LeanClassics.Riesz.riesz_eq`, `mellin_riesz`, `riesz_bound_of_riemannHypothesis`, `riemannHypothesis_of_riesz_bound`, `riemannHypothesis_iff_riesz_bound` | `riesz x = (G x : ℂ)`; `1/2 < s.re → s.re < 1 → mellin (fun x => riesz x) (−s) = Complex.Gamma (1 − s) * LSeries (fun n => (μ n : ℂ)) (2 * s)`; `RiemannHypothesis → ∀ ε > 0, riesz =O[atTop] (x ↦ x^(1/4+ε))`; `(∀ ε > 0, riesz =O[atTop] (x ↦ x^(1/4+ε))) → RiemannHypothesis`; `RiemannHypothesis ↔ ∀ ε > 0, riesz =O[atTop] (x ↦ x^(1/4+ε))`. `riesz x = ∑' k : ℕ, (−1)^k * x^(k+1) / (k! * riemannZeta (2k+2))`, `G x = ∑' n, μ n * h (x/n²)`, `h u = u * exp(−u)` |
 | Hardy–Littlewood's criterion (1918), ε-form, both ways: RH ⇔ H(x) = ∑_{k≥1} (−x)^k/(k! ζ(2k+1)) = O(x^{−1/4+ε}) for every ε > 0 (Hardy and Littlewood state O(x^{−1/4}); not proved here); H(x) = ∑ μ(n)/n (e^{−x/n²} − 1); ∫₀^∞ x^{z−1}(e^{−x} − 1) dx = Γ(z) for −1 < Re z < 0; ∫₀^∞ H(x) x^{−s−1} dx = Γ(−s)/ζ(2s+1) for 0 < Re s < 1 (six statements) | `LeanClassics.HardyLittlewood.hl_eq`, `mellin_E_sub_one`, `mellin_hl`, `hl_bound_of_riemannHypothesis`, `riemannHypothesis_of_hl_bound`, `riemannHypothesis_iff_hl_bound` | `hl x = (Hm x : ℂ)`; `−1 < z.re → z.re < 0 → mellin (fun t => Riesz.E t − 1) z = Complex.Gamma z`; `0 < s.re → s.re < 1 → mellin (fun x => hl x) (−s) = Complex.Gamma (−s) * LSeries (fun n => (μ n : ℂ)) (2 * s + 1)`; `RiemannHypothesis → ∀ ε > 0, hl =O[atTop] (x ↦ x^(−1/4+ε))`; `(∀ ε > 0, hl =O[atTop] (x ↦ x^(−1/4+ε))) → RiemannHypothesis`; `RiemannHypothesis ↔ ∀ ε > 0, hl =O[atTop] (x ↦ x^(−1/4+ε))`. `hl x = ∑' k : ℕ, (−x)^(k+1) / ((k+1)! * riemannZeta (2k+3))`, `Hm x = ∑' n, μ n / n * (exp(−x/n²) − 1)`, `Riesz.E t = exp(−t)` |
 | Báez-Duarte's criterion (2003), both ways: RH ⇔ c_k = ∑_{j=0}^k (−1)^j C(k,j)/ζ(2j+2) = O(k^{−3/4+ε}) for every ε > 0; c_k = ∑ μ(n)/n² (1 − 1/n²)^k; Riesz's Möbius form is x e^{−x} ∑_k c_k x^k/k! (five statements) | `LeanClassics.BaezDuarte.c_eq`, `G_eq`, `c_bound_of_riemannHypothesis`, `riemannHypothesis_of_c_bound`, `riemannHypothesis_iff_c_bound` | `c k = (D k : ℂ)`; `Riesz.G x = x * exp(−x) * ∑' k, D k * x^k / k!`; `RiemannHypothesis → ∀ ε > 0, c =O[atTop] (k ↦ (k : ℝ)^(−3/4+ε))`; `(∀ ε > 0, c =O[atTop] (k ↦ (k : ℝ)^(−3/4+ε))) → RiemannHypothesis`; `RiemannHypothesis ↔ ∀ ε > 0, c =O[atTop] (k ↦ (k : ℝ)^(−3/4+ε))`. `c k = ∑ j ∈ range (k+1), (−1)^j * k.choose j / riemannZeta (2j+2)`, `D k = ∑' n, μ n * g k (1/n²)`, `g k u = u (1 − u)^k`, `Riesz.G x = ∑' n, μ n * Riesz.h (x/n²)`, `Riesz.h u = u e^{−u}` |
@@ -1112,3 +1114,54 @@ any matrix, and a real infimum: `bddBelow_rayleigh`, bound `−Σ‖QW_{nm}‖`;
 Not claimed: the value of the limit (expected `0` with a prolate ground state; open), or
 `eps L N > 0`. Plant `controls/plant_connes_qw_nlimit.sh` (8 near misses: no RH, reversed monotonicity, strict positivity,
 `0 ≤ L`, limit `= 0`, limit without RH, padding doubling the norm, `Im` for `Re` at `N = 0`).
+
+## formal-conjectures' Beurling-Nyman and Weil criteria, verbatim (`FCNyman`, `FCWeil`, 2026-11-26)
+
+google-deepmind/formal-conjectures `FormalConjectures/Paper/RiemannHypothesisEquivalents.lean` (main 9097e2f9, pinned
+copy `fc_pin/RiemannHypothesisEquivalents@9097e2f9.lean`) leaves two statements as `sorry`. Both are proved here, the
+statements and definitions copied verbatim (only the `@[category]` attribute lines dropped), standard axioms only:
+
+| Lean name | statement |
+|---|---|
+| `LeanClassics.FCRH.RiemannHypothesis.beurling_nyman_criterion` | FC's statement: RH ↔ `Dense` FC's set of `fractScalarInvSumL2 n c θ`, `θ ν ∈ Ioc 0 1`, `Σ c ν θ ν = 0` |
+| `LeanClassics.FCRH.RiemannHypothesis.weil_positivity_criterion` | FC's statement: RH ↔ ∀ smooth `g : C_c(ℝ, ℝ)`, `IsTestFunction g →` `weilArchimedean (g ⋆ g(−·)) + Σ' p, weilNonArchimedean p (g ⋆ g(−·)) ≤ 0` |
+| `LeanClassics.FCWeilArch.gammaTerm_eq_neg_archC` | the Gamma term of zeta23's explicit formula is `−weilArchimedean` (complex form), `k ∈ C²_c` |
+| `LeanClassics.FCWeilBridge.primeSum_eq` | `Σ_n Λ(n) n^{−1/2}(G(log n) + G(−log n)) = Σ' p, weilNonArchimedean p G`, compact support |
+| `LeanClassics.FCWeilProof.riemannHypothesis_of_weil_nonneg_test` | Weil positivity on test functions (`h(±i/2) = 0`) ⇒ RH |
+
+* Nyman: from `Nyman.Converse` / `Nyman.riemannHypothesis_of_nyman`, with Beurling's dilation and a Dynkin argument for
+  FC's real span with the constraint `Σ cθ = 0`.
+* Weil: `weilDistribution k = h(i/2) + h(−i/2) − primeC k − archC k` (`FCWeilBridge.weilDistribution_eq`); test
+  functions kill the pole terms. FC ⇒ RH: a complex `f = a + ib` has `Re W(f⋆f̃) = W(a⋆ã) + W(b⋆b̃)` (cross term real),
+  and the converse of `WeilConverse` is rerun with `φ = τ₋₁φ₀ + τ₁φ₀ − 2cosh(1/2)φ₀` (transform
+  `(2cos z − 2cosh(1/2))h_{φ₀}`, zero at `±i/2`, nonzero at every `γ_ρ` since `|Im γ_ρ| < 1/2`).
+* Verbatim check: `python3 -I scripts/fc_verbatim_check.py` (exit 0 = PASS; `--fc PATH` for a fresh FC main);
+  `--selftest` plants a mutation in every block, a dropped block, a corrupted pin and a truncated statement (10 of 10 red).
+* Control: `controls/plant_fc_criteria.sh` (7 near misses in `controls/FCCriteriaPlant.lean` must fail at exactly their
+  lines { 13 17 22 27 31 35 40 }; the true restatements must be accepted).
+* Not claimed: fidelity of FC's statements to Connes [Co26]; FC builds on Lean 4.33.1 Mathlib, this on 4.35 (same text).
+* Check: `lean-batch` owed (see the PR).
+
+## formal-conjectures' Li criterion, verbatim (`FCLi`, 2026-11-26)
+
+Same FC file and pin. `li_criterion : RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n` is proved for FC's exact text, with
+FC's `nontrivialPosZeros` and `lambda` copied verbatim into `FCRHDefs` (block `li_defs`). Standard axioms only.
+
+| Lean name | statement |
+|---|---|
+| `LeanClassics.FCRH.RiemannHypothesis.li_criterion` | FC's statement, both directions |
+| `LeanClassics.FCRH.RiemannHypothesis.lambda_pos_of_RH` | RH ⇒ `0 < lambda n` for `n ≥ 1` |
+| `LeanClassics.FCRH.RiemannHypothesis.exists_lambda_neg` | ¬RH ⇒ `lambda n < 0` for arbitrarily large `n` |
+
+* FC's `lambda` sums over the zeros with `Im ρ > 0`, each once (no multiplicity), weight 2; ours (`Li.liCoeff`) sums
+  over all strip zeros with multiplicity. Both are instances of Bombieri–Lagarias for a general family
+  (`LiGeneral.blSum_pos`, `LiGeneral.exists_blSum_neg`, any weights `≥ 1`): `lambda n = blSum (fun _ => 2) (·.1) n` by
+  `rfl`; summability and finite discs transfer through the injection into `StripZero`; a zero with `Im ρ < 0` is
+  replaced by its conjugate and there are no real zeros in `(0, 1)`.
+* Incumbent: senamakel/li-criterion-rh proves the RH ⇒ positivity direction for FC's text and states the converse is not
+  formalised there. The converse for FC's `lambda` is new here.
+* Not proved: `li_criterion_rhs` (no hypothesis) is RH itself; only via grh-lean (RESTS_ON_GRH).
+* Verbatim check: the same script (now also `opens_li`, `li_criterion`, and the Robin block in
+  `../fc_robin_lagarias`; `--selftest` 15 of 15 red).
+* Control: `controls/plant_fc_li.sh` (6 near misses in `controls/FCLiPlant.lean` must fail at exactly lines
+  { 7 9 11 13 16 18 }; the retyped true statement and its halves are accepted). RED AS PLANTED.

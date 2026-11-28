@@ -1,0 +1,20 @@
+controls/PkgsPlant.lean:4:55: error: Type mismatch
+  RestsOnGRH.deBruijnNewmanConstant_le_zero_onGRH
+has type
+  DeBruijnNewman.deBruijnNewmanConstant ≤ 0
+but is expected to have type
+  DeBruijnNewman.deBruijnNewmanConstant < 0
+controls/PkgsPlant.lean:5:68: error: Type mismatch
+  RestsOnGRH.deriv_riemannZeta_ne_zero_onGRH
+has type
+  ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → deriv riemannZeta s ≠ 0
+but is expected to have type
+  ∀ (s : ℂ), 0 < s.re → s.re < 1 → deriv riemannZeta s ≠ 0
+controls/PkgsPlant.lean:6:81: error: Type mismatch
+  RestsOnGRH.exists_prime_pow_between_onGRH n hn
+has type
+  ∃ p, Nat.Prime p ∧ n ^ 29 < p ^ 10 ∧ p ^ 10 < (n + 1) ^ 29
+but is expected to have type
+  ∃ p, Nat.Prime p ∧ n ^ 3 < p ∧ p < (n + 1) ^ 3
+rc=1
+RED AS PLANTED

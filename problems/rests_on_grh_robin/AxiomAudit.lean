@@ -1,0 +1,35 @@
+import RestsOnGRHRobin
+
+-- Every theorem in RestsOnGRHRobin/*.lean, plus the grh-lean theorem used and the conditional source theorems.
+#print axioms riemannHypothesis
+#print axioms WashingtonYang.statement_of_riemannHypothesis
+#print axioms WashingtonYang.riemannHypothesis_iff_statementWeak
+#print axioms RestsOnGRHRobin.washingtonYang_onGRH
+#print axioms RestsOnGRHRobin.washingtonYangWeak_onGRH
+-- G3b: Nicolas / Robin / Lagarias / Solé–Planat (RestsOnGRHRobin/Nicolas.lean) and their sources
+#print axioms NicolasRH.Criteria.riemannHypothesis_iff_robinStatement
+#print axioms NicolasRH.Extraordinary.riemannHypothesis_iff_robinStatement
+#print axioms NicolasRH.Criteria.riemannHypothesis_iff_lagariasStatement
+#print axioms NicolasRH.nicolasStatement_of_riemannHypothesis
+#print axioms NicolasRH.nicolasLogMertensOscillation_neg
+#print axioms NicolasRH.Extraordinary.riemannHypothesis_iff_forall_isExtraordinary_iff
+#print axioms NicolasRH.SolePlanat.solePlanatStatement_of_riemannHypothesis
+#print axioms NicolasRH.Hub.riemannHypothesis_iff_zeroFreeRight_half
+#print axioms NicolasRH.Hub.zeroFreeRight_half_iff_robin_failure_set
+#print axioms NicolasRH.Hub.zeroFreeRight_half_iff_lagariasStatement
+#print axioms RestsOnGRHRobin.robinStatement_onGRH
+#print axioms RestsOnGRHRobin.robinStatement_leanClassics_onGRH
+#print axioms RestsOnGRHRobin.lagariasStatement_onGRH
+#print axioms RestsOnGRHRobin.nicolasStatement_onGRH
+#print axioms RestsOnGRHRobin.nicolasLogMertensOscillation_neg_onGRH
+#print axioms RestsOnGRHRobin.forall_isExtraordinary_iff_onGRH
+#print axioms RestsOnGRHRobin.solePlanatStatement_onGRH
+#print axioms RestsOnGRHRobin.robin_failure_set_onGRH
+#print axioms RestsOnGRHRobin.lagariasStatement_hub_onGRH
+-- G3b: Robin1984 (RestsOnGRHRobin/Robin1984.lean) and their sources
+#print axioms Robin1984.lagariasElementaryCriterion_of_riemannHypothesis_of_5040_lt
+#print axioms Robin1984.robinXiZeroConstant_eq_of_riemannHypothesis
+#print axioms Robin1984.riemannXiDivisorZeroValue_re_eq_half_of_riemannHypothesis
+#print axioms RestsOnGRHRobin.lagariasElementaryCriterion_of_5040_lt_onGRH
+#print axioms RestsOnGRHRobin.robinXiZeroConstant_eq_onGRH
+#print axioms RestsOnGRHRobin.riemannXiDivisorZeroValue_re_eq_half_onGRH

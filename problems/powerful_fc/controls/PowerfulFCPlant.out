@@ -1,0 +1,146 @@
+controls/PowerfulFCPlant.lean:8:2: error: Type mismatch
+  asymptotic_erdos_szekeres
+has type
+  (fun x => ↑(Q x) - A * x ^ (1 / 2)) =O[atTop] fun x => x ^ (1 / 3)
+but is expected to have type
+  (fun x => ↑(Q x) - A * x ^ (1 / 2)) =O[atTop] fun x => x ^ (1 / 4)
+controls/PowerfulFCPlant.lean:12:2: error: Type mismatch
+  asymptotic_erdos_szekeres
+has type
+  (fun x => ↑(Q x) - A * x ^ (1 / 2)) =O[atTop] fun x => x ^ (1 / 3)
+but is expected to have type
+  (fun x => ↑(Q x) - B * x ^ (1 / 2)) =O[atTop] fun x => x ^ (1 / 3)
+controls/PowerfulFCPlant.lean:23:2: error: Type mismatch
+  PowerfulFC.ZetaPartial.sum_two_thirds hz
+has type
+  |∑ n ∈ Finset.Icc 1 ⌊z⌋₊, ↑n ^ (-(2 / 3)) -
+        (3 * z ^ (1 / 3) + (riemannZeta (2 / 3)).re - (Int.fract z - 1 / 2) * z ^ (-(2 / 3)))| ≤
+    4 / 9 * z ^ (-(5 / 3))
+but is expected to have type
+  |∑ n ∈ Finset.Icc 1 ⌊z⌋₊, ↑n ^ (-(2 / 3)) -
+        (2 * z ^ (1 / 3) + (riemannZeta (2 / 3)).re - (Int.fract z - 1 / 2) * z ^ (-(2 / 3)))| ≤
+    4 / 9 * z ^ (-(5 / 3))
+controls/PowerfulFCPlant.lean:30:2: error: Type mismatch
+  PowerfulFC.ZetaPartial.sum_two_thirds hz
+has type
+  |∑ n ∈ Finset.Icc 1 ⌊z⌋₊, ↑n ^ (-(2 / 3)) -
+        (3 * z ^ (1 / 3) + (riemannZeta (2 / 3)).re - (Int.fract z - 1 / 2) * z ^ (-(2 / 3)))| ≤
+    4 / 9 * z ^ (-(5 / 3))
+but is expected to have type
+  |∑ n ∈ Finset.Icc 1 ⌊z⌋₊, ↑n ^ (-(2 / 3)) - (3 * z ^ (1 / 3) + (riemannZeta (2 / 3)).re)| ≤ 4 / 9 * z ^ (-(5 / 3))
+controls/PowerfulFCPlant.lean:47:2: error: Type mismatch
+  abs_S_sub_main_le_two hy
+has type
+  |↑(S ⌊y⌋₊) -
+        ((riemannZeta (3 / 2)).re * √y + (riemannZeta (2 / 3)).re * y ^ (1 / 3) -
+            ∑ b ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, ψ √(y / ↑b ^ 3) -
+          ∑ a ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, ψ ((y / ↑a ^ 2) ^ (1 / 3)))| ≤
+    2
+but is expected to have type
+  |↑(S ⌊y⌋₊) -
+        ((riemannZeta (3 / 2)).re * √y + (riemannZeta (2 / 3)).re * y ^ (1 / 3) -
+            ∑ b ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, ψ √(y / ↑b ^ 3) +
+          ∑ a ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, ψ ((y / ↑a ^ 2) ^ (1 / 3)))| ≤
+    2
+controls/PowerfulFCPlant.lean:57:2: error: Type mismatch
+  abs_S_sub_main_le_two hy
+has type
+  |↑(S ⌊y⌋₊) -
+        ((riemannZeta (3 / 2)).re * √y + (riemannZeta (2 / 3)).re * y ^ (1 / 3) -
+            ∑ b ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, ψ √(y / ↑b ^ 3) -
+          ∑ a ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, ψ ((y / ↑a ^ 2) ^ (1 / 3)))| ≤
+    2
+but is expected to have type
+  |↑(S ⌊y⌋₊) -
+        ((riemannZeta (3 / 2)).re * √y + (riemannZeta (2 / 3)).re * y ^ (1 / 3) -
+            ∑ b ∈ Finset.Icc 1 ⌊y ^ (1 / 4)⌋₊, ψ √(y / ↑b ^ 3) -
+          ∑ a ∈ Finset.Icc 1 ⌊y ^ (1 / 4)⌋₊, ψ ((y / ↑a ^ 2) ^ (1 / 3)))| ≤
+    2
+controls/PowerfulFCPlant.lean:63:2: error: Type mismatch
+  card_powerful_eq_sum_moebius N
+has type
+  ↑{n ∈ Finset.Icc 1 N | n.Powerful}.card = ∑ d ∈ Finset.Icc 1 N, ArithmeticFunction.moebius d * ↑(S (N / d ^ 6))
+but is expected to have type
+  ↑{n ∈ Finset.Icc 1 N | n.Powerful}.card = ∑ d ∈ Finset.Icc 1 N, ArithmeticFunction.moebius d * ↑(S (N / d ^ 4))
+controls/PowerfulFCPlant.lean:87:2: error: Type mismatch
+  abs_sum_psi_le f f' f'' m N lam alpha hlam hf hf' hlo hhi
+has type
+  |∑ n ∈ Finset.range N, PowerfulFC.BG1.ψ (f (↑m + ↑n))| ≤ (1 / 2 + 4 * alpha) * ↑N * lam ^ (1 / 3) + 7 / √lam
+but is expected to have type
+  |∑ n ∈ Finset.range N, PowerfulFC.BG1.ψ (f (↑m + ↑n))| ≤ (1 / 2 + 4 * alpha) * ↑N * lam ^ (1 / 2) + 7 / √lam
+controls/PowerfulFCPlant.lean:98:2: error: Type mismatch
+  abs_sum_psi_le_delta f f' f'' m N lam alpha hlam hf hf' hlo hhi Δ h0 h1
+has type
+  |∑ n ∈ Finset.range N, PowerfulFC.BG1.ψ (f (↑m + ↑n))| ≤ ↑N * Δ / 2 + 4 * alpha * ↑N * √(lam / Δ) + 7 / √lam
+but is expected to have type
+  |∑ n ∈ Finset.range N, PowerfulFC.BG1.ψ (f (↑m + ↑n))| ≤ ↑N * Δ / 2 + 4 * alpha * ↑N * √(lam * Δ) + 7 / √lam
+controls/PowerfulFCPlant.lean:104:2: error: Type mismatch
+  hasSum_cos_P x
+has type
+  HasSum (fun h => 1 / ↑h ^ 2 * cos (2 * π * ↑h * x)) (π ^ 2 * P x)
+but is expected to have type
+  HasSum (fun h => 1 / ↑h ^ 2 * cos (2 * π * ↑h * x)) (π * P x)
+controls/PowerfulFCPlant.lean:119:2: error: Type mismatch
+  abs_Psi1_le
+has type
+  ∃ C, ∀ (y : ℝ), 1 ≤ y → |∑ b ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, PowerfulFC.BG1.ψ √(y / ↑b ^ 3)| ≤ C * y ^ (1 / 7)
+but is expected to have type
+  ∃ C, ∀ (y : ℝ), 1 ≤ y → |∑ b ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, PowerfulFC.BG1.ψ √(y / ↑b ^ 3)| ≤ C * y ^ (1 / 8)
+controls/PowerfulFCPlant.lean:126:2: error: Type mismatch
+  abs_Psi2_le
+has type
+  ∃ C,
+    ∀ (y : ℝ), 1 ≤ y → |∑ a ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, PowerfulFC.BG1.ψ ((y / ↑a ^ 2) ^ (1 / 3))| ≤ C * y ^ (2 / 15)
+but is expected to have type
+  ∃ C,
+    ∀ (y : ℝ), 1 ≤ y → |∑ a ∈ Finset.Icc 1 ⌊y ^ (1 / 5)⌋₊, PowerfulFC.BG1.ψ ((y / ↑a ^ 2) ^ (1 / 3))| ≤ C * y ^ (1 / 8)
+controls/PowerfulFCPlant.lean:134:2: error: Type mismatch
+  block_bound γ hγ
+has type
+  ∃ C1 C2,
+    0 ≤ C1 ∧
+      0 ≤ C2 ∧
+        ∀ (A : ℝ),
+          0 < A →
+            ∀ (M N : ℕ),
+              1 ≤ M →
+                N ≤ M →
+                  |∑ i ∈ Finset.range N, PowerfulFC.BG1.ψ (A * (↑M + ↑i) ^ (-γ))| ≤
+                    C1 * A ^ (1 / 3) * ↑M ^ ((1 - γ) / 3) + C2 * A ^ (-1 / 2) * ↑M ^ ((γ + 2) / 2)
+but is expected to have type
+  ∃ C1 C2,
+    0 ≤ C1 ∧
+      0 ≤ C2 ∧
+        ∀ (A : ℝ),
+          0 < A →
+            ∀ (M N : ℕ),
+              1 ≤ M →
+                N ≤ M →
+                  |∑ i ∈ Finset.range N, PowerfulFC.BG1.ψ (A * (↑M + ↑i) ^ (-γ))| ≤
+                    C1 * A ^ (1 / 3) * ↑M ^ ((1 - γ) / 2) + C2 * A ^ (-1 / 2) * ↑M ^ ((γ + 2) / 2)
+controls/PowerfulFCPlant.lean:148:2: error: Type mismatch
+  asymptotic_bateman_grosswald
+has type
+  (fun x => ↑(Q x) - A * x ^ (1 / 2) - B * x ^ (1 / 3)) =O[atTop] fun x => x ^ (1 / 6)
+but is expected to have type
+  (fun x => ↑(Q x) - A * x ^ (1 / 2) - B * x ^ (1 / 3)) =O[atTop] fun x => x ^ (1 / 7)
+controls/PowerfulFCPlant.lean:153:2: error: Type mismatch
+  asymptotic_bateman_grosswald
+has type
+  (fun x => ↑(Q x) - A * x ^ (1 / 2) - B * x ^ (1 / 3)) =O[atTop] fun x => x ^ (1 / 6)
+but is expected to have type
+  (fun x => ↑(Q x) - B * x ^ (1 / 2) - A * x ^ (1 / 3)) =O[atTop] fun x => x ^ (1 / 6)
+controls/PowerfulFCPlant.lean:166:2: error: Type mismatch
+  abs_sum_sub_small_le hC ha0 ha hM N E hE
+has type
+  |∑ d ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius d) * ↑(PowerfulFC.BG1.S (N / d ^ 6)) -
+        ∑ d ∈ Finset.Icc 1 E, ↑(ArithmeticFunction.moebius d) * ↑(PowerfulFC.BG1.S (N / d ^ 6))| ≤
+    6 * C / (1 - a / 3) * ↑N ^ (1 / 2) * (↑E + 1) ^ (a - 3)
+but is expected to have type
+  |∑ d ∈ Finset.Icc 1 N, ↑(ArithmeticFunction.moebius d) * ↑(PowerfulFC.BG1.S (N / d ^ 6)) -
+        ∑ d ∈ Finset.Icc 1 E, ↑(ArithmeticFunction.moebius d) * ↑(PowerfulFC.BG1.S (N / d ^ 6))| ≤
+    6 * C / (1 - a / 3) * ↑N ^ (1 / 2) * (↑E + 1) ^ (a - 4)
+controls/PowerfulFCPlant.lean:173:28: error: unsolved goals
+N E : ℕ
+hE : E ≤ N
+⊢ ∑ p ∈ box N, ∑ d ∈ Finset.Ioc E (r N (wt p)), ArithmeticFunction.moebius d = 0

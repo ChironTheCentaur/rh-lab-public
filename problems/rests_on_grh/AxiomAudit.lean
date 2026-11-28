@@ -27,15 +27,6 @@ import RestsOnGRH
 #print axioms RestsOnGRH.zeta_one_line_onGRH
 #print axioms RestsOnGRH.Nsigma_eq_zero_onGRH
 #print axioms RestsOnGRH.card_squarefree_sub_le_onGRH
-#print axioms RestsOnGRH.frequently_Li_add_lt_primeCounting_onGRH
-#print axioms RestsOnGRH.frequently_Li_lt_primeCounting_onGRH
-#print axioms RestsOnGRH.frequently_Li_add_sqrt_lt_primeCounting_onGRH
-#print axioms RestsOnGRH.frequently_primeCounting_lt_Li_sub_sqrt_onGRH
-#print axioms RestsOnGRH.frequently_rate_onGRH
-#print axioms RestsOnGRH.frequently_rate_lower_onGRH
-#print axioms RestsOnGRH.exists_theta_gt_rate_sq_onGRH
-#print axioms RestsOnGRH.exists_theta_lt_rate_sq_onGRH
-#print axioms RestsOnGRH.theta_gt_rate_sq_sharp_onGRH
 #print axioms RestsOnGRH.nymanWeighted_exponent_onGRH
 #print axioms RestsOnGRH.nyman_onGRH
 #print axioms RestsOnGRH.volchkovIntegral_onGRH
@@ -53,4 +44,3 @@ import RestsOnGRH
 #print axioms RestsOnGRH.psiAP_le_of_oai_onGRH
 #print axioms RestsOnGRH.lZeroFreeRight_of_oai_onGRH
 #print axioms RestsOnGRH.norm_LFunction_one_ge_rpow_of_oai_onGRH
-#print axioms RestsOnGRH.exists_siegel_constant_onGRH

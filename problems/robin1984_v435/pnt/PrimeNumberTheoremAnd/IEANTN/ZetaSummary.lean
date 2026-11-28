@@ -1,3 +1,8 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: file `PrimeNumberTheoremAnd/IEANTN/ZetaSummary.lean` of AlexKontorovich/PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit 127b50e33f6033e2147921167a117af96d9ba4ea.
+Copyright: its authors; the upstream copyright and author lines, where the file has them, are kept below.
+Licensed under the Apache License, Version 2.0 (`problems/robin1984_v435/pnt/LICENSE.PrimeNumberTheoremAnd`).
+Changed by rh-lab in 2026: `import Architect` dropped and `-- labkit:allow-sorry` comments added at the upstream `sorry` placeholders (`make_copy.py`); no statement or proof changed. -/
 import Architect
 import PrimeNumberTheoremAnd.IEANTN.ZetaDefinitions
 import PrimeNumberTheoremAnd.IEANTN.KLN

@@ -1,0 +1,48 @@
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WashingtonYang.statement_of_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WashingtonYang.riemannHypothesis_iff_statementWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.washingtonYang_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.washingtonYangWeak_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.Criteria.riemannHypothesis_iff_robinStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.Extraordinary.riemannHypothesis_iff_robinStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NicolasRH.Criteria.riemannHypothesis_iff_lagariasStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.nicolasStatement_of_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.nicolasLogMertensOscillation_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.Extraordinary.riemannHypothesis_iff_forall_isExtraordinary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NicolasRH.SolePlanat.solePlanatStatement_of_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NicolasRH.Hub.riemannHypothesis_iff_zeroFreeRight_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.Hub.zeroFreeRight_half_iff_robin_failure_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NicolasRH.Hub.zeroFreeRight_half_iff_lagariasStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.robinStatement_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.robinStatement_leanClassics_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.lagariasStatement_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.nicolasStatement_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.nicolasLogMertensOscillation_neg_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.forall_isExtraordinary_iff_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.solePlanatStatement_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.robin_failure_set_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.lagariasStatement_hub_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin1984.lagariasElementaryCriterion_of_riemannHypothesis_of_5040_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Robin1984.robinXiZeroConstant_eq_of_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin1984.riemannXiDivisorZeroValue_re_eq_half_of_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RestsOnGRHRobin.lagariasElementaryCriterion_of_5040_lt_onGRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RestsOnGRHRobin.robinXiZeroConstant_eq_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRHRobin.riemannXiDivisorZeroValue_re_eq_half_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT PASS: 30 declarations, axioms a subset of [propext, Classical.choice, Quot.sound]
+3d0dea7a5d5cd28393c6856e5ec9d54374554967d14fd5e82c9fdce9687276ef  RestsOnGRHRobin/Nicolas.lean
+01952a677bd0ef3a42b6847fcbce6432a04824a59d79ba4a1e5e4358ca13a71f  RestsOnGRHRobin/Robin1984.lean
+eebc63c453b124a599357ee8943dd3fb18a6e713fc5a923a8489c53c4ae898b8  RestsOnGRHRobin/WashingtonYang.lean
+5ccd766d3c50ade59695c4742cb0a287f6e36a18faee2e5f639d726204805ab8  RestsOnGRHRobin.lean
+aafb8c3eef1ec3b6d702c7853d54b9a06b95b0cd3190564588ba0041373136fc  lake-manifest.json

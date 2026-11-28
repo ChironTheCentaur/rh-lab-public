@@ -1,0 +1,23 @@
+name = "WashingtonYang"
+version = "0.1.0"
+defaultTargets = ["WashingtonYang"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Robin1984 (kimihiro64/Robin1984 acab1a3, built on Lean v4.33.1) ported to Lean v4.35.0 / Mathlib 56a00585:
+# problems/robin1984_v435 (make_copy.py + fix_v435.py), with its PrimeNumberTheoremAnd fork rebased onto PNT+ 127b50e3.
+[[require]]
+name = "Robin1984V435"
+path = "../robin1984_v435"
+
+# robin_finite (same Robin1984V435 pin): FastCore / BigG / Fast for W3's gcd prime blocks.
+[[require]]
+name = "RobinFinite"
+path = "../robin_finite"
+
+[[lean_lib]]
+name = "WashingtonYang"
+

@@ -1,0 +1,25 @@
+# R5e constants (mpmath, dps=30); theta, cLam read from r5d/constants_r5d.out
+theta            0.72
+cLam             0.1575
+c_top            3.7098
+c_top14          51.94
+bhp              0.525
+bhp_inv          0.6780
+win_coef         0.18
+c1               5.56
+dens_fac         0.7187
+c_bhp            0.2154
+c_hux            0.4329
+c_half           0.5199
+c_half_heur      0.3069
+c_half_closed    0.5199
+anc_frac         0.6931
+own_frac         0.3069
+alpha_lo         0.6780
+alpha_hi         0.9416
+c_top34          126.13
+grey             0.4777
+anc_minus_half   0.1732
+half_minus_bhp   0.3045
+c_top34_own      411.1
+inv_log_x        0.069

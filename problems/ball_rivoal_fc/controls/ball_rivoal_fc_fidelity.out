@@ -1,0 +1,26 @@
+EQUAL  infinite_irrational_at_odd (R1, of_sprangForms): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  infinite_irrational_at_odd (R8, unconditional): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  namespace RiemannZetaValues (assembly)
+EQUAL  namespace RiemannZetaValues (endgame)
+-- plant infinite_irrational_at_odd (R1, of_sprangForms)
+DIFFERENT  infinite_irrational_at_odd (R1, of_sprangForms): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 3) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  infinite_irrational_at_odd (R8, unconditional): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  namespace RiemannZetaValues (assembly)
+EQUAL  namespace RiemannZetaValues (endgame)
+-- plant infinite_irrational_at_odd (R8, unconditional)
+EQUAL  infinite_irrational_at_odd (R1, of_sprangForms): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+DIFFERENT  infinite_irrational_at_odd (R8, unconditional): ours='{ n : ℕ | ∃ x, ¬ Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  namespace RiemannZetaValues (assembly)
+EQUAL  namespace RiemannZetaValues (endgame)
+-- plant namespace assembly
+EQUAL  infinite_irrational_at_odd (R1, of_sprangForms): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  infinite_irrational_at_odd (R8, unconditional): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+DIFFERENT  namespace RiemannZetaValues (assembly)
+EQUAL  namespace RiemannZetaValues (endgame)
+-- plant namespace endgame
+EQUAL  infinite_irrational_at_odd (R1, of_sprangForms): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  infinite_irrational_at_odd (R8, unconditional): ours='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite' fc='{ n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite'
+EQUAL  namespace RiemannZetaValues (assembly)
+DIFFERENT  namespace RiemannZetaValues (endgame)
+self-test: caught ['infinite_irrational_at_odd (R1, of_sprangForms)', 'infinite_irrational_at_odd (R8, unconditional)', 'namespace assembly', 'namespace endgame'] want ['infinite_irrational_at_odd (R1, of_sprangForms)', 'infinite_irrational_at_odd (R8, unconditional)', 'namespace assembly', 'namespace endgame']
+PASS: every item equal to formal-conjectures ea8e3e19

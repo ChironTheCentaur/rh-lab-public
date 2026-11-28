@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the hypothesis `hGRH` of `knapowski_turan_natural_density_false`, verbatim: from google-deepmind/formal-conjectures (https://github.com/google-deepmind/formal-conjectures), commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53,
+  file `FormalConjectures/Wikipedia/ChebyshevBias.lean`.
+  Copyright 2025-2026 The Formal Conjectures Authors (Google DeepMind). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 import LeanClassics.ChebyshevMod4Prime
 import LeanClassics.PiLiEF
 import Zeta23.ThmE.MainChi

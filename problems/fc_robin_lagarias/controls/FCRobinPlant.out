@@ -1,0 +1,36 @@
+controls/FCRobinPlant.lean:9:101: error: Type mismatch
+  robin_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 5039, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+controls/FCRobinPlant.lean:11:101: error: Type mismatch
+  robin_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) ≤ rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+controls/FCRobinPlant.lean:13:69: error: Type mismatch
+  robin_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < ↑n * log (log ↑n)
+controls/FCRobinPlant.lean:15:95: error: Type mismatch
+  robin_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log ↑n
+controls/FCRobinPlant.lean:17:101: error: Type mismatch
+  robin_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 0) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+controls/FCRobinPlant.lean:19:89: error: Type mismatch
+  robin_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)
+but is expected to have type
+  False ↔ ∀ n > 5040, ↑((σ 1) n) < rexp eulerMascheroniConstant * ↑n * log (log ↑n)

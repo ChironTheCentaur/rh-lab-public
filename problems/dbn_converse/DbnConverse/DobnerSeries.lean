@@ -1,3 +1,8 @@
+/- rh-lab attribution notice: this file contains text from another repository.
+* the rectangle-to-vertical-lines step (`verticalIntegral_eq_verticalIntegral`): from AlexKontorovich/PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit 127b50e33f6033e2147921167a117af96d9ba4ea,
+  file `PrimeNumberTheoremAnd/PerronFormula.lean`.
+  Copyright its contributors (the PrimeNumberTheoremAnd project). Licensed under the Apache License, Version 2.0; see NOTICE at the repository root.
+Everything else in this file is rh-lab's own (Apache-2.0). -/
 import DbnConverse.DobnerConv
 import DbnConverse.DobnerGamma
 import PrimeNumberTheoremAnd.ResidueCalcOnRectangles

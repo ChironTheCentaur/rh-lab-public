@@ -1,0 +1,13 @@
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.deBruijnNewmanConstant_le_zero_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.deBruijnNewmanConstant_eq_zero_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.deriv_riemannZeta_ne_zero_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.strictAntiOn_norm_zeta_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.strictAntiOn_norm_zeta_Iic_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.strictAntiOn_norm_eta_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.exists_prime_pow_between_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestsOnGRH.exists_prime_between_rpow_onGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT PASS: 9 declarations, axioms a subset of [propext, Classical.choice, Quot.sound]
+b2f75e86fdc2111b14e77bff78848fd369e8e5307b7b5cf8e94b80cca02c34e4  RestsOnGRHPkgs/Packages.lean
+83203d6165ff563927a6cc1fe63e2f4b164f9863d7ec933957715dfc11713d12  RestsOnGRHPkgs.lean
+06b4941e51ad673e29267217023e21b2aecfa10eb2e7d5075ad5c20980d5c782  lake-manifest.json

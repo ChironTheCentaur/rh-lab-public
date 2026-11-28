@@ -1,0 +1,22 @@
+name = "PartitionsJensen"
+version = "0.1.0"
+defaultTargets = ["PartitionsJensen"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# PNT+ first, so its Mathlib is the one resolved; the same pins as problems/xi_jensen_large.
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "127b50e33f6033e2147921167a117af96d9ba4ea"
+
+# `HasGORZExpansion` and GORZ's eventual hyperbolicity.
+[[require]]
+name = "XiJensenLarge"
+path = "../xi_jensen_large"
+
+[[lean_lib]]
+name = "PartitionsJensen"

@@ -1,0 +1,23 @@
+# R5d constants (mpmath, dps=30); log(1/d0) = 26
+RS             1.25506
+egam           0.561459483567
+twoRS          2.51012
+r_pi           1.0858
+A_i            69.49
+eps_ii_coef    12.5506
+eps_ii         0.4827
+C_up_exact     134.34
+C_up           135
+theta_prov     0.72
+cLam_prov      0.1575
+cLam_heur      0.4050
+cK_sqf         2.4300
+cK_R5c2        4.7230
+ratio_prov     15.43
+ratio_heur     6.00
+need_prov      30.9
+need_factor    12.0
+bands_coef     0.2058
+dickman2       0.3069
+huxley         0.5833
+lo_exp         1.4

@@ -1,3 +1,8 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: file `PrimeNumberTheoremAnd/IEANTN/Mertens.lean` of kimihiro64/PrimeNumberTheoremAnd (https://github.com/kimihiro64/PrimeNumberTheoremAnd, a fork of AlexKontorovich/PrimeNumberTheoremAnd), commit f8f58c749d6cde8a641348fcd5e4702993651cd6; and AlexKontorovich/PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), commit 127b50e33f6033e2147921167a117af96d9ba4ea.
+Copyright: its authors; the upstream copyright and author lines, where the file has them, are kept below.
+Licensed under the Apache License, Version 2.0 (`problems/robin1984_v435/pnt/LICENSE.PrimeNumberTheoremAnd`).
+Changed by rh-lab in 2026: the fork and upstream versions merged with `git merge-file` (`make_copy.py`). -/
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.NumberTheory.Chebyshev

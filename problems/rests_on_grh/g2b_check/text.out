@@ -1,0 +1,3 @@
+TEXT EQUAL: exists_siegel_constant (problems/siegel_zeros/RhSiegel/AllCharacters.lean) vs exists_siegel_constant_onGRH
+TEXT EQUAL: exists_siegel_constant (problems/qrh1_uncond/QRH1Uncond/SiegelUncond.lean) vs exists_siegel_constant_onGRH
+normalised statement: {ε : ℝ} (hε : 0 < ε) : ∃ C : ℝ, 0 < C ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 → C * (q : ℝ) ^ (-ε) ≤ ‖χ.LFunction 1‖

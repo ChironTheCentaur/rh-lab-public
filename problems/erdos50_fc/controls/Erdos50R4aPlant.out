@@ -1,0 +1,82 @@
+controls/Erdos50R4aPlant.lean:6:88: error: Type mismatch
+  continuousOn f hf
+has type
+  ContinuousOn f (Set.Icc 0 1)
+but is expected to have type
+  ContinuousOn f (Set.Icc 0 2)
+controls/Erdos50R4aPlant.lean:7:72: error: Type mismatch
+  continuousOn f hf
+has type
+  ContinuousOn f (Set.Icc 0 1)
+but is expected to have type
+  Continuous f
+controls/Erdos50R4aPlant.lean:8:94: error: Type mismatch
+  (singular_iff_ae f hf).mpr
+has type
+  (∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 1), derivWithin f (Set.Icc 0 1) x = 0) →
+    IsPurelySingularOn f (Set.Icc 0 1)
+but is expected to have type
+  IsPurelySingularOn f (Set.Icc 0 1)
+controls/Erdos50R4aPlant.lean:9:88: error: Type mismatch
+  (singular_iff_ae f hf).mp
+has type
+  IsPurelySingularOn f (Set.Icc 0 1) →
+    ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 1), derivWithin f (Set.Icc 0 1) x = 0
+but is expected to have type
+  ContinuousOn f (Set.Icc 0 1)
+controls/Erdos50R4aPlant.lean:10:147: error: Type mismatch
+  continuousOn f hf
+has type
+  ContinuousOn f (Set.Icc 0 1)
+but is expected to have type
+  ¬∃ x ∈ Set.Icc 0 1, ∃ y > 0, HasDerivWithinAt f y (Set.Icc 0 1) x
+controls/Erdos50R4aPlant.lean:11:171: error: Type mismatch
+  hd_selfsim hp hW hd hU
+has type
+  W.HasDensity (u / (↑p - 1))
+but is expected to have type
+  W.HasDensity (u / ↑p)
+controls/Erdos50R4aPlant.lean:12:194: error: Application type mismatch: The argument
+  hp
+has type
+  1 ≤ p
+but is expected to have type
+  2 ≤ p
+in the application
+  hd_selfsim hp
+controls/Erdos50R4aPlant.lean:13:113: error: Application type mismatch: The argument
+  hε
+has type
+  ε ≤ rho Y
+but is expected to have type
+  ε ≤ rho Y / 2
+in the application
+  hd_S_small Y hY hε
+controls/Erdos50R4aPlant.lean:14:101: error: Type mismatch
+  hd_S_small Y hY hε hv
+has type
+  v ≤ 4 / ↑Y
+but is expected to have type
+  v ≤ 2 / ↑Y
+controls/Erdos50R4aPlant.lean:15:200: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.57 ≤ ?m.57
+but is expected to have type
+  0 < 0
+in the application
+  band_le hN hS le_rfl
+controls/Erdos50R4aPlant.lean:16:63: error: Application type mismatch: The argument
+  heq
+has type
+  h T = h T'
+but is expected to have type
+  ∀ p ∈ ?m.3, Nat.Prime p
+in the application
+  h_inj heq
+controls/Erdos50R4aPlant.lean:17:53: error: Type mismatch
+  hd_C0 N
+has type
+  (C0 N).HasDensity (rho N)
+but is expected to have type
+  (C0 N).HasDensity (rho (N + 1))

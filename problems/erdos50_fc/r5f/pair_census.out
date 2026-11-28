@@ -1,0 +1,45 @@
+## j=18 h=2^-18 L=1 theta=0.72 beta_j=0.00696  X0=530  heavy X'=11795 atoms=11786  candidate m=420
+pairs 1961, own-dominated (P^2 d_J <= 1) 1880 (fraction 0.959); prefix-related atoms dropped 0
+class (hits in N_j)                 all        own     per pair per own pair
+top siblings (b = P)                  7          0       0.0036       0.0000
+other single-prime                    0          0       0.0000       0.0000
+cousins omega(b')>=2                 93         91       0.0474       0.0484
+  of which b top segment             93         91       0.0474       0.0484
+  of which g = 1 (b = m)             39         37       0.0199       0.0197
+pairs with >= 1 unrelated heavy atom in N_j: all 0.0500, own 0.0473;  Poisson model cK/j = 0.1350
+C1 non-top single-prime b: 0 (real), census sets (a)=(b): True (7 hits)
+C2 per-m Prop R: violations 0, worst ratio 0.0514;  C3/E: violations 0 / 0, worst phi(g)/(2 beta b') 0.2311
+## j=20 h=2^-20 L=1 theta=0.72 beta_j=0.00564  X0=1697  heavy X'=42466 atoms=42476  candidate m=1345
+pairs 7118, own-dominated (P^2 d_J <= 1) 6116 (fraction 0.859); prefix-related atoms dropped 0
+class (hits in N_j)                 all        own     per pair per own pair
+top siblings (b = P)                137          0       0.0192       0.0000
+other single-prime                    0          0       0.0000       0.0000
+cousins omega(b')>=2                242        228       0.0340       0.0373
+  of which b top segment            242        228       0.0340       0.0373
+  of which g = 1 (b = m)             92         78       0.0129       0.0128
+pairs with >= 1 unrelated heavy atom in N_j: all 0.0499, own 0.0343;  Poisson model cK/j = 0.1215
+C1 non-top single-prime b: 0 (real), census sets (a)=(b): True (137 hits)
+C2 per-m Prop R: violations 0, worst ratio 0.1120;  C3/E: violations 0 / 0, worst phi(g)/(2 beta b') 0.2439
+## j=22 h=2^-22 L=1 theta=0.72 beta_j=0.00466  X0=5557  heavy X'=154425 atoms=154400  candidate m=4491
+pairs 26300, own-dominated (P^2 d_J <= 1) 19504 (fraction 0.742); prefix-related atoms dropped 0
+class (hits in N_j)                 all        own     per pair per own pair
+top siblings (b = P)               1357          0       0.0516       0.0000
+other single-prime                    0          0       0.0000       0.0000
+cousins omega(b')>=2                782        752       0.0297       0.0386
+  of which b top segment            780        750       0.0297       0.0385
+  of which g = 1 (b = m)            238        210       0.0090       0.0108
+pairs with >= 1 unrelated heavy atom in N_j: all 0.0690, own 0.0346;  Poisson model cK/j = 0.1105
+C1 non-top single-prime b: 0 (real), census sets (a)=(b): True (1357 hits)
+C2 per-m Prop R: violations 0, worst ratio 0.1188;  C3/E: violations 0 / 0, worst phi(g)/(2 beta b') 0.2061
+## j=24 h=2^-24 L=1 theta=0.72 beta_j=0.00391  X0=18531  heavy X'=566235 atoms=566238  candidate m=15071
+pairs 97889, own-dominated (P^2 d_J <= 1) 65921 (fraction 0.673); prefix-related atoms dropped 0
+class (hits in N_j)                 all        own     per pair per own pair
+top siblings (b = P)              10812          0       0.1105       0.0000
+other single-prime                    0          0       0.0000       0.0000
+cousins omega(b')>=2               3075       2969       0.0314       0.0450
+  of which b top segment           3059       2953       0.0312       0.0448
+  of which g = 1 (b = m)            958        880       0.0098       0.0133
+pairs with >= 1 unrelated heavy atom in N_j: all 0.0929, own 0.0355;  Poisson model cK/j = 0.1013
+C1 non-top single-prime b: 0 (real), census sets (a)=(b): True (10812 hits)
+C2 per-m Prop R: violations 0, worst ratio 0.1225;  C3/E: violations 0 / 0, worst phi(g)/(2 beta b') 0.2364
+RF5CHECK PASS

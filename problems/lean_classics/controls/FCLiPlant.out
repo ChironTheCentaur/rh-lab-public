@@ -1,0 +1,36 @@
+controls/FCLiPlant.lean:7:55: error: Type mismatch
+  li_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 0, 0 ≤ lambda n
+controls/FCLiPlant.lean:9:55: error: Type mismatch
+  li_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n ≥ 0, 0 < lambda n
+controls/FCLiPlant.lean:11:55: error: Type mismatch
+  li_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 1, 0 < lambda n
+controls/FCLiPlant.lean:13:43: error: Type mismatch
+  li_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n
+but is expected to have type
+  False ↔ ∀ n > 0, 0 < lambda n
+controls/FCLiPlant.lean:16:65: error: Type mismatch
+  li_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n
+but is expected to have type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < ∑' (ρ : ↑nontrivialPosZeros), (1 - (1 - 1 / ↑ρ) ^ n).im
+controls/FCLiPlant.lean:18:47: error: Type mismatch
+  li_criterion
+has type
+  RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n
+but is expected to have type
+  0 < lambda n

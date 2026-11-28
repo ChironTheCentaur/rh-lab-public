@@ -6,9 +6,9 @@ authors:
   - given-names: "Skyler"
     family-names: "Niedzielski"
     alias: "ChironTheCentaur"
-version: "0.3.0"
+version: "0.4.0"
 license: Apache-2.0
-date-released: "2026-11-26"
+date-released: "2026-11-27"
 repository-code: "https://github.com/ChironTheCentaur/rh-lab-public"
 keywords:
   - Riemann hypothesis

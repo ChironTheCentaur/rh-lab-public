@@ -1,0 +1,15 @@
+min atom distance to lattice (cells): P61 4.50e-06, P89 9.68e-08
+finite         plant=-        intervals=8191 violations=0 eps=1.2e-13 D_lo=0.192 window mass=2.41e-01 expected=PASS -> OK
+tail           plant=-        intervals=8191 violations=0 eps=1.2e-13 D_lo=0.192 window mass=2.41e-01 expected=PASS -> OK
+discard        plant=-        intervals=8191 violations=0 eps=6.7e-07 D_lo=0.298 window mass=2.84e-01 expected=PASS -> OK
+plant_shift    plant=shift    intervals=8191 violations=8069 eps=8.0e-14 D_lo=0.192 window mass=2.41e-01 expected=FAIL -> OK
+plant_dropD    plant=dropD    intervals=8191 violations=8191 eps=6.7e-07 D_lo=0.225 window mass=2.84e-01 expected=FAIL -> OK
+plant_notail   plant=notail   intervals=8191 violations=3555 eps=1.2e-13 D_lo=0.192 window mass=2.41e-01 expected=FAIL -> OK
+plant_sc0      plant=sc0      intervals=8191 violations=3499 eps=1.2e-13 D_lo=0.192 window mass=2.41e-01 expected=FAIL -> OK
+vsmall         plant=-        intervals=8191 violations=0 eps=1.3e-05 D_lo=0.192 window mass=1.12e-01 expected=PASS -> OK
+plant_lostV0   plant=lostV0   intervals=8191 violations=189 eps=3.1e-14 D_lo=0.192 window mass=1.12e-01 expected=FAIL -> OK
+plant_convhalf plant=convhalf intervals=8191 violations=31 eps=1.3e-05 D_lo=0.192 window mass=1.11e-01 expected=FAIL -> OK
+sieve          count=50837942 expected=PASS -> OK
+plant_sieve    count=50837941 expected=FAIL -> OK
+SELFTEST PASS
+exit=0

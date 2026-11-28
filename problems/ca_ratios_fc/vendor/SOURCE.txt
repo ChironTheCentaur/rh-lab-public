@@ -1,0 +1,6 @@
+SixExponentials.lean and SixExponentials/Basic/*.lean are copied byte for byte from
+  https://github.com/carlok/six-exponentials-lean  commit b42d65be65fc4e4a7cea3ba965aabea8f1df8028
+  (Apache-2.0, Copyright (c) 2026 Carlo Perassi; LICENSE.six-exponentials beside this file),
+the source that LeanPool/lean-pool's `SixExponentials` (PALOMAR-2026-11-22-000020) was ported from.
+Same Lean (v4.35.0) and Mathlib (56a005855ea17e0b0958f73ec801ae140b0a1679) as problems/lean_classics, so unchanged.
+sha256 of each copied file is in vendor/SHA256SUMS (check: cd .. && sha256sum -c vendor/SHA256SUMS).

@@ -1,3 +1,8 @@
+/- rh-lab modification notice (Apache License 2.0, section 4(b)).
+Source: file `PrimeNumberTheoremAnd/Wiener.lean` of kimihiro64/PrimeNumberTheoremAnd (https://github.com/kimihiro64/PrimeNumberTheoremAnd, a fork of AlexKontorovich/PrimeNumberTheoremAnd), commit f8f58c749d6cde8a641348fcd5e4702993651cd6.
+Copyright: its authors; the upstream copyright and author lines, where the file has them, are kept below.
+Licensed under the Apache License, Version 2.0 (`problems/robin1984_v435/pnt/LICENSE.PrimeNumberTheoremAnd`).
+Changed by rh-lab in 2026: fork file kept where it conflicts with upstream 127b50e3 (`make_copy.py`), then ported by `fix_v435.py`. -/
 import Architect
 import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 import Mathlib.Analysis.Normed.Group.Tannery
@@ -534,15 +539,15 @@ lemma limiting_fourier_aux (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1
   norm_cast
   simp [mul_assoc, ← rpow_add l3]
 
-section nabla
+section wienerNabla
 
 variable {α E : Type*} [OfNat α 1] [Add α] [Sub α] {u : α → ℂ}
 
 def cumsum [AddCommMonoid E] (u : ℕ → E) (n : ℕ) : E := ∑ i ∈ Finset.range n, u i
 
-def nabla [Sub E] (u : α → E) (n : α) : E := u (n + 1) - u n
+def wienerNabla [Sub E] (u : α → E) (n : α) : E := u (n + 1) - u n
 
-/- `nnabla` is the backward difference `u n - u (n+1)`; kept alongside `nabla`
+/- `nnabla` is the backward difference `u n - u (n+1)`; kept alongside `wienerNabla`
    for summation-by-parts identities that prefer that orientation. -/
 def nnabla [Sub E] (u : α → E) (n : α) : E := u n - u (n + 1)
 
@@ -554,8 +559,8 @@ lemma cumsum_succ [AddCommMonoid E] {u : ℕ → E} (n : ℕ) :
     cumsum u (n + 1) = cumsum u n + u n := by
   simp [cumsum, Finset.sum_range_succ]
 
-@[simp] lemma nabla_cumsum [AddCommGroup E] {u : ℕ → E} : nabla (cumsum u) = u := by
-  ext n ; simp [nabla, cumsum, Finset.range_add_one]
+@[simp] lemma nabla_cumsum [AddCommGroup E] {u : ℕ → E} : wienerNabla (cumsum u) = u := by
+  ext n ; simp [wienerNabla, cumsum, Finset.range_add_one]
 
 lemma neg_cumsum [AddCommGroup E] {u : ℕ → E} : -(cumsum u) = cumsum (-u) :=
   funext (fun n => by simp [cumsum])
@@ -564,11 +569,11 @@ lemma cumsum_nonneg {u : ℕ → ℝ} (hu : 0 ≤ u) : 0 ≤ cumsum u :=
   fun _ => Finset.sum_nonneg (fun i _ => hu i)
 
 omit [Sub α] in
-lemma neg_nabla [Ring E] {u : α → E} : -(nabla u) = nnabla u := by ext n ; simp [nabla, nnabla]
+lemma neg_nabla [Ring E] {u : α → E} : -(wienerNabla u) = nnabla u := by ext n ; simp [wienerNabla, nnabla]
 
 omit [Sub α] in
-@[simp] lemma nabla_mul [Ring E] {u : α → E} {c : E} : nabla (fun n => c * u n) = c • nabla u := by
-  ext n ; simp [nabla, mul_sub]
+@[simp] lemma nabla_mul [Ring E] {u : α → E} {c : E} : wienerNabla (fun n => c * u n) = c • wienerNabla u := by
+  ext n ; simp [wienerNabla, mul_sub]
 
 omit [Sub α] in
 @[simp] lemma nnabla_mul [Ring E] {u : α → E} {c : E} :
@@ -578,7 +583,7 @@ omit [Sub α] in
 lemma nnabla_cast (u : ℝ → E) [Sub E] : nnabla u ∘ ((↑) : ℕ → ℝ) = nnabla (u ∘ (↑)) := by
   ext n ; simp [nnabla]
 
-end nabla
+end wienerNabla
 
 lemma Finset.sum_shift_front {E : Type*} [Ring E] {u : ℕ → E} {n : ℕ} :
     cumsum u (n + 1) = u 0 + cumsum (shift u) n := by
@@ -596,7 +601,7 @@ lemma Finset.sum_shift_back' {E : Type*} [Ring E] {u : ℕ → E} :
     shift (cumsum u) = cumsum u + u := by
   ext n ; apply Finset.sum_shift_back
 
-lemma summation_by_parts {E : Type*} [Ring E] {a A b : ℕ → E} (ha : a = nabla A) {n : ℕ} :
+lemma summation_by_parts {E : Type*} [Ring E] {a A b : ℕ → E} (ha : a = wienerNabla A) {n : ℕ} :
     cumsum (a * b) (n + 1) = A (n + 1) * b n - A 0 * b 0 -
     cumsum (shift A * fun i => (b (i + 1) - b i)) n := by
   have l1 : ∑ x ∈ Finset.range (n + 1), A (x + 1) * b x = ∑ x ∈ Finset.range n,
@@ -605,16 +610,16 @@ lemma summation_by_parts {E : Type*} [Ring E] {a A b : ℕ → E} (ha : a = nabl
   have l2 : ∑ x ∈ Finset.range (n + 1), A x * b x = A 0 * b 0 + ∑ x ∈ Finset.range n,
       A (x + 1) * b (x + 1) :=
     Finset.sum_shift_front
-  simp only [cumsum, ha, Pi.mul_apply, nabla, sub_mul, Finset.sum_sub_distrib, l1, l2, shift,
+  simp only [cumsum, ha, Pi.mul_apply, wienerNabla, sub_mul, Finset.sum_sub_distrib, l1, l2, shift,
     mul_sub]
   abel
 
 lemma summation_by_parts' {E : Type*} [Ring E] {a b : ℕ → E} {n : ℕ} :
-    cumsum (a * b) (n + 1) = cumsum a (n + 1) * b n - cumsum (shift (cumsum a) * nabla b) n := by
+    cumsum (a * b) (n + 1) = cumsum a (n + 1) * b n - cumsum (shift (cumsum a) * wienerNabla b) n := by
   simpa using! summation_by_parts (a := a) (b := b) (A := cumsum a) (by simp)
 
 lemma summation_by_parts'' {E : Type*} [Ring E] {a b : ℕ → E} :
-    shift (cumsum (a * b)) = shift (cumsum a) * b - cumsum (shift (cumsum a) * nabla b) := by
+    shift (cumsum (a * b)) = shift (cumsum a) * b - cumsum (shift (cumsum a) * wienerNabla b) := by
   ext n ; apply summation_by_parts'
 
 lemma summable_iff_bounded {u : ℕ → ℝ} (hu : 0 ≤ u) :
@@ -790,36 +795,36 @@ theorem log_add_div_isBigO_log (a : ℝ) {b : ℝ} (hb : 0 < b) :
     (fun x ↦ Real.log ((x + a) / b)) =O[atTop] fun x ↦ Real.log x := by
   convert log_mul_add_isBigO_log (inv_pos.mpr hb) (a / b) using 3 ; ring
 
-lemma log_add_one_sub_log_le {x : ℝ} (hx : 0 < x) : nabla Real.log x ≤ x⁻¹ := by
+lemma log_add_one_sub_log_le {x : ℝ} (hx : 0 < x) : wienerNabla Real.log x ≤ x⁻¹ := by
   have l1 : ContinuousOn Real.log (Icc x (x + 1)) := by
     apply continuousOn_log.mono ; intro t ⟨h1, _⟩ ; simp ; linarith
   have l2 t (ht : t ∈ Ioo x (x + 1)) : HasDerivAt Real.log t⁻¹ t :=
     Real.hasDerivAt_log (by linarith [ht.1])
   obtain ⟨t, ⟨ht1, _⟩, htx⟩ := exists_hasDerivAt_eq_slope Real.log (·⁻¹) (by linarith) l1 l2
   simp only [add_sub_cancel_left, div_one] at htx
-  rw [nabla, ← htx, inv_le_inv₀ (by linarith) hx]
+  rw [wienerNabla, ← htx, inv_le_inv₀ (by linarith) hx]
   exact ht1.le
 
-lemma nabla_log_main : nabla Real.log =O[atTop] fun x ↦ 1 / x := by
+lemma nabla_log_main : wienerNabla Real.log =O[atTop] fun x ↦ 1 / x := by
   apply IsBigO.of_bound 1
   filter_upwards [eventually_gt_atTop 0] with x l1
   have l2 : log x ≤ log (x + 1) := log_le_log l1 (by linarith)
-  simpa [nabla, abs_eq_self.mpr l1.le, abs_eq_self.mpr (sub_nonneg.mpr l2)] using
+  simpa [wienerNabla, abs_eq_self.mpr l1.le, abs_eq_self.mpr (sub_nonneg.mpr l2)] using
     log_add_one_sub_log_le l1
 
 lemma nabla_log {b : ℝ} (hb : 0 < b) :
-    nabla (fun x => Real.log (x / b)) =O[atTop] (fun x => 1 / x) := by
+    wienerNabla (fun x => Real.log (x / b)) =O[atTop] (fun x => 1 / x) := by
   refine EventuallyEq.trans_isBigO ?_ nabla_log_main
   filter_upwards [eventually_gt_atTop 0] with x l2
-  rw [nabla, log_div (by linarith) (by linarith), log_div l2.ne.symm (by linarith), nabla] ; ring
+  rw [wienerNabla, log_div (by linarith) (by linarith), log_div l2.ne.symm (by linarith), wienerNabla] ; ring
 
 lemma nnabla_mul_log_sq (a : ℝ) {b : ℝ} (hb : 0 < b) :
-    nabla (fun x => x * (a + Real.log (x / b) ^ 2)) =O[atTop] (fun x => Real.log x ^ 2) := by
+    wienerNabla (fun x => x * (a + Real.log (x / b) ^ 2)) =O[atTop] (fun x => Real.log x ^ 2) := by
 
-  have l1 : nabla (fun n => n * (a + Real.log (n / b) ^ 2)) = fun n =>
+  have l1 : wienerNabla (fun n => n * (a + Real.log (n / b) ^ 2)) = fun n =>
       a + Real.log ((n + 1) / b) ^ 2 +
         (n * (Real.log ((n + 1) / b) ^ 2 - Real.log (n / b) ^ 2)) := by
-    ext n ; simp [nabla] ; ring
+    ext n ; simp [wienerNabla] ; ring
   have l2 := (isLittleO_const_of_tendsto_atTop a
     ((tendsto_pow_atTop two_ne_zero).comp tendsto_log_atTop)).isBigO
   have l3 := (log_add_div_isBigO_log 1 hb).sq
@@ -892,7 +897,7 @@ lemma nnabla_bound_aux {x : ℝ} (hx : 0 < x) :
     gcongr
 
   have l6 : (fun n => d (n + 1) - d n) =O[atTop] (fun n => (Real.log n) ^ 2) := by
-    simpa [d, nabla] using! (nnabla_mul_log_sq ((2 * π) ^ 2) hx)
+    simpa [d, wienerNabla] using! (nnabla_mul_log_sq ((2 * π) ^ 2) hx)
 
   apply EventuallyEq.trans_isBigO l1
 

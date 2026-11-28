@@ -1,0 +1,33 @@
+name = "RestsOnGRHRobin"
+version = "0.1.0"
+defaultTargets = ["RestsOnGRHRobin"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+# Robin1984-based RH ⇒ X theorems on grh-lean (label RESTS_ON_GRH). Separate from problems/rests_on_grh because
+# LeanClassics/Zeta23 and robin1984_v435's PrimeNumberTheoremAnd fork share module and declaration names.
+# WashingtonYang and NicolasRH bring Robin1984V435 (and its pnt fork) and RobinFinite by path; Mathlib 56a00585 throughout.
+[[require]]
+name = "WashingtonYang"
+path = "../washington_yang"
+
+# Nicolas / Robin / Lagarias criteria (G3b). Brings nicolas_rh's own LeanClassics copy (module names LeanClassics.*), which
+# is why this package does not require problems/lean_classics. Same Robin1984V435 path as WashingtonYang's.
+[[require]]
+name = "NicolasRH"
+path = "../nicolas_rh"
+
+# Levent Alpöge's GRH proof (lsernau/grh-lean, compact edition), pinned. Same Mathlib commit as above.
+# It supplies the root-namespace theorem `riemannHypothesis : RiemannHypothesis` (Mathlib's RiemannHypothesis)
+# and the Dirichlet-L statements in its `Statements` module.
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+[[lean_lib]]
+name = "RestsOnGRHRobin"

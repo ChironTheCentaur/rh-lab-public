@@ -1,0 +1,18 @@
+name = "Erdos50FC"
+version = "0.1.0"
+defaultTargets = ["Erdos50FC"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Erdős #50 (Schoenberg's distribution of φ(n)/n), in formal-conjectures' wording
+# (`Erdos50.erdos_50`, open). Own package so lean_classics batches are unchanged; Mathlib and
+# Mertens' third theorem come from lean_classics.
+[[require]]
+name = "LeanClassics"
+path = "../lean_classics"
+
+[[lean_lib]]
+name = "Erdos50FC"

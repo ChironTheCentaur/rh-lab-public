@@ -1,0 +1,124 @@
+controls/FCCriteriaPlant.lean:13:2: error: Type mismatch
+  beurling_nyman_criterion
+has type
+  RiemannHypothesis ↔
+    Dense
+      {x |
+        ∃ n c θ, ∃ (hθ : ∀ (ν : Fin n), θ ν ∈ Set.Ioc 0 1), ∃ (_ : ∑ ν, c ν * θ ν = 0), fractScalarInvSumL2 n c θ = x}
+but is expected to have type
+  RiemannHypothesis ↔
+    Dense
+      {x |
+        ∃ n c θ, ∃ (hθ : ∀ (ν : Fin n), θ ν ∈ Set.Ioo 0 1), ∃ (_ : ∑ ν, c ν * θ ν = 0), fractScalarInvSumL2 n c θ = x}
+controls/FCCriteriaPlant.lean:17:2: error: Type mismatch
+  beurling_nyman_criterion
+has type
+  RiemannHypothesis ↔
+    Dense
+      {x | ∃ n c θ, ∃ (_ : ∀ (ν : Fin n), θ ν ∈ Set.Ioc 0 1) (_ : ∑ ν, c ν * θ ν = 0), fractScalarInvSumL2 n c θ = x}
+but is expected to have type
+  RiemannHypothesis ↔ Dense {x | ∃ n c θ, ∃ (_ : ∀ (ν : Fin n), θ ν ∈ Set.Ioc 0 1), fractScalarInvSumL2 n c θ = x}
+controls/FCCriteriaPlant.lean:22:2: error: Type mismatch
+  weil_positivity_criterion
+has type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes),
+                weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+            0
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          0 ≤
+            weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes), weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x))
+controls/FCCriteriaPlant.lean:27:2: error: Type mismatch
+  weil_positivity_criterion
+has type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes),
+                weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+            0
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+            ∑' (p : Nat.Primes), weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+          0
+controls/FCCriteriaPlant.lean:31:2: error: Type mismatch
+  weil_positivity_criterion
+has type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes),
+                weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+            0
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g → weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤ 0
+controls/FCCriteriaPlant.lean:35:2: error: Type mismatch
+  weil_positivity_criterion
+has type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes),
+                weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+            0
+but is expected to have type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] ⇑g) +
+              ∑' (p : Nat.Primes), weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] ⇑g) ≤
+            0
+controls/FCCriteriaPlant.lean:40:2: error: Type mismatch
+  weil_positivity_criterion
+has type
+  RiemannHypothesis ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes),
+                weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+            0
+but is expected to have type
+  False ↔
+    ∀ (g : ℝ →C_c ℝ),
+      ContDiff ℝ ∞ ⇑g →
+        IsTestFunction ⇑g →
+          weilArchimedean (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) +
+              ∑' (p : Nat.Primes),
+                weilNonArchimedean (↑p) (⇑g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] fun x => g (-x)) ≤
+            0
+controls/FCCriteriaPlant.lean:44:7: warning: Variable name `hθ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+controls/FCCriteriaPlant.lean:44:37: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

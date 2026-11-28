@@ -1,0 +1,26 @@
+controls/ChebyshevMod4MeanSquarePlant.lean:8:90: error: Type mismatch
+  integral_sq_psiChi4_le
+has type
+  GRHchi4 → ∃ K, 0 ≤ K ∧ ∀ (X : ℝ), 1 ≤ X → ∫ (x : ℝ) in X..2 * X, psiChi4 x ^ 2 ≤ K * X ^ 2
+but is expected to have type
+  ∃ K, 0 ≤ K ∧ ∀ (X : ℝ), 1 ≤ X → ∫ (x : ℝ) in X..2 * X, psiChi4 x ^ 2 ≤ K * X ^ 2
+controls/ChebyshevMod4MeanSquarePlant.lean:10:100: error: Type mismatch
+  integral_sq_psiChi4_le h
+has type
+  ∃ K, 0 ≤ K ∧ ∀ (X : ℝ), 1 ≤ X → ∫ (x : ℝ) in X..2 * X, psiChi4 x ^ 2 ≤ K * X ^ 2
+but is expected to have type
+  ∃ K, 0 ≤ K ∧ ∀ (X : ℝ), 1 ≤ X → ∫ (x : ℝ) in X..2 * X, psiChi4 x ^ 2 ≤ K * X
+controls/ChebyshevMod4MeanSquarePlant.lean:12:101: error: Type mismatch
+  integral_sq_Dchi_le h
+has type
+  ∃ K, 0 ≤ K ∧ ∀ (Y : ℝ), 8 ≤ Y → ∫ (y : ℝ) in Y..2 * Y, Dchi y ^ 2 ≤ K * Y ^ 2
+but is expected to have type
+  ∃ K < 0, ∀ (Y : ℝ), 8 ≤ Y → ∫ (y : ℝ) in Y..2 * Y, Dchi y ^ 2 ≤ K * Y ^ 2
+controls/ChebyshevMod4MeanSquarePlant.lean:14:138: error: Type mismatch
+  integral_sq_psiChi4_shift_sub_le h
+has type
+  ∃ K,
+    0 ≤ K ∧
+      ∀ (X δ : ℝ), 1 ≤ X → 0 < δ → δ ≤ 1 → ∫ (x : ℝ) in X..2 * X, (psiChi4 (x + δ * x) - psiChi4 x) ^ 2 ≤ K * X ^ 2
+but is expected to have type
+  ∃ K, 0 ≤ K ∧ ∀ (X δ : ℝ), 1 ≤ X → 0 < δ → ∫ (x : ℝ) in X..2 * X, (psiChi4 (x + δ * x) - psiChi4 x) ^ 2 ≤ K * X ^ 2

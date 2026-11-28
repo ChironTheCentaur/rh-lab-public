@@ -1,0 +1,88 @@
+plant no-neighbours caught at 9549 6 0
+plant no-neighbours caught at 9549 6 1
+plant depth-1 NOT caught at 9549 6 1
+plant no-neighbours caught at 9549 6 2
+plant depth-1 NOT caught at 9549 6 2
+plant no-neighbours caught at 9549 7 0
+plant no-neighbours caught at 9549 7 1
+plant depth-1 NOT caught at 9549 7 1
+plant no-neighbours caught at 9549 7 2
+plant depth-1 NOT caught at 9549 7 2
+plant no-neighbours caught at 9549 8 0
+plant no-neighbours caught at 9549 8 1
+plant depth-1 NOT caught at 9549 8 1
+plant no-neighbours caught at 9549 8 2
+plant depth-1 NOT caught at 9549 8 2
+plant no-neighbours caught at 9600 6 0
+plant no-neighbours caught at 9600 6 1
+plant depth-1 NOT caught at 9600 6 1
+plant no-neighbours caught at 9600 6 2
+plant depth-1 NOT caught at 9600 6 2
+plant no-neighbours caught at 9600 7 0
+plant no-neighbours caught at 9600 7 1
+plant depth-1 NOT caught at 9600 7 1
+plant no-neighbours caught at 9600 7 2
+plant depth-1 NOT caught at 9600 7 2
+plant no-neighbours caught at 9600 8 0
+plant no-neighbours caught at 9600 8 1
+plant depth-1 NOT caught at 9600 8 1
+plant no-neighbours caught at 9600 8 2
+plant depth-1 NOT caught at 9600 8 2
+plant no-neighbours caught at 9601 6 0
+plant no-neighbours caught at 9601 6 1
+plant depth-1 NOT caught at 9601 6 1
+plant no-neighbours caught at 9601 6 2
+plant depth-1 NOT caught at 9601 6 2
+plant no-neighbours caught at 9601 7 0
+plant no-neighbours caught at 9601 7 1
+plant depth-1 NOT caught at 9601 7 1
+plant no-neighbours caught at 9601 7 2
+plant depth-1 NOT caught at 9601 7 2
+plant no-neighbours caught at 9601 8 0
+plant no-neighbours caught at 9601 8 1
+plant depth-1 NOT caught at 9601 8 1
+plant no-neighbours caught at 9601 8 2
+plant depth-1 NOT caught at 9601 8 2
+plant no-neighbours caught at 9672 6 0
+plant no-neighbours caught at 9672 6 1
+plant depth-1 NOT caught at 9672 6 1
+plant no-neighbours caught at 9672 6 2
+plant depth-1 NOT caught at 9672 6 2
+plant no-neighbours caught at 9672 7 0
+plant no-neighbours caught at 9672 7 1
+plant depth-1 NOT caught at 9672 7 1
+plant no-neighbours caught at 9672 7 2
+plant depth-1 NOT caught at 9672 7 2
+plant no-neighbours caught at 9672 8 0
+plant no-neighbours caught at 9672 8 1
+plant depth-1 NOT caught at 9672 8 1
+plant no-neighbours caught at 9672 8 2
+plant depth-1 NOT caught at 9672 8 2
+plant depth-1 fam2 NOT caught at 9536 6 1
+plant depth-1 fam2 NOT caught at 9536 6 2
+plant depth-1 fam2 caught at 9536 6 3
+plant depth-1 fam2 NOT caught at 9536 7 1
+plant depth-1 fam2 caught at 9536 7 2
+plant depth-1 fam2 NOT caught at 9536 7 3
+plant depth-1 fam2 caught at 9536 8 1
+plant depth-1 fam2 NOT caught at 9536 8 2
+plant depth-1 fam2 NOT caught at 9536 8 3
+plant depth-1 fam2 NOT caught at 9632 6 1
+plant depth-1 fam2 NOT caught at 9632 6 2
+plant depth-1 fam2 caught at 9632 6 3
+plant depth-1 fam2 NOT caught at 9632 7 1
+plant depth-1 fam2 caught at 9632 7 2
+plant depth-1 fam2 NOT caught at 9632 7 3
+plant depth-1 fam2 caught at 9632 8 1
+plant depth-1 fam2 NOT caught at 9632 8 2
+plant depth-1 fam2 NOT caught at 9632 8 3
+plant tiled-parent NOT caught at 9549 0
+plant tiled-parent NOT caught at 9549 1
+plant tiled-parent NOT caught at 9549 2
+plant tiled-parent NOT caught at 9601 0
+plant tiled-parent NOT caught at 9601 1
+plant tiled-parent NOT caught at 9601 2
+plant tiled-parent caught at 9672 0
+plant tiled-parent caught at 9672 1
+plant tiled-parent caught at 9672 2
+SELFTEST PASS

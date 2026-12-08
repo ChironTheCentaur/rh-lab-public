@@ -22,15 +22,26 @@ Sibling package to `problems/hecke_bridge` (Lean `v4.34.1`, OpenAI's Mathlib pin
    - `LFunction_ne_zero_of_ERH_of_factorization`: master Layer A theorem — any character `χ` (primitive OR imprimitive via `IsInducedBy`) sitting in a `HasDedekindFactorization χ L` satisfies `ERH.ExtendedRiemannHypothesis L → ∀ s, 1/2 < s.re → s ≠ 1 → LFunction χ s ≠ 0`.
    - `LFunction_ne_zero_of_ERH_principal` (**unconditional `d = 1` discharge**): ALL principal Hecke characters (`χ.residue = 1`, arbitrary nonzero modulus) under `ERH.ExtendedRiemannHypothesis K`.
 
-4. **Local Euler-Factor Engine & Unconditional Order `d ∈ {2, 3, 6}` Discharges (`HeckeOnERH/KummerFactorization.lean`)**:
-   - `hasDedekindFactorization_of_local_euler`: reduces `HasDedekindFactorization χ L` to finite `p`-local Euler-factor polynomial identities over rational primes `p : Nat.Primes` (zero logarithm branch-cut issues).
-   - `cyclotomic_local_euler_factor`: exact `p`-local Euler factor of `NumberField.dedekindZeta (CyclotomicField n ℚ)` at every rational prime `p` (ramified or unramified).
-   - `normChar m ψ`: general norm-lift Hecke character on `O = ℤ[ω]` with `idealChar (normChar m ψ) I = ψ (Ideal.absNorm I)`.
-   - Explicit primitive Hecke characters of exact orders `2`, `3`, and `6` (`chi2`, `chi3`, `chi3Sq`, `chi6`, `chi6Pow5`) with certified exact order witnesses (`chi2_eval_ramified_three`, `chi3_eval_two`, `chi6_eval_seven`, `neg_zeta3_order_six`), discharging:
-     - `LFunction_ne_zero_of_ERH_order2` (via `CyclotomicField 12 ℚ`, all imprimitive characters induced by `chi2`),
-     - `LFunction_ne_zero_of_ERH_order3` (via `CyclotomicField 9 ℚ`, all imprimitive characters induced by `chi3` / `chi3Sq`),
-     - `LFunction_ne_zero_of_ERH_order6` (via `CyclotomicField 36 ℚ`, all imprimitive characters induced by `chi6` / `chi6Pow5`),
-     - `LFunction_ne_zero_of_ERH_all_divisors_of_six` (simultaneous discharge for `d = 1, 2, 3, 6` from `ERH.ExtendedRiemannHypothesis (CyclotomicField 36 ℚ)`).
+4. **Local Euler-Factor Engine & Cyclotomic Order `d ∈ {2, 3, 6}` Discharges (`HeckeOnERH/KummerFactorization.lean`)**:
+   - `hasDedekindFactorization_of_local_euler` / `hasDedekindFactorization_of_local_euler_over_K`: reduces `HasDedekindFactorization χ L` to finite local Euler-factor identities over primes (zero logarithm branch-cut issues).
+   - `cyclotomic_local_euler_factor`: exact `p`-local Euler factor of `NumberField.dedekindZeta (CyclotomicField n ℚ)`.
+   - Explicit primitive cyclotomic Hecke characters of exact orders `2`, `3`, and `6` (`LFunction_ne_zero_of_ERH_order2`, `order3`, `order6`, `all_divisors_of_six`).
+
+5. **Eisenstein Cubic Reciprocity, Supplements, and Complete Squarefree Cubic Kummer ERH (`HeckeOnERH/CubicReciprocity.lean`, `CubicSupplements.lean`, `CubicKummerERH.lean`, `CubicUnramifiedERH.lean`)**:
+   - Full Eisenstein cubic reciprocity law (`cubicRes_reciprocity`), unit/ramified supplements, cubic Jacobi symbol, modulus `9 * c` periodicity, and `cubicHeckeChar c`.
+   - Ramified-at-3 cubic Kummer ERH (`LFunction_ne_zero_of_ERH_cubicHeckeChar`) AND unramified-at-3 cubic Kummer ERH (`UnramCubicField`, cubic Artin–Schreier element `(c'^{1/3} - 1) / (1 - ω)`, `cubicHeckeCharPrim`, `local_euler_factor_cubicKummer_unramified`).
+   - **Unified 100% squarefree cubic theorem** (`LFunction_ne_zero_of_ERH_all_squarefree_cubic`): ERH nonvanishing on `{s | 1/2 < s.re ∧ s ≠ 1}` for **every** squarefree non-cube `c ∈ ℤ[ω]` (no congruence restriction at `3`, including concrete unramified-at-3 witnesses `7 + 3ω` and `-8 - 9ω`).
+
+6. **Elementary Eisenstein Quadratic Reciprocity and Complete Squarefree Quadratic Kummer ERH (`HeckeOnERH/QuadraticReciprocity.lean`, `QuadraticKummerERH.lean`)**:
+   - Full Eisenstein quadratic reciprocity law (`quadRes_reciprocity`), 2-supplement (`quadRes_two`: `quadRes 2 π = ZMod.χ₈ (N π)`), quadratic Jacobi symbol (`quadJacobi_reciprocity_of_not_associated`), modulus `4 * c` stability (`quadJacobi_eq_of_modEq_four_mul`), `quadHeckeChar c`, and primitive `quadHeckeCharPrim c` (modulus `c` when `4 ∣ quadPrimPart c - 1`).
+   - Unified `QuadKummerField c hc` covering **100% of all squarefree non-square `c ∈ ℤ[ω]`** (both ramified and unramified at `2`, via quadratic Artin–Schreier element `(√c' - 1) / 2` and `N c mod 8` splitting law).
+   - `LFunction_ne_zero_of_ERH_quadHeckeChar` / `LFunction_ne_zero_of_ERH_quadHeckeChar_self` + infinite prime/even-prime families (`isSquarefreeNonSquare_of_prime`, `isSquarefreeNonSquare_two_mul_odd_prime`, and unramified-at-2 split/inert witnesses `-3 + 4ω`, `9 + 8ω`).
+
+7. **Sextic Compositum & Full `d ∣ 6` Kummer ERH Package (`HeckeOnERH/SexticKummerERH.lean`)**:
+   - Character multiplication `charMul χ₁ χ₂` (modulus `I₁ * I₂`), `idealChar_charMul`, and `isInducedBy_charMul`.
+   - Degree-`2 × 3` compositum `CompositumQuad c₂ hc₂ L₃` with tower divisibility (`ramificationIdx` / `inertiaDeg`), `s = 2` strict-monotonicity splitting extraction, and exact 9-case local Euler factor (`local_euler_factor_compositum`: `ζ_{L₆} = ζ_K · L(χ₂) · L(χ₃) · L(χ₃²) · L(χ₂ χ₃) · L(χ₂ χ₃²)`).
+   - **Master `d ∣ 6` ERH theorem** (`LFunction_ne_zero_of_ERH_sextic_all`): nonvanishing on `{s | 1/2 < s.re ∧ s ≠ 1}` for **all** squarefree non-square `c₂` and **all** squarefree non-cube `c₃` (zero congruence restrictions at `2` or `3`), across all 6 characters `{1, χ₂, χ₃, χ₃², χ₂ χ₃, χ₂ χ₃²}` and every imprimitive character induced by them.
+   - **Pure sextic `K(c^{1/6})` specialization** (`LFunction_ne_zero_of_ERH_pure_sextic` and prime-conductor family `LFunction_ne_zero_of_ERH_pure_sextic_prime`).
 
 ## Verification
 
@@ -40,4 +51,3 @@ lake build
 lake env lean AxiomAudit.lean
 lake env lean PlantedSorry.lean   # control: MUST print sorryAx
 ```
-

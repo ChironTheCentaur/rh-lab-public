@@ -17,4 +17,10 @@ import HeckeOnERH.EisensteinPID
 import HeckeOnERH.EulerProduct
 import HeckeOnERH.Continuation
 import HeckeOnERH.KummerFactorization
-
+import HeckeOnERH.CubicReciprocity
+import HeckeOnERH.CubicSupplements
+import HeckeOnERH.CubicKummerERH
+import HeckeOnERH.CubicUnramifiedERH
+import HeckeOnERH.QuadraticReciprocity
+import HeckeOnERH.QuadraticKummerERH
+import HeckeOnERH.SexticKummerERH

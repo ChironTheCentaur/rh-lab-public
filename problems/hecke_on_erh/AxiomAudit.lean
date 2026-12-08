@@ -26,4 +26,8 @@ import HeckeOnERH
 #print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_order3
 #print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_order6
 #print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_all_divisors_of_six
+#print axioms HeckeOnERH.CubicUnramifiedERH.hasDedekindFactorization_cubicHeckeChar_unramified
+#print axioms HeckeOnERH.CubicUnramifiedERH.LFunction_ne_zero_of_ERH_cubicHeckeChar_unramified
+#print axioms HeckeOnERH.CubicUnramifiedERH.hasDedekindFactorization_cubicHeckeChar_all_squarefree
+#print axioms HeckeOnERH.CubicUnramifiedERH.LFunction_ne_zero_of_ERH_cubicHeckeChar_all_squarefree
 

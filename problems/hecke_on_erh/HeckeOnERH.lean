@@ -17,4 +17,5 @@ import HeckeOnERH.EisensteinPID
 import HeckeOnERH.EulerProduct
 import HeckeOnERH.Continuation
 import HeckeOnERH.KummerFactorization
+import HeckeOnERH.CubicUnramifiedERH
 

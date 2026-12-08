@@ -1,0 +1,15 @@
+name = "HeckeOnERH"
+version = "0.1.0"
+defaultTargets = ["HeckeOnERH"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "HeckeBridge"
+path = "../hecke_bridge"
+
+[[lean_lib]]
+name = "HeckeOnERH"

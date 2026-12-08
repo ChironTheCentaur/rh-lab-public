@@ -1,0 +1,29 @@
+import HeckeOnERH
+
+#print axioms HeckeOnERH.isPrincipalIdealRing_O
+#print axioms HeckeOnERH.card_units_O
+#print axioms HeckeOnERH.hasSum_LFunction_ideals
+#print axioms HeckeOnERH.LFunction_eq_tsum_ideals
+#print axioms HeckeOnERH.LFunction_trivCharacter_eq_dedekindZeta
+#print axioms HeckeOnERH.hasProd_ideal_eulerProduct
+#print axioms HeckeOnERH.exp_tsum_ideal_eulerProduct
+#print axioms HeckeOnERH.norm_dedekindZeta_product_ge_one
+#print axioms HeckeOnERH.isDedekindZeta_ne_zero_of_one_le_re
+#print axioms HeckeOnERH.hasProd_LFunction
+#print axioms HeckeOnERH.LFunction_ne_zero_of_one_lt_re
+#print axioms HeckeOnERH.differentiableOn_LFunctionCont
+#print axioms HeckeOnERH.isDedekindZeta_K
+#print axioms HeckeOnERH.isDedekindZeta_ne_zero_of_ERH
+#print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_of_factorization
+#print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_principal
+#print axioms HeckeOnERH.cyclotomic_local_euler_factor
+#print axioms HeckeOnERH.idealChar_normChar
+#print axioms HeckeOnERH.chi2_eval_ramified_three
+#print axioms HeckeOnERH.chi3_eval_two
+#print axioms HeckeOnERH.chi6_eval_seven
+#print axioms HeckeOnERH.neg_zeta3_order_six
+#print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_order2
+#print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_order3
+#print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_order6
+#print axioms HeckeOnERH.LFunction_ne_zero_of_ERH_all_divisors_of_six
+

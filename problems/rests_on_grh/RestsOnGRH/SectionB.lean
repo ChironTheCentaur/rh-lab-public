@@ -1,5 +1,6 @@
 import LeanClassics
-import Main
+import RestsOnGRH.OAIProvider
+open RestsOnGRH.OAIProvider
 
 /-!
 # Section B (RH ⇒ criterion direction) and 18 (Li), resting on grh-lean (RESTS_ON_GRH)

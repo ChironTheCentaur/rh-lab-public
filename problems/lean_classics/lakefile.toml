@@ -8,7 +8,7 @@ relaxedAutoImplicit = false
 
 # Anthropic's zeta23 library (More than two thirds of zeta zeros are simple and on the critical
 # line): upstream e1a4e650, the commit surveyed in reports/lean-gaps/LEAN_GAPS.md, as ported to Lean v4.35.0 /
-# Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 in problems/zeta23_v435 (provenance and checks in its README).
+# Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 in problems/zeta23_v435 (provenance and checks in its README).
 # This package inherits that Mathlib.
 [[require]]
 name = "Zeta23"
@@ -22,4 +22,4 @@ name = "LeanClassics"
 [[require]]
 name = "leancert"
 git = "https://github.com/alerad/leancert.git"
-rev = "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e"
+rev = "7f91b6eb3567437f6cfac03ed279706603ee22f4"

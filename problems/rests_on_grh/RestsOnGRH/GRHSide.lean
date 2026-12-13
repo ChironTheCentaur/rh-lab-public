@@ -1,5 +1,6 @@
 import LeanClassics
-import Main
+import RestsOnGRH.OAIProvider
+open RestsOnGRH.OAIProvider
 
 /-!
 # Section 26: the Dirichlet side, from grh-lean's `LFunction_ne_zero_of_half_lt_re`

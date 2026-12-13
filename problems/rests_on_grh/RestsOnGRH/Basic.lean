@@ -1,5 +1,6 @@
 import LeanClassics
-import Main
+import RestsOnGRH.OAIProvider
+open RestsOnGRH.OAIProvider
 
 /-!
 # Our RH ⇒ X theorems resting on grh-lean (label RESTS_ON_GRH, see rh/RESTS_ON_GRH.md)

@@ -24,10 +24,9 @@ path = "../nicolas_rh"
 # It supplies the root-namespace theorem `riemannHypothesis : RiemannHypothesis` (Mathlib's RiemannHypothesis)
 # and the Dirichlet-L statements in its `Statements` module.
 [[require]]
-name = "GRH"
-git = "https://github.com/lsernau/grh-lean"
-rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
-subDir = "grh-compact"
+name = "OAIERH"
+git = "https://github.com/ChironTheCentaur/oai-erh-lean.git"
+rev = "3bc03393f7a3b12b6102ea2c1b7fb3ce3ac43204"
 
 [[lean_lib]]
 name = "RestsOnGRHRobin"

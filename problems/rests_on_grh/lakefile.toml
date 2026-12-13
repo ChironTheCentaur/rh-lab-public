@@ -7,7 +7,7 @@ pp.unicode.fun = true
 relaxedAutoImplicit = false
 autoImplicit = false
 
-# Our RH ⇒ X theorems (problems/lean_classics, which inherits Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+# Our RH ⇒ X theorems (problems/lean_classics, which inherits Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
 # through problems/zeta23_v435).
 [[require]]
 name = "LeanClassics"
@@ -17,10 +17,9 @@ path = "../lean_classics"
 # It supplies the root-namespace theorem `riemannHypothesis : RiemannHypothesis` (Mathlib's RiemannHypothesis)
 # and the Dirichlet-L statements in its `Statements` module.
 [[require]]
-name = "GRH"
-git = "https://github.com/lsernau/grh-lean"
-rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
-subDir = "grh-compact"
+name = "OAIERH"
+git = "https://github.com/ChironTheCentaur/oai-erh-lean.git"
+rev = "3bc03393f7a3b12b6102ea2c1b7fb3ce3ac43204"
 
 [[lean_lib]]
 name = "RestsOnGRH"

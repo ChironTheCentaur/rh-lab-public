@@ -1,8 +1,10 @@
 import RestsOnGRH
 -- Generated: every theorem in RestsOnGRH/*.lean (grep '^theorem' in namespace RestsOnGRH), plus the grh-lean theorems used.
-#print axioms riemannHypothesis
-#print axioms LFunction_ne_zero_of_half_lt_re
-#print axioms LFunction_eq_zero_re_of_isPrimitive
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms RestsOnGRH.OAIProvider.riemannHypothesis
+#print axioms OAI.NumberTheory.GRH.generalized_riemann_hypothesis
+#print axioms RestsOnGRH.OAIProvider.LFunction_ne_zero_of_half_lt_re
+#print axioms RestsOnGRH.OAIProvider.LFunction_eq_zero_re_of_isPrimitive
 #print axioms RestsOnGRH.psi_sub_isBigO_onGRH
 #print axioms RestsOnGRH.liCoeff_pos_onGRH
 #print axioms RestsOnGRH.lindelof_onGRH

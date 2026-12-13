@@ -10,7 +10,7 @@ autoImplicit = false
 # G3 (2026-11-26): RH => X theorems of packages outside LeanClassics, applied to grh-lean (RESTS_ON_GRH). A sibling of
 # problems/rests_on_grh, not part of it: upstream PNT+ (required by speiser and dbn_converse) and Zeta23's vendored
 # Zeta23.FromPNTPlus.* (inside LeanClassics) declare the same root names (RectangleBorder, ...), so no module can import
-# both. All three packages resolve Mathlib to 56a005855ea17e0b0958f73ec801ae140b0a1679, the same as grh-lean.
+# both. All three packages resolve Mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612, the same as grh-lean.
 [[require]]
 name = "DbnConverse"
 path = "../dbn_converse"
@@ -24,10 +24,9 @@ name = "RhKPowers"
 path = "../rh_kpowers"
 
 [[require]]
-name = "GRH"
-git = "https://github.com/lsernau/grh-lean"
-rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
-subDir = "grh-compact"
+name = "OAIERH"
+git = "https://github.com/ChironTheCentaur/oai-erh-lean.git"
+rev = "3bc03393f7a3b12b6102ea2c1b7fb3ce3ac43204"
 
 [[lean_lib]]
 name = "RestsOnGRHPkgs"

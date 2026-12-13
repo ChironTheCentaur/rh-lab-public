@@ -1,7 +1,7 @@
 import RestsOnGRHRobin
 
 -- Every theorem in RestsOnGRHRobin/*.lean, plus the grh-lean theorem used and the conditional source theorems.
-#print axioms riemannHypothesis
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
 #print axioms WashingtonYang.statement_of_riemannHypothesis
 #print axioms WashingtonYang.riemannHypothesis_iff_statementWeak
 #print axioms RestsOnGRHRobin.washingtonYang_onGRH

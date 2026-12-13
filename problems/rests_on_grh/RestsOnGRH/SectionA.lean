@@ -1,6 +1,7 @@
 import LeanClassics
 import LeanClassics.SBoundGaps
-import Main
+import RestsOnGRH.OAIProvider
+open RestsOnGRH.OAIProvider
 
 /-!
 # Section A: analytic RH ⇒ X theorems, resting on grh-lean (RESTS_ON_GRH)

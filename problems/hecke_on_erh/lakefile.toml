@@ -1,6 +1,6 @@
 name = "HeckeOnERH"
-version = "0.1.0"
-defaultTargets = ["HeckeOnERH"]
+version = "0.2.0"
+defaultTargets = ["HeckeOnERH", "HeckeOnERHOAI"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -11,5 +11,14 @@ autoImplicit = false
 name = "HeckeBridge"
 path = "../hecke_bridge"
 
+[[require]]
+name = "OAIERH"
+git = "https://github.com/ChironTheCentaur/oai-erh-lean.git"
+rev = "3bc03393f7a3b12b6102ea2c1b7fb3ce3ac43204"
+
 [[lean_lib]]
 name = "HeckeOnERH"
+
+[[lean_lib]]
+name = "HeckeOnERHOAI"
+roots = ["HeckeOnERHOAI"]

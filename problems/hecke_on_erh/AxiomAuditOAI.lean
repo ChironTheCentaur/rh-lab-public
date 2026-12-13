@@ -1,0 +1,15 @@
+import HeckeOnERHOAI
+
+#print axioms OAI.NumberTheory.ERH.extended_riemann_hypothesis
+#print axioms HeckeOnERH.ViaOAI.oai_erh
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_of_factorization
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_principal
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_order2
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_order3
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_order6
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_all_divisors_of_six
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_all_squarefree_cubic
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_quadHeckeChar
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_sextic_all
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_pure_sextic
+#print axioms HeckeOnERH.ViaOAI.LFunction_ne_zero_pure_sextic_prime

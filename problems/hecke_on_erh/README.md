@@ -51,3 +51,20 @@ lake build
 lake env lean AxiomAudit.lean
 lake env lean PlantedSorry.lean   # control: MUST print sorryAx
 ```
+
+## Unconditional Corollaries via `openai/math` ERH (`HeckeOnERHOAI.lean`)
+
+On branch `feat/hecke-d6-unconditional-oai-erh`, `HeckeOnERHOAI.lean` discharges `ERH.ExtendedRiemannHypothesis`
+across every theorem in `HeckeOnERH` by composing with `OAI.NumberTheory.ERH.extended_riemann_hypothesis`
+from [`openai/math`](https://github.com/openai/math) @ `0a7d702ba75db81ba09de7600adeefcd637588c1` (Apache License 2.0), pinned via
+[`ChironTheCentaur/oai-erh-lean`](https://github.com/ChironTheCentaur/oai-erh-lean) @ `3bc03393f7a3b12b6102ea2c1b7fb3ce3ac43204` on the exact
+same toolchain (`v4.34.1`) and Mathlib commit (`d13f23b723b8a846827a245b89c10fc7d3f11612`).
+
+> **Status notice:** OpenAI's Dec 11–12, 2026 ERH proof has not yet undergone peer review (independent Lean kernel
+> verification was reported by Andrew Sutherland, MIT). All conditional theorems in `HeckeOnERH` remain unchanged.
+
+```bash
+cd problems/hecke_on_erh
+lake build HeckeOnERHOAI
+lake env lean AxiomAuditOAI.lean
+```

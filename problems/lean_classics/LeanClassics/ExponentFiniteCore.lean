@@ -328,6 +328,7 @@ theorem low_B (hRS : RS62Theta) {E : ℕ} (hE : E ≤ 100) {U : ℝ} (hU : 0 < U
 
 /-! ### The generic bound -/
 
+set_option maxHeartbeats 400000 in
 /-- **Generic form.** Let χ be a real (χ² = 1) character mod q > 1 with `SplitPrimeOrder E χ`, and suppose
 ‖ψ(x, χ)‖ ≤ C·x^{7/8}·log²(qx) for x ≥ 16. If B ≥ 100 is an integer with B^{8E} ≤ 2^{N−2}, c·w⁸ is a lower bound
 for θ(x) − 2√x log x − log 4 − E log x at x = w⁸ whenever w ≥ 100 and (w⁸)^E ≥ 2^{N−2}, and

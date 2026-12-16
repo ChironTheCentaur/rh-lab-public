@@ -434,8 +434,9 @@ theorem nymanWeighted_lower {b : ℝ} (hH : ZeroFreeRight b) (hb₀ : 1 / 2 ≤ 
   -- the exponent
   have hee : e ≤ σ - β + ε / 2 := by
     have hpe : p = (σ₁ - β) / (β - σ') := by
+      have hne : σ₁ - σ' ≠ 0 := sub_ne_zero.mpr hσ'σ₁.ne'
       rw [hp, hlam]
-      field_simp
+      field_simp [hne, hβσ'.ne']
       ring
     have hD : β - σ' = 4 / ε + 1 := by rw [hσ']; ring
     set X := σ₁ - β with hX

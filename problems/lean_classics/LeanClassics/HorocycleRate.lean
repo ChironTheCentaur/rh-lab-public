@@ -536,6 +536,8 @@ lemma dirichlet_tail {C r s : ℝ} (hrs : r < s) (hs0 : 0 < s)
     have : r + (-s - 1) + 1 = r - s := by ring
     rw [this]
     have hsr : r - s ≠ 0 := by linarith
+    have hsr' : -r + s ≠ 0 := by linarith
+    have hsr'' : s - r ≠ 0 := by linarith
     field_simp
     ring
   calc |x ^ (-s) * Mert x + ∫ t in Ioi x, φ t| ≤ |x ^ (-s) * Mert x| + |∫ t in Ioi x, φ t| :=

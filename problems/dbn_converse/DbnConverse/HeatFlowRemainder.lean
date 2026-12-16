@@ -601,13 +601,13 @@ theorem arias_pointwise (c : ℕ → ℝ → ℂ) (Q : ℝ → ℂ) (a : ℝ) (h
           rw [hwe]; apply Real.exp_le_exp.2
           have e : -Real.log 2 * u = Real.log 2 * m := by rw [hm]; ring
           rw [e]
-          have : Real.log 2 * m ≤ 1 * m := mul_le_mul_of_nonneg_right (by linarith [Real.log_two_lt_d9]) (by linarith)
-          linarith
+          have : Real.log 2 * m ≤ 1 * m := mul_le_mul_of_nonneg_right (by linarith only [Real.log_two_lt_d9]) (by linarith only [hm97])
+          linarith only [this]
         have h3 : ((M : ℝ) + 1) * M ≤ (m + 5) * (m + 4) := by
-          have : (0 : ℝ) ≤ M := by positivity
-          exact mul_le_mul (by linarith) hMle this (by linarith)
+          have : (0 : ℝ) ≤ M := Nat.cast_nonneg M
+          exact mul_le_mul (by linarith only [hMle]) hMle this (by linarith only [hm97])
         calc (M : ℝ) ^ (M + 1) * w ≤ Real.exp (((M : ℝ) + 1) * M) * Real.exp m :=
-              mul_le_mul h1 h2 (by linarith) (Real.exp_pos _).le
+              mul_le_mul h1 h2 (by linarith only [hw1]) (Real.exp_pos _).le
           _ = Real.exp (((M : ℝ) + 1) * M + m) := by rw [Real.exp_add]
           _ ≤ Real.exp ((-u + 5) * (-u + 4) - u) := by
               apply Real.exp_le_exp.2; linarith only [h3, hm]

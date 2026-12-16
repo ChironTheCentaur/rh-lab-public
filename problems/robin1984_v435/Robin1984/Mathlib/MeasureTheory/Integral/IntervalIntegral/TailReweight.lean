@@ -116,7 +116,7 @@ theorem complete_tail_reweight
         (Iic t).indicator (fun a : Real => (v a : Complex) * F t) := by
       funext a
       simp [tailTriangle, Set.indicator]
-    rw [hFunction, integrableOn_indicator_iff nullMeasurableSet_Iic]
+    rw [hFunction, integrableOn_indicator_iff measurableSet_Iic]
     have hSet : Set.inter (Iic t) (Ioi x) = Ioc x t := by
       ext a
       change And (a ≤ t) (x < a) ↔ And (x < a) (a ≤ t)

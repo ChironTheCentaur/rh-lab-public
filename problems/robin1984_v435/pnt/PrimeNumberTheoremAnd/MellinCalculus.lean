@@ -1287,12 +1287,17 @@ lemma MellinOfSmooth1a {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
         have hy : y ∉ Icc (2 ^ (-ε)) (2 ^ ε) := by
           simp only [mem_Icc, not_and, not_le]; exact hS hz.1 <| (div_le_one hz.2).mp hxy
         simp [DeltaSpikeSupport εpos hz.2.le suppν hy]
-    · apply Integrable.piecewise Smeas.nullMeasurableSet ?_ integrableOn_zero
+    · have hF'eq : F' = S.indicator (fun ⟨x, y⟩ ↦ f y * (x : ℂ) ^ (s - 1)) := by
+        funext z
+        dsimp only [F', Set.piecewise, Set.indicator]
+        by_cases hz : z ∈ S <;> simp [hz]
+      rw [hF'eq, IntegrableOn, integrable_indicator_iff Smeas]
       simp only [IntegrableOn, Measure.restrict_restrict_of_subset SsubI]
       apply MeasureTheory.Integrable.mono_measure ?_
       · apply MeasureTheory.Measure.restrict_mono' SsubT.eventuallyLE le_rfl
       have : volume.restrict (Tx ×ˢ Ty) = (volume.restrict Tx).prod (volume.restrict Ty) := by
         rw [Measure.prod_restrict, MeasureTheory.Measure.volume_eq_prod]
+      change Integrable _ (volume.restrict (Tx ×ˢ Ty))
       erw [this]; conv => lhs; intro; rw [mul_comm]
       apply MeasureTheory.Integrable.mul_prod (f := fun x ↦ (x : ℂ) ^ (s - 1))
         (μ := Measure.restrict volume Tx)

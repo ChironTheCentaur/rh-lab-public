@@ -34,11 +34,16 @@ abbrev twoG (G : Type*) [CommGroup G] : Subgroup G := (sqHom G).range
 
 variable {G : Type*} [CommGroup G] [Finite G]
 
+private theorem card_ker_mul_card_range {A B : Type*} [Group A] [Group B] (f : A →* B) :
+    Nat.card f.ker * Nat.card f.range = Nat.card A := by
+  rw [← Nat.card_congr (QuotientGroup.quotientKerEquivRange f).toEquiv,
+    ← Subgroup.index_eq_card, Subgroup.card_mul_index]
+
 /-- A finite commutative group of exponent dividing 8 has order at most `|G[2]| * |(2G)[2]|^2`. -/
 theorem card_le_of_pow_eight (h8 : ∀ g : G, g ^ 8 = 1) :
     Nat.card G ≤ Nat.card (tors2 G) * Nat.card (tors2 (twoG G)) ^ 2 := by
-  have e1 := Subgroup.card_ker_mul_card_range (sqHom G)
-  have e2 := Subgroup.card_ker_mul_card_range (sqHom (twoG G))
+  have e1 := card_ker_mul_card_range (sqHom G)
+  have e2 := card_ker_mul_card_range (sqHom (twoG G))
   have hle : (sqHom (twoG G)).range ≤ (sqHom (twoG G)).ker := by
     rintro y ⟨x, rfl⟩
     obtain ⟨g, hg⟩ := MonoidHom.mem_range.mp x.2
